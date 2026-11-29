@@ -17,6 +17,7 @@ check('www is website', siteOf('www.doryangel.com') === 'website');
 check('apex is website', siteOf('doryangel.com') === 'website');
 check('chatgpt.site is ai-tools', siteOf('doryangel-compliance-check.dror75p.chatgpt.site') === 'ai-tools');
 check('tools subdomain is ai-tools', siteOf('tools.doryangel.com') === 'ai-tools');
+check('check subdomain is ai-tools', siteOf('check.doryangel.com') === 'ai-tools');
 check('vercel preview is other', siteOf('x.vercel.app') === 'other');
 check('campaign wins over source', channelOf('facebook', 'blog-autopost') === 'blog-autopost');
 check('(organic) campaign falls back to source', channelOf('google', '(organic)') === 'google');
