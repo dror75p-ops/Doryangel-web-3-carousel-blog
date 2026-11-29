@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "events": [
     {
       "date": "2026-04-25",
@@ -3156,6 +3156,16 @@
       "date": "2026-11-27",
       "kind": "site",
       "subject": "Link compliance checker from landlord guide"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "site",
+      "subject": "Blog: update HPD heat fine in two posts to $350–$1,250/day (up to $1,500 repeat) (#368)"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "site",
+      "subject": "Compliance Calendar: update HPD heat fine to $350–$1,250/day (up to $1,500 repeat), per HPD penalties since Dec 2023"
     }
   ]
 }
