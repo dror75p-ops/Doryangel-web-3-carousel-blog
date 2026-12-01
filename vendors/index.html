@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Our Vendor List | DoryAngel LLC</title>
+<meta name="description" content="Contractors and service providers: add your trade and service area to the DoryAngel vendor list for our Bronx buildings.">
+<!-- Invite-only page: linked from the vendor auto-reply email, not from site navigation.
+     noindex keeps it out of search so it does not attract form spam. Not in sitemap on purpose. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.doryangel.com/vendors/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --navy: #0F2847; --blue: #1E5AA8; --blue-dim: #EBF3FD; --grey-light: #F4F7FA; --grey-mid: #E2E8F0; --text: #1A2740; --text-muted: #556070; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+nav { background: #fff; border-bottom: 1px solid var(--grey-mid); padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); text-decoration: none; }
+.nav-back { font-size: 14px; color: var(--blue); text-decoration: none; font-weight: 600; }
+.page-wrap { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
+h1 { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
+.lede { font-size: 16px; color: var(--text-muted); margin-bottom: 28px; }
+form { background: var(--grey-light); border-radius: 14px; padding: 28px; }
+.field { margin-bottom: 18px; }
+.field > label, fieldset legend { display: block; font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+.opt { font-weight: 400; color: var(--text-muted); }
+input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea { width: 100%; padding: 12px 14px; border: 1px solid #C9D3E0; border-radius: 8px; font: inherit; font-size: 15px; background: #fff; color: var(--text); }
+textarea { min-height: 96px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .chk input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+fieldset { border: 0; margin-bottom: 18px; }
+.chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.chk { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--blue); flex-shrink: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-turnstile { max-width: 100%; overflow: hidden; margin: 4px 0 16px; }
+button { width: 100%; min-height: 48px; background: var(--blue); color: #fff; border: 0; border-radius: 10px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+button[disabled] { opacity: .6; cursor: default; }
+.msg { margin-top: 14px; font-size: 15px; }
+.msg.err { color: #B42318; }
+.done { display: none; text-align: center; background: var(--blue-dim); border-radius: 14px; padding: 36px 24px; }
+.done h2 { font-family: 'DM Serif Display', serif; color: var(--navy); font-size: 26px; margin-bottom: 8px; }
+.small { font-size: 13px; color: var(--text-muted); margin-top: 18px; }
+footer { background: var(--navy); color: rgba(255,255,255,0.7); text-align: center; padding: 24px; font-size: 13px; }
+footer a { color: rgba(255,255,255,0.85); }
+@media (max-width: 600px) { nav { padding: 14px 16px; } .page-wrap { padding: 36px 16px 64px; } h1 { font-size: 28px; } form { padding: 20px 16px; } .two, .chk-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">DoryAngel</a>
+  <a href="/" class="nav-back">← Back to Home</a>
+</nav>
+
+<main class="page-wrap">
+  <h1>Join our vendor list</h1>
+  <p class="lede">We manage residential buildings in the Bronx and keep a short list of local vendors we call when a job comes up. Tell us what you do and where you work. It takes about two minutes.</p>
+
+  <form id="vendor-form" novalidate>
+    <div class="two">
+      <div class="field">
+        <label for="v-company">Company name</label>
+        <input type="text" id="v-company" name="company" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="v-contact">Your name</label>
+        <input type="text" id="v-contact" name="contact" autocomplete="name" required>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label for="v-email">Email</label>
+        <input type="email" id="v-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="v-phone">Phone</label>
+        <input type="tel" id="v-phone" name="phone" autocomplete="tel" required>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Your trades (pick all that apply)</legend>
+      <div class="chk-grid">
+        <label class="chk"><input type="checkbox" name="trades" value="Plumbing"><span>Plumbing</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Electrical"><span>Electrical</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Heating / boiler"><span>Heating / boiler</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="HVAC / AC"><span>HVAC / AC</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Roofing / gutters"><span>Roofing / gutters</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Masonry / facade"><span>Masonry / facade</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Painting"><span>Painting</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Carpentry / handyman"><span>Carpentry / handyman</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Flooring"><span>Flooring</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Cleaning / unit turnover"><span>Cleaning / unit turnover</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Pest control"><span>Pest control</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Locksmith"><span>Locksmith</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Appliance repair"><span>Appliance repair</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Water damage / restoration"><span>Water damage / restoration</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Movers / junk removal"><span>Movers / junk removal</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Snow removal"><span>Snow removal</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="General contractor"><span>General contractor</span></label>
+        <label class="chk"><input type="checkbox" name="trades" value="Other"><span>Other</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Areas you serve</legend>
+      <div class="chk-grid">
+        <label class="chk"><input type="checkbox" name="areas" value="Bronx"><span>Bronx</span></label>
+        <label class="chk"><input type="checkbox" name="areas" value="Manhattan"><span>Manhattan</span></label>
+        <label class="chk"><input type="checkbox" name="areas" value="Brooklyn"><span>Brooklyn</span></label>
+        <label class="chk"><input type="checkbox" name="areas" value="Queens"><span>Queens</span></label>
+        <label class="chk"><input type="checkbox" name="areas" value="Staten Island"><span>Staten Island</span></label>
+        <label class="chk"><input type="checkbox" name="areas" value="Westchester"><span>Westchester</span></label>
+        <label class="chk"><input type="checkbox" name="areas" value="New Jersey"><span>New Jersey</span></label>
+      </div>
+    </fieldset>
+
+    <div class="two">
+      <div class="field">
+        <label for="v-license">NY license # <span class="opt">(if your trade needs one)</span></label>
+        <input type="text" id="v-license" name="license">
+      </div>
+      <div class="field">
+        <label for="v-insured">Insurance</label>
+        <select id="v-insured" name="insured" required>
+          <option value="">Choose one</option>
+          <option>Insured, can send a COI</option>
+          <option>Not insured</option>
+        </select>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label for="v-after">Emergency / after-hours calls</label>
+        <select id="v-after" name="afterHours">
+          <option value="">Choose one</option>
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="v-site">Website <span class="opt">(optional)</span></label>
+        <input type="url" id="v-site" name="website" autocomplete="url" placeholder="https://">
+      </div>
+    </div>
+    <div class="field">
+      <label for="v-notes">Anything else we should know <span class="opt">(optional)</span></label>
+      <textarea id="v-notes" name="notes" maxlength="1500"></textarea>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAADr7qlYcZ_8Gw2v3" data-theme="light" data-refresh-expired="auto"></div>
+
+    <button type="submit" id="v-submit">Add me to the vendor list</button>
+    <p class="msg" id="v-msg" role="status" aria-live="polite"></p>
+    <p class="small">We keep your details on our internal vendor list only. We call vendors when a job fits their trade and area, and we can't promise work.</p>
+  </form>
+
+  <div class="done" id="v-done" tabindex="-1">
+    <h2>Thanks, you're on the list</h2>
+    <p>We'll reach out when we have work that fits your trade and area.</p>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 DoryAngel LLC &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms</a> &nbsp;·&nbsp; <a href="/accessibility.html">Accessibility</a>
+</footer>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function () {
+  var form = document.getElementById('vendor-form');
+  var msg = document.getElementById('v-msg');
+  var btn = document.getElementById('v-submit');
+  var qs = new URLSearchParams(location.search);
+  // The invite email links here with ?e=<email>&n=<name>&ref=<source> so the
+  // signup can be matched back to the outreach log row.
+  if (qs.get('e')) form.email.value = qs.get('e').slice(0, 120);
+  if (qs.get('n')) form.contact.value = qs.get('n').slice(0, 80);
+  var ref = (qs.get('ref') || 'direct').slice(0, 40);
+
+  function checked(name) {
+    return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (el) { return el.value; }).join(', ');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.className = 'msg'; msg.textContent = '';
+    var email = form.email.value.trim();
+    var trades = checked('trades');
+    if (!form.company.value.trim() || !form.contact.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !form.phone.value.trim() || !trades || !form.insured.value) {
+      msg.className = 'msg err';
+      msg.textContent = 'Please fill in company, name, a valid email, phone, at least one trade and insurance.';
+      return;
+    }
+    var token = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+    if (!token) {
+      msg.className = 'msg err';
+      msg.textContent = 'Please wait for the security check above to finish, then submit again.';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending...';
+    fetch('https://hook.eu1.make.com/hew4fp3b2nu5ptw7vtu55ty0pupr1j18', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        company: form.company.value.trim().slice(0, 120),
+        contact: form.contact.value.trim().slice(0, 80),
+        email: email.slice(0, 120),
+        phone: form.phone.value.trim().slice(0, 40),
+        trades: trades,
+        areas: checked('areas'),
+        license: form.license.value.trim().slice(0, 60),
+        insured: form.insured.value,
+        afterHours: form.afterHours.value,
+        website: form.website.value.trim().slice(0, 200),
+        notes: form.notes.value.trim().slice(0, 1500),
+        ref: ref,
+        botcheck: form.botcheck.checked ? 'on' : '',
+        turnstileToken: token
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      form.style.display = 'none';
+      var done = document.getElementById('v-done');
+      done.style.display = 'block'; done.focus();
+      if (typeof gtag !== 'undefined') gtag('event', 'vendor_signup', { event_category: 'vendor' });
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Add me to the vendor list';
+      msg.className = 'msg err';
+      msg.textContent = 'Something went wrong. Please email your details to office@doryangel.com.';
+    });
+  });
+})();
+</script>
+
+<!-- UserWay accessibility widget, same install shape as thank-you.html (no park rule:
+     this page has no in-nav accessibility button, so UserWay's own icon is the trigger). -->
+<script>
+(function(d){
+  var s = d.createElement("script");
+  s.setAttribute("data-account", "lKWv8TGXed");
+  s.setAttribute("data-position", "2");
+  s.setAttribute("data-size", "small");
+  s.setAttribute("data-color", "#3A7BDD");
+  s.setAttribute("data-mobile", true);
+  s.setAttribute("src", "https://cdn.userway.org/widget.js");
+  (d.body || d.head).appendChild(s);
+})(document)
+</script>
+</body>
+</html>
