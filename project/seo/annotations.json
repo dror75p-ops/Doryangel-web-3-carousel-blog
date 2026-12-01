@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "events": [
     {
       "date": "2026-04-25",
@@ -3156,6 +3156,11 @@
       "date": "2026-11-27",
       "kind": "site",
       "subject": "Link compliance checker from landlord guide"
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "post",
+      "subject": "Auto-publish: new blog post 2026-11-29"
     },
     {
       "date": "2026-11-29",
