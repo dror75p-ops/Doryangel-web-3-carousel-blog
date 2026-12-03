@@ -2436,12 +2436,13 @@ retell-chat-web-component {
         <div class="toolgate-note" style="text-align:left;border:1px solid #D6E0EA;border-radius:8px;padding:12px;margin:12px 0;" aria-live="polite">
           <strong>Next step: secure payment via Stripe</strong>
           <ol style="padding-left:20px;margin:8px 0;">
-            <li>Find <strong>Quantity</strong> next to the management payment on Stripe.</li>
-            <li id="enrollQtyInstruction">Set Quantity to the total number of units enrolled, including vacant units.</li>
+            <li>Your total unit count is transferred automatically to Stripe.</li>
+            <li id="enrollQtyInstruction">The payment includes every enrolled unit, including vacant units.</li>
             <li id="enrollAmountInstruction">Check your payment total before paying.</li>
           </ol>
-          <span>Vacant units are included in the initial payment only. Starting with the first service month, monthly fees apply only to actually rented units. Your email is prefilled; re-enter property details and confirm the quantity on Stripe. TEST only; no real payment.</span>
+          <span>Vacant units are included in the initial payment only. Starting with the first service month, monthly fees apply only to actually rented units. Your enrollment details are securely attached to your checkout; enter payment details only. TEST only; no real payment.</span>
         </div>
+        <div class="ep-consent"><input type="checkbox" id="enrollTerms" required><label for="enrollTerms">I accept the initial payment and refund terms described above and below.</label></div>
         <p class="ep-error" id="enrollError" role="alert"></p>
         <button type="submit" class="toolgate-submit" id="enrollSubmit">Continue to Stripe (TEST) &rarr;</button>
         <p class="toolgate-note">Your initial payment reserves the promotional rate. First-month credits and any excess deposit will be reconciled in the written management agreement; no double billing. Full refund if no management agreement is reached. TEST only: no real payment is collected.</p>
@@ -3218,7 +3219,7 @@ retell-chat-web-component {
       <div class="toolgate-note" style="text-align:left;max-width:600px;margin:16px auto;padding:14px;border:1px solid #D6E0EA;border-radius:8px;">
         <strong>Before you start</strong>
         <p style="margin:6px 0;">Have your property address, contact details and unit counts ready. Enter the total units you want us to manage, including vacant units, and separately enter how many are currently rented.</p>
-        <p style="margin:6px 0;">Your initial payment is USD 99 × all enrolled units. In Stripe, set Quantity to that total and check the subtotal before paying. From the first service month onward, monthly fees apply only to rented units. We will contact you after payment to finalize the agreement and reconcile your deposit.</p>
+        <p style="margin:6px 0;">Your initial payment is USD 99 × all enrolled units. Your quantity is carried forward automatically to Stripe; check the subtotal before paying. From the first service month onward, monthly fees apply only to rented units. We will contact you after payment to finalize the agreement and reconcile your deposit.</p>
       </div>
       <button type="button" class="btn-secondary" id="enroll-interest-open" aria-haspopup="dialog">Reserve My Offer &mdash; TEST</button>
       <p class="enroll-preview-note">TEST preview only. No real payment or management agreement is processed.</p>
@@ -6278,14 +6279,14 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!openBtn || !overlay) return;
   var form = document.getElementById('enrollForm'), ok = document.getElementById('enrollSuccess');
   var err = document.getElementById('enrollError'), btn = document.getElementById('enrollSubmit');
-  var email = document.getElementById('enrollEmail'), lastFocus = null;
+  var email = document.getElementById('enrollEmail'), lastFocus = null, requestId = null, lastPayload = null;
   var covered = document.getElementById('enrollCovered'), occupied = document.getElementById('enrollOccupied'), estimate = document.getElementById('enrollEstimate');
   function validCounts() { var a = Number(covered.value), b = Number(occupied.value); return covered.value !== '' && occupied.value !== '' && Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a <= 999 && b >= 0 && b <= a; }
   function updateEstimate() {
     var qtyHint = document.getElementById('enrollQtyInstruction'), amountHint = document.getElementById('enrollAmountInstruction');
-    if (!validCounts()) { estimate.textContent = 'Enter valid unit counts to see your initial payment.'; qtyHint.textContent = 'Set Quantity to the total number of units enrolled, including vacant units.'; amountHint.textContent = 'Check your payment total before paying.'; return; }
+    if (!validCounts()) { estimate.textContent = 'Enter valid unit counts to see your initial payment.'; qtyHint.textContent = 'The payment includes every enrolled unit, including vacant units.'; amountHint.textContent = 'Check your payment total before paying.'; return; }
     var a = Number(covered.value), b = Number(occupied.value), months = a >= 10 ? 6 : 3, regular = a >= 10 ? 125 : 150;
-    qtyHint.textContent = 'Set Quantity to ' + a + ' total unit(s), including vacant units.';
+    qtyHint.textContent = 'Stripe will charge for ' + a + ' total unit(s), including vacant units.';
     amountHint.textContent = 'Verify your subtotal is USD ' + (99*a).toLocaleString('en-US') + ' before paying.';
     estimate.textContent = 'Initial payment (all units): USD ' + (99*a).toLocaleString('en-US') + ' | Monthly fee during first ' + months + ' service months (rented units only): USD ' + (99*b).toLocaleString('en-US') + ' | Monthly fee thereafter: USD ' + (regular*b).toLocaleString('en-US') + '. Before applicable tax and deposit credits. No automatic recurring charge.';
   }
@@ -6331,10 +6332,16 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
     if (!validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
     if (!document.getElementById('enrollAddress').value.trim() || !document.getElementById('enrollName').value.trim()) { fail('Please enter your name and property address.'); return; }
-    // Sandbox only. Stripe collects the final registration details and quantity.
-    var checkoutUrl = new URL('https://buy.stripe.com/test_cNibJ29Sk8gv6Sw6UF63K01');
-    checkoutUrl.searchParams.set('prefilled_email', v);
-    window.location.assign(checkoutUrl.toString());
+    if (!document.getElementById('enrollTerms').checked) { fail('Please accept the initial payment and refund terms.'); return; }
+    if (document.getElementById('enrollBotcheck').checked) { fail('Unable to continue.'); return; }
+    var payload = {name:document.getElementById('enrollName').value.trim(),address:document.getElementById('enrollAddress').value.trim(),email:v,phone:document.getElementById('enrollPhone').value.trim(),totalUnits:Number(covered.value),rentedUnits:Number(occupied.value),ownership:true,insurance:true,terms:true};
+    var signature = JSON.stringify(payload);
+    if (signature !== lastPayload || !requestId) { requestId = crypto.randomUUID(); lastPayload = signature; }
+    payload.requestId = requestId;
+    btn.textContent = 'Preparing secure checkout…';
+    fetch('/api/enrollment-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(async function(r){var d=await r.json();if(!r.ok||typeof d.url!=='string'||!d.url.startsWith('https://checkout.stripe.com/'))throw Error('checkout');window.location.assign(d.url);})
+      .catch(function(){btn.textContent='Continue to Stripe (TEST)';fail('Secure checkout is unavailable in this preview. Please try again later. No payment was taken.');});
   });
 });
 </script>
