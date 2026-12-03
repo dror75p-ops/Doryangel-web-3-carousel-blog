@@ -2403,11 +2403,11 @@ retell-chat-web-component {
         <div class="toolgate-field"><label for="enrollName">Full name *</label><input id="enrollName" name="owner_name" autocomplete="name" required></div>
         <div class="ep-field-row">
           <div class="toolgate-field">
-            <label for="enrollCovered">Units to manage *</label>
+            <label for="enrollCovered">Total units to manage *</label>
             <input type="number" id="enrollCovered" name="units_to_manage" min="1" max="999" inputmode="numeric">
           </div>
           <div class="toolgate-field">
-            <label for="enrollOccupied">Occupied today *</label>
+            <label for="enrollOccupied">Occupied units only *</label>
             <input type="number" id="enrollOccupied" name="units_occupied" min="0" max="999" inputmode="numeric">
           </div>
         </div>
@@ -2433,9 +2433,18 @@ retell-chat-web-component {
         </div>
         <p class="toolgate-note">Proof of ownership and active property insurance will be required when signing the final management agreement.</p>
         <div id="enrollEstimate" class="toolgate-note" aria-live="polite" style="text-align:left;background:#EEF4FF;border-radius:8px;padding:12px;">Enter unit counts to see your estimated monthly management fee.</div>
+        <div class="toolgate-note" style="text-align:left;border:1px solid #D6E0EA;border-radius:8px;padding:12px;margin:12px 0;" aria-live="polite">
+          <strong>Next step: secure payment via Stripe</strong>
+          <ol style="padding-left:20px;margin:8px 0;">
+            <li>Find <strong>Quantity</strong> next to the management payment on Stripe.</li>
+            <li id="enrollQtyInstruction">Set Quantity to your number of occupied units, not the total number of units.</li>
+            <li id="enrollAmountInstruction">Check your payment total before paying.</li>
+          </ol>
+          <span>Vacant units are not charged. Re-enter your property details on Stripe. TEST only; no real payment.</span>
+        </div>
         <p class="ep-error" id="enrollError" role="alert"></p>
-        <button type="submit" class="toolgate-submit" id="enrollSubmit">Preview initial payment &rarr;</button>
-        <p class="toolgate-note">Your initial payment reserves the promotional rate and is credited toward the first month. Full refund if no management agreement is reached. Preview only: no payment is collected.</p>
+        <button type="submit" class="toolgate-submit" id="enrollSubmit">Continue to Stripe (TEST) &rarr;</button>
+        <p class="toolgate-note">Your initial payment reserves the promotional rate and is credited toward the first month. Full refund if no management agreement is reached. TEST only: no real payment is collected.</p>
       </form>
       <div id="enrollSuccess" class="toolgate-success" style="display:none;" role="status" tabindex="-1">
         <div class="toolgate-success-icon" style="background:#EEF4FF;">&#10003;</div>
@@ -6268,8 +6277,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var covered = document.getElementById('enrollCovered'), occupied = document.getElementById('enrollOccupied'), estimate = document.getElementById('enrollEstimate');
   function validCounts() { var a = Number(covered.value), b = Number(occupied.value); return covered.value !== '' && occupied.value !== '' && Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a <= 999 && b >= 0 && b <= a; }
   function updateEstimate() {
-    if (!validCounts()) { estimate.textContent = 'Enter valid unit counts to see your initial payment.'; return; }
+    var qtyHint = document.getElementById('enrollQtyInstruction'), amountHint = document.getElementById('enrollAmountInstruction');
+    if (!validCounts()) { estimate.textContent = 'Enter valid unit counts to see your initial payment.'; qtyHint.textContent = 'Set Quantity to your number of occupied units, not the total number of units.'; amountHint.textContent = 'Check your payment total before paying.'; return; }
     var a = Number(covered.value), b = Number(occupied.value), months = a >= 10 ? 6 : 3, regular = a >= 10 ? 125 : 150;
+    qtyHint.textContent = 'Set Quantity to ' + b + ' occupied unit(s) — not ' + a + ' total units.';
+    amountHint.textContent = b === 0 ? 'No payment is due. Contact our team instead.' : 'Verify your subtotal is USD ' + (99*b).toLocaleString('en-US') + ' before paying.';
     estimate.textContent = 'Initial payment: USD ' + (99*b).toLocaleString('en-US') + ' | Monthly fee after ' + months + ' months: USD ' + (regular*b).toLocaleString('en-US') + ' | Promotional savings: USD ' + ((regular-99)*b*months).toLocaleString('en-US') + '. Before applicable tax. No recurring charge.';
   }
   covered.addEventListener('input', updateEstimate); occupied.addEventListener('input', updateEstimate);
@@ -6286,6 +6298,7 @@ document.addEventListener('DOMContentLoaded', function () {
     overlay.classList.add('hidden'); document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  window.addEventListener('pageshow', function () { btn.disabled = false; });
   openBtn.addEventListener('click', open);
   document.getElementById('enrollClose').addEventListener('click', close);
   document.getElementById('enrollDone').addEventListener('click', close);
@@ -6309,25 +6322,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!v || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.style.borderColor = '#D14343'; email.focus(); fail('Please enter a valid email address.'); return; }
     email.style.borderColor = '';
     if (btn.disabled) return;
-    btn.disabled = true;   // debounce: one submit, one inbox email
+    btn.disabled = true;   // prevent repeated navigation
     if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
     if (!validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
     if (!document.getElementById('enrollAddress').value.trim() || !document.getElementById('enrollName').value.trim()) { fail('Please enter your name and property address.'); return; }
-    fail('Payment preview only. No payment or registration has been submitted.');
-    return;
-    var data = new FormData(form);
-    if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
-    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
-        if (!res || res.success !== true) throw new Error('rejected');
-        ga('online_enrollment_interest_submit', 'pricing_preview');
-        if (typeof gtag !== 'undefined') { try { gtag('event', 'generate_lead', { event_category: 'lead', event_label: 'online_enrollment_interest' }); } catch (e2) {} }
-        form.style.display = 'none'; ok.style.display = 'block'; ok.focus();
-      })
-      .catch(function () {
-        fail('Sorry, that did not go through. Please try again or call <a href="tel:+15168474999">(516) 847-4999</a>.');
-      });
+    if (Number(occupied.value) === 0) { fail('No initial payment is due for vacant units. Please contact our team.'); return; }
+    // Sandbox only. Stripe collects the final registration details and quantity.
+    window.location.assign('https://buy.stripe.com/test_cNibJ29Sk8gv6Sw6UF63K01');
   });
 });
 </script>
