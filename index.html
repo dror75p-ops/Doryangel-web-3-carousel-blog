@@ -2424,12 +2424,13 @@ retell-chat-web-component {
         </div>
         <div class="ep-consent">
           <input type="checkbox" id="enrollOwnership" name="ownership_confirmed" value="yes" required>
-          <label for="enrollOwnership">I confirm that I am the legal owner of the property being enrolled. <strong>(Required)</strong></label>
+          <label for="enrollOwnership"><strong>Property ownership (required)</strong><br>I confirm that I am the legal owner of the property being enrolled.</label>
         </div>
         <div class="ep-consent">
           <input type="checkbox" id="enrollInsurance" name="insurance_confirmed" value="yes" required>
-          <label for="enrollInsurance">I confirm that the property is covered by an active property insurance policy. <strong>(Required)</strong></label>
+          <label for="enrollInsurance"><strong>Property insurance (required)</strong><br>I confirm that the property is covered by an active property insurance policy.</label>
         </div>
+        <p class="toolgate-note">Proof of ownership and active property insurance will be required when signing the final management agreement.</p>
         <p class="ep-error" id="enrollError" role="alert"></p>
         <button type="submit" class="toolgate-submit" id="enrollSubmit">Notify Me &rarr;</button>
         <p class="toolgate-note">We will email you when enrollment opens. Nothing is charged or signed.</p>
