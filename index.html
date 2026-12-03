@@ -2395,7 +2395,7 @@ retell-chat-web-component {
         <input type="hidden" name="subject" value="Online Enrollment Interest (coming-soon preview)">
         <input type="hidden" name="from_name" value="DoryAngel Website">
         <input type="hidden" name="source" value="website_online_enrollment_preview">
-        <input type="hidden" name="interest" value="online_enrollment_preview_99_first_6_months">
+        <input type="hidden" name="interest" value="online_enrollment_preview_99_first_3_months">
         <div class="toolgate-field">
           <label for="enrollAddress">Property address <span style="font-weight:400;">(optional)</span></label>
           <input type="text" id="enrollAddress" name="property_address" autocomplete="street-address" placeholder="Street, Bronx NY">
@@ -2421,6 +2421,14 @@ retell-chat-web-component {
         <div class="ep-consent">
           <input type="checkbox" id="enrollConsent" name="tcpa_consent" value="yes">
           <label for="enrollConsent"><strong>Optional:</strong> let <strong>DoryAngel LLC</strong> contact me by phone or text about this. Not required to submit or to use our services. Message frequency varies; message and data rates may apply. Reply STOP to opt out. See <a href="./sms-consent.html">SMS Consent</a> and <a href="./privacy.html">Privacy Policy</a>.</label>
+        </div>
+        <div class="ep-consent">
+          <input type="checkbox" id="enrollOwnership" name="ownership_confirmed" value="yes" required>
+          <label for="enrollOwnership">I confirm that I am the legal owner of the property being enrolled. <strong>(Required)</strong></label>
+        </div>
+        <div class="ep-consent">
+          <input type="checkbox" id="enrollInsurance" name="insurance_confirmed" value="yes" required>
+          <label for="enrollInsurance">I confirm that the property is covered by an active property insurance policy. <strong>(Required)</strong></label>
         </div>
         <p class="ep-error" id="enrollError" role="alert"></p>
         <button type="submit" class="toolgate-submit" id="enrollSubmit">Notify Me &rarr;</button>
@@ -6291,6 +6299,7 @@ document.addEventListener('DOMContentLoaded', function () {
     email.style.borderColor = '';
     if (btn.disabled) return;
     btn.disabled = true;   // debounce: one submit, one inbox email
+    if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
     var data = new FormData(form);
     if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
