@@ -2431,6 +2431,7 @@ retell-chat-web-component {
           <label for="enrollInsurance"><strong>Property insurance (required)</strong><br>I confirm that the property is covered by an active property insurance policy.</label>
         </div>
         <p class="toolgate-note">Proof of ownership and active property insurance will be required when signing the final management agreement.</p>
+        <div id="enrollEstimate" class="toolgate-note" aria-live="polite" style="text-align:left;background:#EEF4FF;border-radius:8px;padding:12px;">Enter unit counts to see your estimated monthly management fee.</div>
         <p class="ep-error" id="enrollError" role="alert"></p>
         <button type="submit" class="toolgate-submit" id="enrollSubmit">Notify Me &rarr;</button>
         <p class="toolgate-note">We will email you when enrollment opens. Nothing is charged or signed.</p>
@@ -6263,6 +6264,172 @@ document.addEventListener('DOMContentLoaded', function () {
   var form = document.getElementById('enrollForm'), ok = document.getElementById('enrollSuccess');
   var err = document.getElementById('enrollError'), btn = document.getElementById('enrollSubmit');
   var email = document.getElementById('enrollEmail'), lastFocus = null;
+  var covered = document.getElementById('enrollCovered'), occupied = document.getElementById('enrollOccupied'), estimate = document.getElementById('enrollEstimate');
+  function validCounts() { var a = Number(covered.value), b = Number(occupied.value); return covered.value !== '' && occupied.value !== '' && Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a <= 999 && b >= 0 && b <= a; }
+  function updateEstimate() { if (!validCounts()) { estimate.textContent = 'Enter valid unit counts to see your estimated monthly management fee.'; return; } var a = Number(covered.value), b = Number(occupied.value), months = a >= 10 ? 6 : 3, regular = a >= 10 ? 125 : 150; estimate.textContent = 'Estimated monthly fee:  { try { if (typeof gtag !== 'undefined') gtag('event', name, { event_category: 'lead', event_label: label }); } catch (e) {} }
+  function focusables() { return Array.prototype.filter.call(overlay.querySelectorAll('button, [href], input:not([type=hidden]):not([name=botcheck]), select, textarea'), function (el) { return el.offsetParent !== null && !el.disabled; }); }
+  function open() {
+    lastFocus = document.activeElement;
+    form.style.display = ''; ok.style.display = 'none'; err.style.display = 'none'; btn.disabled = false;
+    overlay.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    ga('online_enrollment_interest_open', 'pricing_preview');
+    setTimeout(function () { document.getElementById('enrollAddress').focus(); }, 60);
+  }
+  function close() {
+    overlay.classList.add('hidden'); document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  document.getElementById('enrollClose').addEventListener('click', close);
+  document.getElementById('enrollDone').addEventListener('click', close);
+  document.getElementById('enrollToContact').addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (overlay.classList.contains('hidden')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables(); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  function fail(msg) { err.innerHTML = msg; err.style.display = 'block'; btn.disabled = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    var v = email.value.trim();
+    if (!v || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.style.borderColor = '#D14343'; email.focus(); fail('Please enter a valid email address.'); return; }
+    email.style.borderColor = '';
+    if (btn.disabled) return;
+    btn.disabled = true;   // debounce: one submit, one inbox email
+    if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
+    if ((covered.value !== '' || occupied.value !== '') && !validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
+    var data = new FormData(form);
+    if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || res.success !== true) throw new Error('rejected');
+        ga('online_enrollment_interest_submit', 'pricing_preview');
+        if (typeof gtag !== 'undefined') { try { gtag('event', 'generate_lead', { event_category: 'lead', event_label: 'online_enrollment_interest' }); } catch (e2) {} }
+        form.style.display = 'none'; ok.style.display = 'block'; ok.focus();
+      })
+      .catch(function () {
+        fail('Sorry, that did not go through. Please try again or call <a href="tel:+15168474999">(516) 847-4999</a>.');
+      });
+  });
+});
+ + (99*b).toLocaleString('en-US') + ' for the first ' + months + ' months, then  { try { if (typeof gtag !== 'undefined') gtag('event', name, { event_category: 'lead', event_label: label }); } catch (e) {} }
+  function focusables() { return Array.prototype.filter.call(overlay.querySelectorAll('button, [href], input:not([type=hidden]):not([name=botcheck]), select, textarea'), function (el) { return el.offsetParent !== null && !el.disabled; }); }
+  function open() {
+    lastFocus = document.activeElement;
+    form.style.display = ''; ok.style.display = 'none'; err.style.display = 'none'; btn.disabled = false;
+    overlay.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    ga('online_enrollment_interest_open', 'pricing_preview');
+    setTimeout(function () { document.getElementById('enrollAddress').focus(); }, 60);
+  }
+  function close() {
+    overlay.classList.add('hidden'); document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  document.getElementById('enrollClose').addEventListener('click', close);
+  document.getElementById('enrollDone').addEventListener('click', close);
+  document.getElementById('enrollToContact').addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (overlay.classList.contains('hidden')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables(); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  function fail(msg) { err.innerHTML = msg; err.style.display = 'block'; btn.disabled = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    var v = email.value.trim();
+    if (!v || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.style.borderColor = '#D14343'; email.focus(); fail('Please enter a valid email address.'); return; }
+    email.style.borderColor = '';
+    if (btn.disabled) return;
+    btn.disabled = true;   // debounce: one submit, one inbox email
+    if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
+    if ((covered.value !== '' || occupied.value !== '') && !validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
+    var data = new FormData(form);
+    if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || res.success !== true) throw new Error('rejected');
+        ga('online_enrollment_interest_submit', 'pricing_preview');
+        if (typeof gtag !== 'undefined') { try { gtag('event', 'generate_lead', { event_category: 'lead', event_label: 'online_enrollment_interest' }); } catch (e2) {} }
+        form.style.display = 'none'; ok.style.display = 'block'; ok.focus();
+      })
+      .catch(function () {
+        fail('Sorry, that did not go through. Please try again or call <a href="tel:+15168474999">(516) 847-4999</a>.');
+      });
+  });
+});
+ + (regular*b).toLocaleString('en-US') + '. Promotional savings:  { try { if (typeof gtag !== 'undefined') gtag('event', name, { event_category: 'lead', event_label: label }); } catch (e) {} }
+  function focusables() { return Array.prototype.filter.call(overlay.querySelectorAll('button, [href], input:not([type=hidden]):not([name=botcheck]), select, textarea'), function (el) { return el.offsetParent !== null && !el.disabled; }); }
+  function open() {
+    lastFocus = document.activeElement;
+    form.style.display = ''; ok.style.display = 'none'; err.style.display = 'none'; btn.disabled = false;
+    overlay.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    ga('online_enrollment_interest_open', 'pricing_preview');
+    setTimeout(function () { document.getElementById('enrollAddress').focus(); }, 60);
+  }
+  function close() {
+    overlay.classList.add('hidden'); document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  document.getElementById('enrollClose').addEventListener('click', close);
+  document.getElementById('enrollDone').addEventListener('click', close);
+  document.getElementById('enrollToContact').addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (overlay.classList.contains('hidden')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables(); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  function fail(msg) { err.innerHTML = msg; err.style.display = 'block'; btn.disabled = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    var v = email.value.trim();
+    if (!v || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.style.borderColor = '#D14343'; email.focus(); fail('Please enter a valid email address.'); return; }
+    email.style.borderColor = '';
+    if (btn.disabled) return;
+    btn.disabled = true;   // debounce: one submit, one inbox email
+    if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
+    if ((covered.value !== '' || occupied.value !== '') && !validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
+    var data = new FormData(form);
+    if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || res.success !== true) throw new Error('rejected');
+        ga('online_enrollment_interest_submit', 'pricing_preview');
+        if (typeof gtag !== 'undefined') { try { gtag('event', 'generate_lead', { event_category: 'lead', event_label: 'online_enrollment_interest' }); } catch (e2) {} }
+        form.style.display = 'none'; ok.style.display = 'block'; ok.focus();
+      })
+      .catch(function () {
+        fail('Sorry, that did not go through. Please try again or call <a href="tel:+15168474999">(516) 847-4999</a>.');
+      });
+  });
+});
+ + ((regular-99)*b*months).toLocaleString('en-US') + '. No enrollment fee. Before applicable tax. Billing starts after agreement approval; no payment today.'; }
+  covered.addEventListener('input', updateEstimate); occupied.addEventListener('input', updateEstimate);
   function ga(name, label) { try { if (typeof gtag !== 'undefined') gtag('event', name, { event_category: 'lead', event_label: label }); } catch (e) {} }
   function focusables() { return Array.prototype.filter.call(overlay.querySelectorAll('button, [href], input:not([type=hidden]):not([name=botcheck]), select, textarea'), function (el) { return el.offsetParent !== null && !el.disabled; }); }
   function open() {
@@ -6301,6 +6468,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btn.disabled) return;
     btn.disabled = true;   // debounce: one submit, one inbox email
     if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
+    if ((covered.value !== '' || occupied.value !== '') && !validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
     var data = new FormData(form);
     if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
