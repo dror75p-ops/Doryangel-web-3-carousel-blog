@@ -33,12 +33,12 @@ const hostQueries = [
 ];
 const weak = { kind: 'weak-ctr', subject: 'Bronx Property Management Companies', evidence: 'Blended evidence.' };
 const profile = labelOpportunityHost(weak, hostQueries);
-check('profile-led query is labelled google-profile', profile.lever === LEVERS.PROFILE);
-check('match is case-insensitive', profile.lever !== LEVERS.UNKNOWN);
+check('legacy-heavy query is unverified', profile.lever === LEVERS.UNKNOWN);
+check('match is case-insensitive', profile.evidence.includes('70% of the impressions'));
 check('profile evidence keeps the original text', profile.evidence.startsWith('Blended evidence.'));
 check('profile evidence gives the share on the old address', /70% of the impressions are on the old address/.test(profile.evidence));
 check('profile evidence quotes www position on its own', /www\) sits at position 17\.2/.test(profile.evidence));
-check('profile evidence says the title is not the lever', /will not move the map listing/.test(profile.evidence) && /Google Business Profile is the lever/.test(profile.evidence));
+check('legacy evidence does not infer Maps or a lever', /Maps ranking and the appropriate lever are unverified/.test(profile.evidence));
 check('the input opportunity is not mutated', weak.lever === undefined && weak.evidence === 'Blended evidence.');
 
 const site = labelOpportunityHost({ kind: 'striking-distance', subject: 'bronx property management', evidence: 'E.' }, hostQueries);
@@ -47,7 +47,7 @@ check('website evidence quotes www position', /www\) sits at position 14\.1/.tes
 check('website evidence does not call the profile the lever', !/Google Business Profile is the lever/.test(site.evidence));
 
 const apexOnly = labelOpportunityHost({ kind: 'weak-ctr', subject: 'apex only query', evidence: 'E.' }, hostQueries);
-check('apex-only query is the profile', apexOnly.lever === LEVERS.PROFILE);
+check('apex-only query is unverified', apexOnly.lever === LEVERS.UNKNOWN);
 check('apex-only evidence says www does not appear', /does not appear for it/.test(apexOnly.evidence));
 
 const unknown = labelOpportunityHost({ kind: 'weak-ctr', subject: 'not in the split', evidence: 'E.' }, hostQueries);
@@ -61,9 +61,9 @@ check('page-level opportunity is website and untouched', page.lever === LEVERS.W
 check('orphan-links opportunity is website', labelOpportunityHost({ kind: 'missing-internal-links', subject: '5 posts', evidence: 'O.' }, hostQueries).lever === LEVERS.WEBSITE);
 check('labelOpportunityHosts maps every item', labelOpportunityHosts([weak, page], hostQueries).length === 2);
 check('labelOpportunityHosts tolerates null', labelOpportunityHosts(null, hostQueries).length === 0);
-check('hostShare: exactly half on apex counts as the profile',
+check('hostShare: exactly half on apex requires verification',
   labelOpportunityHost({ kind: 'weak-ctr', subject: 'q', evidence: 'E.' },
-    [{ query: 'q', hosts: { apex: { impressions: 50, clicks: 0, position: 2 }, www: { impressions: 50, clicks: 0, position: 20 } } }]).lever === LEVERS.PROFILE);
+    [{ query: 'q', hosts: { apex: { impressions: 50, clicks: 0, position: 2 }, www: { impressions: 50, clicks: 0, position: 20 } } }]).lever === LEVERS.UNKNOWN);
 check('hostShare counts beta in the total', Math.round(hostShare({ hosts: { apex: { impressions: 40 }, www: { impressions: 40 }, beta: { impressions: 20 } } }).apexShare * 100) === 40);
 
 // ── 2. Clarity without Vercel previews ───────────────────────────────────────
@@ -180,7 +180,7 @@ const html = m.renderImprovementSections({
   experiments: [], scout: { used: 0 }, gscCalls: 0,
   opportunities: labelOpportunityHosts([weak, { kind: 'striking-distance', subject: 'bronx property management', evidence: 'E.' }], hostQueries),
 });
-check('opportunity table shows the Google profile label', html.includes('>Google profile</span>'));
+check('opportunity table shows the Unverified label', html.includes('>Unverified</span>'));
 check('opportunity table shows the Website label', html.includes('>Website</span>'));
 check('daily email points to the decision email first', /use the separate "ACTION REQUIRED" email/.test(html));
 check('daily email explains the Create step and the receipt', /green <strong>Create<\/strong>/.test(html) && /approval received/.test(html));
