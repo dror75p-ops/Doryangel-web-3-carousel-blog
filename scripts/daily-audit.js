@@ -25,7 +25,7 @@ import {
   parseArloIds, QUEUE_COMMIT, extractHeadSeo,
 } from './lib/arlo-memory.js';
 import { KIND, KIND_LABEL, tallySheet, errorEntries, summariseByKind } from './lib/lead-counts.js';
-import { summariseBronxRank, positionMove, summariseFixedBronxRank, reliablePositionMove, FIXED_BRONX_TERMS, MIN_RANK_IMPRESSIONS } from './lib/bronx-rank.js';
+import { summariseBronxRank, summariseFixedBronxRank, reliablePositionMove, FIXED_BRONX_TERMS, MIN_RANK_IMPRESSIONS } from './lib/bronx-rank.js';
 import { labelOpportunityHosts, LEVERS, LEVER_LABEL } from './lib/opportunity-host.js';
 import { splitClarityPages, runScheduleLine } from './lib/report-hygiene.js';
 import { stripRelatedReading } from './lib/back-links.js';
@@ -716,7 +716,7 @@ async function fetchHostQueries(token, window) {
 // ─── Bronx basket ────────────────────────────────────────────────────────────
 //
 // Position for the Bronx property-management searches only, split into the
-// Google profile listing and the website. See scripts/lib/bronx-rank.js for why
+// legacy apex homepage and www URL observations. See scripts/lib/bronx-rank.js for why
 // the site-wide average was dropped. ONE request, with a SINGLE `contains`
 // filter: the API only accepts groupType 'and', so this is the safe shape (see
 // the warning in fetchWatchSeries). The narrower Bronx test runs in code.
@@ -2633,9 +2633,9 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
       const legacyShare = Math.round(
         (hostRows.filter(h => h.key !== 'www').reduce((n, h) => n + h.impressions, 0) / totalImpr) * 100
       );
-      hostBlock = `<p style="font-size:12px;color:#8B9BAE;margin:0 0 8px;">Which host Google is showing (all 308-redirect to www)</p>
+      hostBlock = `<p style="font-size:12px;color:#8B9BAE;margin:0 0 8px;">GSC impressions attributed to URL hosts</p>
       <table style="border-collapse:collapse;width:100%;margin-bottom:6px;border:1px solid #E2E8F0;border-radius:6px;overflow:hidden;">${rows}</table>
-      <p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">${legacyShare}% of impressions still land on a pre-cutover URL. Until that reaches 0, the site-wide average blends hosts that rank very differently, which is why the Bronx rankings above are split by host.</p>`;
+      <p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">${legacyShare}% of page-attributed impressions are on legacy hosts. This is a diagnostic, not a Maps measurement or proof of a migration fault. Property-level averages use a different aggregation and need not equal the sum of host rows.</p>`;
     }
 
     // ── What the traffic is actually made of ────────────────────────────────
@@ -2683,7 +2683,7 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
 
     // ── Bronx searches: the headline ────────────────────────────────────────
     // Position for the Bronx property-management searches, split into the
-    // Google profile listing and the website, last 7 days vs the 7 before.
+    // Legacy apex homepage and www URL observations, last 7 days vs the 7 before.
     // ⚠️ Keep the two halves apart; never put one blended number back here.
     // See scripts/lib/bronx-rank.js for the 2026-11-10 misreading this fixes.
     const bronx = snapshot.bronx;
@@ -3233,5 +3233,5 @@ export {
   runImprovementCycle, findOpportunities, finaliseRecommendations,
   classifyExperiment, renderImprovementSections, readCycleState, detectImplementation,
   gatherHistory, recentChanges, getMakeStats, getClarityStats, sendDigest,
-  getGA4Stats, summariseBrokerCampaign,
+  getGA4Stats, summariseBrokerCampaign, fetchBronxRank,
 };
