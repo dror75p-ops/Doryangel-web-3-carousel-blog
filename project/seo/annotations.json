@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "events": [
     {
       "date": "2026-04-25",
@@ -3176,6 +3176,11 @@
       "date": "2026-12-02",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-02"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "post",
+      "subject": "Auto-publish: new blog post 2026-12-04"
     }
   ]
 }
