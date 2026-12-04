@@ -187,6 +187,53 @@ check('daily email explains the Create step and the receipt', /green <strong>Cre
 check('the terminal command is kept only as a backup', /Backup for a legal-review item/.test(html) && html.indexOf('ACTION REQUIRED') < html.indexOf('queue-approved-post.js --id'));
 check('still no approval URL in the daily email', !/href="[^"]*(approve|webhook|hook\.make|hook\.eu1)/i.test(html));
 
+// ── 6. Rank attribution and full digest with synthetic GSC rows ───────────────
+const rankWindows = {month:{from:'2026-11-04',to:'2026-12-01'},prevWeek:{from:'2026-11-18',to:'2026-11-24'},week:{from:'2026-11-25',to:'2026-12-01'}};
+const rankQuery = 'bronx property management', lowQuery = 'property management bronx';
+const rankPageRows = [
+  {keys:['2026-11-20','http://doryangel.com/',rankQuery],impressions:60,position:1.3,clicks:0},
+  {keys:['2026-11-27','http://doryangel.com/',rankQuery],impressions:12,position:2.6,clicks:1},
+  {keys:['2026-11-20','https://www.doryangel.com/',rankQuery],impressions:60,position:19.5,clicks:0},
+  {keys:['2026-11-27','https://www.doryangel.com/',rankQuery],impressions:73,position:20.8,clicks:0},
+];
+const rankFixedRows = [
+  {keys:['2026-11-20',rankQuery],impressions:25,position:12,clicks:1},
+  {keys:['2026-11-27',rankQuery],impressions:25,position:8,clicks:2},
+  {keys:['2026-11-20',lowQuery],impressions:3,position:2,clicks:0},
+  {keys:['2026-11-27',lowQuery],impressions:4,position:18,clicks:0},
+];
+const priorStub = globalThis.fetch;
+const rankRequests = [];
+let failFixed = false;
+globalThis.fetch = async (url,opts) => {
+  if (!String(url).includes('searchconsole.googleapis.com')) return priorStub(url,opts);
+  const body=JSON.parse(opts.body);
+  rankRequests.push(body);
+  if (body.aggregationType==='byProperty' && failFixed) return new Response(JSON.stringify({error:{message:'synthetic fixed-query failure'}}),{status:503});
+  return new Response(JSON.stringify({rows:body.aggregationType==='byProperty'?rankFixedRows:rankPageRows}),{status:200});
+};
+const rankWindow = {startDate:rankWindows.month.from,endDate:rankWindows.month.to};
+const bronx = await m.fetchBronxRank('stub',rankWindow,rankWindows);
+check('rank integration makes two distinct GSC requests',rankRequests.length===2 && rankRequests[0].dimensions.join(',')==='date,page,query' && rankRequests[1].aggregationType==='byProperty' && rankRequests[1].dimensions.join(',')==='date,query');
+check('rank integration returns all ten fixed terms',bronx.fixed.length===10);
+const rankSnapshot={watch:[],topPages:[],totals:{clicks:2,impressions:100},bronx,hostQueries};
+await m.sendDigest({...base,resultType:'deduped',gsc:{snapshot:rankSnapshot}});
+const rankHtml=sent.at(-1).html;
+const rankRow=term=>rankHtml.match(new RegExp('<tr><td>'+term+'</td>[\\s\\S]*?</tr>'))?.[0]??'';
+check('digest explicitly does not report a Maps rank',rankHtml.includes('Google Maps / Local Pack: not measured.') && !rankHtml.includes('Google profile listing'));
+check('digest labels legacy host as diagnostic',rankHtml.includes('Legacy apex homepage (GSC)') && rankHtml.includes('NOT a Maps rank'));
+check('digest high-volume row displays improvement',rankRow(rankQuery).includes('▲ 4.0'));
+check('digest low-volume row has no movement arrow',rankRow(lowQuery).length>0 && !/[▲▼]/.test(rankRow(lowQuery)));
+check('digest missing query is null, not zero position',rankRow('bronx property manager').includes('— / 0'));
+check('digest includes exact comparison dates',rankHtml.includes('2026-11-25 – 2026-12-01') && rankHtml.includes('2026-11-18 – 2026-11-24'));
+check('digest avoids unsupported consolidation diagnosis',rankHtml.includes('not proof of a consolidation problem'));
+failFixed=true;
+const degradedRank=await m.fetchBronxRank('stub',rankWindow,rankWindows);
+check('failed fixed query retains valid legacy and www diagnostics',degradedRank.fixed===null && degradedRank.week.site.position===20.8);
+await m.sendDigest({...base,resultType:'deduped',gsc:{snapshot:{...rankSnapshot,bronx:degradedRank}}});
+check('digest reports unavailable fixed data without a fabricated result',sent.at(-1).html.includes('Fixed commercial query data unavailable'));
+await m.sendDigest({...base,resultType:'deduped',gsc:{snapshot:{...rankSnapshot,bronx:undefined}}});
+check('older snapshot safely renders explicit missing measurements',sent.at(-1).html.includes('Fixed commercial query data unavailable') && sent.at(-1).html.includes('Google Maps / Local Pack: not measured.'));
 globalThis.fetch = realFetch;
 console.log(`Report hygiene: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);
