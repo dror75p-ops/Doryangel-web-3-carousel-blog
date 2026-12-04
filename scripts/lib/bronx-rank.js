@@ -20,17 +20,11 @@
 // (manager, management company, apartment or building management). Job
 // searches are left out.
 //
-// The split, because the two halves rank nothing alike:
-//   - profile = the apex homepage (http(s)://doryangel.com/). That is the
-//     website link on the Google Business Profile, so its impressions are
-//     mostly the local pack. This is an inference from the link, stated as one
-//     in the email; GSC itself does not label local-pack results.
-//   - site    = any www.doryangel.com page (the organic website result).
-//   - other   = anything else (beta.doryangel.com, old apex paths such as /home).
-// Never add the halves into one number in the headline. Position is
-// impression-weighted within each half.
+// URL buckets are diagnostic only; GSC page attribution does not identify Maps.
+// Historical snapshot key "profile" denotes the apex homepage, not a business
+// profile. Retain the key for history compatibility. The fixed commercial basket
+// below is queried separately at property level; do not sum page rows into it.
 
-// Historical key `profile` is retained only for snapshot compatibility; it is NOT a Maps measurement.
 const PM_INTENT = /property manage|management compan|property manager|apartment management|building management|rental management/;
 const NOT_A_CLIENT = /\b(jobs?|careers?|hiring|salary|salaries|resume|intern(ship)?)\b/;
 
