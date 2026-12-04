@@ -1,0 +1,41 @@
+name: Read-only canonical inspection
+on:
+  push:
+    branches: [gpt/arlo-canonical-probe-20261205]
+    paths: ['.github/workflows/arlo-canonical-probe.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect Google indexed URLs (no writes)
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {createSign} from 'node:crypto';
+          try {
+            if(!process.env.GOOGLE_SA_KEY) throw Error('Credential unavailable');
+            const c=JSON.parse(process.env.GOOGLE_SA_KEY);
+            const now=Math.floor(Date.now()/1000);
+            const enc=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
+            const input=enc({alg:'RS256',typ:'JWT'})+'.'+enc({iss:c.client_email,scope:'https://www.googleapis.com/auth/webmasters.readonly',aud:'https://oauth2.googleapis.com/token',iat:now,exp:now+3600});
+            const sign=createSign('RSA-SHA256');sign.update(input);
+            const jwt=input+'.'+sign.sign(c.private_key,'base64url');
+            const auth=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:jwt}),signal:AbortSignal.timeout(30000)});
+            const token=(await auth.json()).access_token;
+            if(!auth.ok||!token) throw Error('OAuth failed: HTTP '+auth.status);
+            console.log('::add-mask::'+token);
+            let failed=false;
+            for(const inspectionUrl of ['https://www.doryangel.com/','http://doryangel.com/','https://doryangel.com/','https://beta.doryangel.com/']){
+              const res=await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({inspectionUrl,siteUrl:'sc-domain:doryangel.com',languageCode:'en-US'}),signal:AbortSignal.timeout(30000)});
+              const json=await res.json();
+              const s=json.inspectionResult?.indexStatusResult;
+              if(!res.ok||!s){console.log('INSPECTION '+JSON.stringify({inspectionUrl,httpStatus:res.status,errorStatus:json.error?.status??null}));failed=true;continue;}
+              console.log('INSPECTION '+JSON.stringify({inspectionUrl,verdict:s.verdict,coverageState:s.coverageState,googleCanonical:s.googleCanonical??null,userCanonical:s.userCanonical??null,lastCrawlTime:s.lastCrawlTime??null,indexingState:s.indexingState,pageFetchState:s.pageFetchState,robotsTxtState:s.robotsTxtState}));
+            }
+            if(failed)process.exitCode=1;
+          } catch(e){console.error('Inspection failed safely:',e.message);process.exitCode=1;}
+          JS
