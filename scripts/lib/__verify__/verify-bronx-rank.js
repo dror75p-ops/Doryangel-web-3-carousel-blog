@@ -7,7 +7,7 @@
 //   node scripts/lib/__verify__/verify-bronx-rank.js
 
 import { readFileSync } from 'fs';
-import { isBronxTarget, hostPart, summariseBronxRank, positionMove } from '../bronx-rank.js';
+import { isBronxTarget, hostPart, summariseBronxRank, positionMove, summariseFixedBronxRank, reliablePositionMove, FIXED_BRONX_TERMS } from '../bronx-rank.js';
 
 let failures = 0, checks = 0;
 function check(label, cond) {
@@ -88,14 +88,30 @@ check('no rows gives an empty query list', none.queries.length === 0);
 // ── Wiring in daily-audit.js ──
 const audit = readFileSync('./scripts/daily-audit.js', 'utf8');
 const fetchSrc = audit.slice(audit.indexOf('async function fetchBronxRank'), audit.indexOf('// Sums a slice of the daily series.'));
-check('the fetch uses one filter with groupType "and"', /groupType:\s*'and'/.test(fetchSrc) && (fetchSrc.match(/dimension:\s*'query'/g) || []).length === 1);
+check('the fetch uses one filter with groupType "and"', /groupType:\s*'and'/.test(fetchSrc) && (fetchSrc.match(/dimension:\s*'query'/g) || []).length === 2);
 check('the fetch splits by date, page and query', /dimensions:\s*\['date',\s*'page',\s*'query'\]/.test(fetchSrc));
 check('a failed fetch fails soft', /Bronx basket unavailable/.test(audit));
 check('the email leads with the Bronx searches', /Bronx property-management searches: position/.test(audit));
-check('the email shows profile and website apart', /bronxHalf\('Google profile listing'/.test(audit) && /bronxHalf\('Website/.test(audit));
+check('the email shows legacy and website apart, never as Maps', /bronxHalf\('Legacy apex homepage \(GSC\)'/.test(audit) && /bronxHalf\('Website/.test(audit));
 check('the site-wide average is kept, labelled as all searches', /Avg position, ALL searches \(site-wide\)/.test(audit));
 check('no unlabelled "Avg position" row is left', !/>Avg position</.test(audit));
 check('the email explains how the two rankings differ', /Read the two side by side/.test(audit));
 
+// Regression: fixed basket retains missing terms, excludes out-of-basket terms and uses property rows.
+const f = summariseFixedBronxRank([
+  {keys:['2026-11-03','bronx property management'], impressions:10,position:4,clicks:1},
+  {keys:['2026-11-04','bronx property management'], impressions:20,position:7,clicks:2},
+  {keys:['2026-10-28','bronx property management'], impressions:30,position:10,clicks:0},
+  {keys:['2026-11-03','luxury property management new york'], impressions:100,position:99},
+  {keys:['2026-11-03','property management bronx'], impressions:2,position:1},
+],windows);
+check('fixed set is 10 unique terms', FIXED_BRONX_TERMS.length === 10 && new Set(FIXED_BRONX_TERMS).size === 10 && f.length === 10);
+check('fixed query weighted position and clicks', f[0].week.position === 6 && f[0].week.impressions === 30 && f[0].week.clicks === 3);
+check('fixed query compares independent windows', reliablePositionMove(f[0].week,f[0].prevWeek) === 4);
+check('low volume does not produce a movement arrow', reliablePositionMove(f[1].week,f[0].prevWeek) === null);
+check('zero impressions stay null', f[2].week.position === null && f[2].week.impressions === 0);
+check('unrelated query never enters fixed basket', !f.some(q=>q.query.includes('luxury')));
+check('fixed fetch is property-level, without page dimension', /dimensions:\s*\['date',\s*'query'\],\s*aggregationType:\s*'byProperty'/.test(fetchSrc));
+check('Maps is explicitly not measured', audit.includes('Google Maps / Local Pack: not measured.'));
 console.log(`verify-bronx-rank: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);
