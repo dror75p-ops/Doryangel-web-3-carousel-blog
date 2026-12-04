@@ -1474,24 +1474,6 @@ footer {
   .hero-office-hq { margin: 14px 0 0; font-size: 12px; color: var(--text-muted); }
 }
 
-/* P01: restrained owner-focused presentation; original type, palette and navigation. */
-.hero-wrap { background: #F4F8FF; }
-.hero-wrap::after { display: none; animation: none; }
-.hero h1 { font-weight: 400; }
-.hero-sub { margin-bottom: 24px; }
-.hero-trust { display: grid; grid-template-columns: 1fr; justify-items: start; text-align: left; margin: 24px auto 20px; max-width: 460px; gap: 0; border-top: 1px solid var(--grey-mid); }
-.hero-trust li { display: block; width: 100%; padding: 9px 0; border-bottom: 1px solid var(--grey-mid); font-size: 14px; font-weight: 500; line-height: 1.45; }
-.hero-trust li::before { content: "—"; margin-right: 9px; color: var(--blue); }
-.hero-visual .turtle-accent { display: none; }
-@media (min-width: 1024px) {
-  .hero-trust { margin-left: 0; margin-right: 0; }
-  .hero-office { border-radius: 8px; box-shadow: none; border-top: 3px solid var(--blue); }
-}
-@media (max-width: 480px) {
-  .hero h1 br { display: none; }
-  .hero-actions .btn-primary { box-sizing: border-box; text-align: center; }
-}
-
 /* ===== COOKIE CONSENT BANNER ===== */
 #cookie-banner {
   position: fixed; left: 16px; right: 16px; bottom: 16px;
@@ -2776,27 +2758,34 @@ retell-chat-web-component {
 
 <!-- HERO -->
 <div class="hero-wrap" id="main-content">
+<div class="hero-skyline" id="hero-skyline" aria-hidden="true">
+  <div class="hero-photo active" role="img" aria-label="NYC residential street with apartment buildings" style="background-image:url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1000&q=60&auto=format,compress&fit=crop')"></div>
+  <div class="hero-photo" role="img" aria-label="Modern apartment building facade in New York City" data-bg="background-image:url('https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=1000&q=60&auto=format,compress&fit=crop')"></div>
+  <div class="hero-photo" role="img" aria-label="NYC neighborhood with brownstone buildings" data-bg="background-image:url('https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=1000&q=60&auto=format,compress&fit=crop')"></div>
+  <div class="hero-photo" role="img" aria-label="Bronx residential property exterior" data-bg="background-image:url('https://images.unsplash.com/photo-1538970272646-f61fabb3a8a2?w=1000&q=60&auto=format,compress&fit=crop')"></div>
+  <div class="hero-photo" role="img" aria-label="NYC high-rise residential tower architecture" data-bg="background-image:url('./assets/photo-hero-nyc-tower.jpg');background-image:image-set(url('./assets/photo-hero-nyc-tower.webp') type('image/webp'), url('./assets/photo-hero-nyc-tower.jpg') type('image/jpeg'))"></div>
+  <div class="hero-photo" role="img" aria-label="Brick rowhouse in a New York City neighborhood with a for-sale sign" data-bg="background-image:url('./assets/photo-hero-for-sale.jpg');background-image:image-set(url('./assets/photo-hero-for-sale.webp') type('image/webp'), url('./assets/photo-hero-for-sale.jpg') type('image/jpeg'))"></div>
+</div>
 <div class="hero">
   <div class="hero-content">
-    <div class="hero-eyebrow">DoryAngel LLC<span class="hero-eyebrow-tail"> — Local property management since 2010</span></div>
+    <div class="hero-eyebrow">Bronx Property Management<span class="hero-eyebrow-tail"> — Trust, Transparency, Peace of Mind</span></div>
     <!-- No .reveal here on purpose: this H1 is the LCP element, and .reveal starts at
          opacity:0, which makes it ineligible for LCP until the fade finishes — the swap
          then re-registers it as a late candidate (measured 6.7s). Painting it
          immediately puts LCP back at ~0.3s. -->
-    <h1>Bronx property management<br> wherever you live.</h1>
-    <p class="hero-sub">Own or manage rental property in the Bronx? Whether you live nearby or across the United States, our local team coordinates tenants, repairs and NYC compliance. Owners receive rent directly and can review expenses and open tasks online.</p>
+    <h1>Your Property, Cared For<br>Like It&rsquo;s Our Own.<br><span class="hero-promise" id="hero-promise"><span class="hero-mask"><em class="hero-rotator" id="hero-rotator">Real Peace of Mind.</em></span><svg class="hero-underline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5 C 60 3, 150 3, 297 6.5"/></svg></span></h1>
+    <p class="hero-sub">We treat your building like our own — proactive care, clear monthly Owner Statements, and a team that actually picks up the phone. Flat-fee management with local Bronx support.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
-        Get My Management Quote
+        Get My Free Rental Analysis
         <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
       </a>
       <a href="tel:+15168474999" class="btn-secondary">Schedule a Bronx Office Meeting</a>
     </div>
-    <ul class="hero-trust" aria-label="What you get as an owner">
-      <li>Flat monthly management fee</li>
-      <li>Rent paid directly to you</li>
-      <li>No monthly management fee on vacant units</li>
-      <li>Online owner statements and task visibility</li>
+    <ul class="hero-trust" aria-label="Why owners choose DoryAngel">
+      <li><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg><span>Bronx office meetings by appointment</span></li>
+      <li><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg><span>Rent paid directly to owners</span></li>
+      <li><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg><span>No management fee on vacant units</span></li>
     </ul>
 
     <!-- Rating mirrors the testimonials badge and the aggregateRating JSON-LD in <head>.
@@ -2809,6 +2798,23 @@ retell-chat-web-component {
       </div>
     </a>
 
+    <div class="hero-stats">
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years in NYC</div>
+      </div>
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Properties managed</div>
+      </div>
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        <div class="stat-num">2 hr</div>
+        <div class="stat-label">Avg. response time</div>
+      </div>
+    </div>
   </div>
 
   <div class="hero-visual">
@@ -2816,8 +2822,8 @@ retell-chat-web-component {
          screens are still cross-faded in #about). No photos of people or the office on purpose. -->
     <div class="hero-office">
       <div class="hero-office-tag">Bronx Office Meetings</div>
-      <h2>Local team. Remote access.</h2>
-      <div class="hero-office-row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div>440 E 140th St, Bronx, NY 10454<span class="hero-office-sub">Meet in person by appointment or contact us remotely.</span></div></div>
+      <h2>Meet us in person</h2>
+      <div class="hero-office-row"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div>440 E 140th St, Bronx, NY 10454<span class="hero-office-sub">Face-to-face meetings by appointment only</span></div></div>
       <a class="hero-office-call" href="tel:+15168474999">Call (516) 847-4999 to schedule</a>
       <p class="hero-office-hq">Headquarters: 557 Grand Concourse #4123, Bronx, NY 10451</p>
     </div>
@@ -3448,8 +3454,10 @@ the Google-reviews block, and the toolkit moved below it. Data: 3-4 inquiries/mo
 <section class="contact-section" id="contact">
   <div class="section-inner">
     <div class="section-label">Get in Touch</div>
-    <h2 class="section-title reveal">Request a management quote<br>or free rental analysis</h2>
-    <p class="section-sub">Tell us where the property is and what support you need. We welcome owners and property managers based anywhere in the United States. For properties outside the Bronx, include the property city or ZIP code so we can confirm service availability. Request a management quote or free rental analysis with no obligation.</p>
+    <!-- Heading matches the CTA buttons: they all say "Free Rental Analysis", so the
+         page they land on has to promise the same thing. -->
+    <h2 class="section-title reveal">Get your free<br>rental analysis</h2>
+    <p class="section-sub">Tell us about your property and we'll prepare a realistic market rent range for your unit — free, and with no obligation. We welcome owners and property managers based anywhere in the United States. If your property is outside the Bronx, include its city or ZIP code so we can confirm how we can help.</p>
 
     <div class="contact-layout">
       <div class="contact-info">
@@ -4207,7 +4215,7 @@ the Google-reviews block, and the toolkit moved below it. Data: 3-4 inquiries/mo
         <span>Most of our clients started as DIY landlords. When you're ready, we're here.</span>
       </div>
       <a href="#contact" class="tools-cta-strip-btn">
-        Send My Property Inquiry &rarr;
+        Get Your Free Rental Analysis &rarr;
       </a>
     </div>
 
