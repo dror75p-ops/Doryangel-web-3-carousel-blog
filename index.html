@@ -364,6 +364,8 @@ nav.bar-hidden { top: 0; }
   max-width: 100%;
   text-wrap: pretty;
 }
+.hero-sub .hero-pricing-link { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero-sub .hero-pricing-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .btn-primary {
   background: var(--blue); color: white;
@@ -2774,7 +2776,7 @@ retell-chat-web-component {
          then re-registers it as a late candidate (measured 6.7s). Painting it
          immediately puts LCP back at ~0.3s. -->
     <h1>Your Property, Cared For<br>Like It&rsquo;s Our Own.<br><span class="hero-promise" id="hero-promise"><span class="hero-mask"><em class="hero-rotator" id="hero-rotator">Real Peace of Mind.</em></span><svg class="hero-underline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5 C 60 3, 150 3, 297 6.5"/></svg></span></h1>
-    <p class="hero-sub">We treat your building like our own — proactive care, clear monthly Owner Statements, and a team that actually picks up the phone. Flat-fee management with local Bronx support.</p>
+    <p class="hero-sub">We treat your building like our own — proactive care, clear monthly Owner Statements, and a team that actually picks up the phone. <a href="#pricing" class="hero-pricing-link">Flat-fee management</a> with local Bronx support.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
         Get My Free Rental Analysis
