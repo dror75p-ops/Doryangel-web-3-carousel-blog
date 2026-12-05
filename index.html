@@ -5196,6 +5196,7 @@ async function handleFormSubmit(e) {
       const tcpaEl  = form.querySelector('[name="tcpa-consent"]');
       fetch('https://hook.eu1.make.com/8hmzcp8p8qexbtbmb90n0gn4u9a5jix7', {
         method: 'POST',
+        keepalive: true, // Reuse PR #279: best-effort confirmation request across navigation.
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: (firstName + ' ' + lastName).trim(),
