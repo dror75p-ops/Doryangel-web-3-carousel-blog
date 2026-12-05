@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "events": [
     {
       "date": "2026-04-25",
@@ -3181,6 +3181,16 @@
       "date": "2026-12-04",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-04"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "P02: contextual consultation pilot on three existing articles (#374)"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "DAWEB-20: add December HPD annual bed bug report (#373)"
     }
   ]
 }
