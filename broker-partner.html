@@ -221,6 +221,29 @@ button { cursor: pointer; font-family: inherit; }
   letter-spacing: 0.07em; text-transform: uppercase; margin-top: 4px;
 }
 
+/* ─── BROKER AI TOOLS — planned access ─── */
+.bp-ai-section { background: var(--grey-light); }
+.bp-ai-intro { max-width: 720px; margin: 0 auto 32px; text-align: center; }
+.bp-ai-intro .section-title { margin-bottom: 12px; }
+.bp-ai-tools { max-width: 900px; margin: 0 auto 28px; }
+.bp-ai-tool { background: #fff; border: 1px solid var(--grey-mid); border-radius: var(--radius); padding: 24px; min-width: 0; }
+.bp-ai-tool .tool-name { font-size: 22px; }
+.bp-ai-access { max-width: 900px; margin: 0 auto; padding: 26px; background: #fff; border: 1px solid var(--grey-mid); border-radius: var(--radius); }
+.bp-ai-access h3 { font-size: 18px; color: var(--navy); margin-bottom: 18px; }
+.bp-ai-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; }
+.bp-ai-steps li { min-width: 0; }
+.bp-ai-num { display: block; color: #245D99; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.bp-ai-steps strong { display: block; font-size: 15px; line-height: 1.4; color: var(--navy); margin-bottom: 6px; }
+.bp-ai-steps p { font-size: 13px; line-height: 1.65; color: var(--text-muted); }
+.bp-ai-note { border-top: 1px solid var(--grey-mid); padding-top: 16px; margin-top: 22px; color: var(--text-muted); font-size: 13px; }
+@media (max-width: 768px) {
+  .bp-ai-intro { margin-bottom: 24px; text-align: left; }
+  .bp-ai-tools { grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+  .bp-ai-tool, .bp-ai-access { padding: 20px; }
+  .bp-ai-steps { grid-template-columns: 1fr; gap: 18px; }
+  .bp-ai-steps li + li { padding-top: 16px; border-top: 1px solid var(--grey-mid); }
+}
+
 /* ─── THE DEAL ─── */
 .deal-steps { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; }
 .deal-step {
@@ -721,6 +744,50 @@ input[type=range]::-moz-range-thumb {
           <div class="stat-lbl">Per Property, Per Quarter</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BROKER AI TOOLS — PREVIEW OF PLANNED ACCESS ═══════ -->
+<section id="broker-ai-tools" class="sec bp-ai-section" aria-labelledby="bp-ai-title">
+  <div class="wrap">
+    <div class="bp-ai-intro">
+      <div class="eyebrow">Broker AI Tools · Coming Soon</div>
+      <h2 class="section-title" id="bp-ai-title">Better Tools. Better Property Decisions.</h2>
+      <p class="section-sub">Explore property risks and investment opportunities with tools designed for real estate brokers.</p>
+    </div>
+    <div class="grid-2 bp-ai-tools">
+      <article class="bp-ai-tool">
+        <div class="tool-icon-wrap"><i data-lucide="clipboard-check" aria-hidden="true"></i></div>
+        <h3 class="tool-name">NYC Compliance Check</h3>
+        <p class="tool-desc">Understand violations, compliance risks and potential property costs.</p>
+      </article>
+      <article class="bp-ai-tool">
+        <div class="tool-icon-wrap"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></div>
+        <h3 class="tool-name">Deal Analyzer</h3>
+        <p class="tool-desc">Evaluate property value, operating costs and potential investment returns.</p>
+      </article>
+    </div>
+    <div class="bp-ai-access">
+      <h3>How free broker access will work</h3>
+      <ol class="bp-ai-steps">
+        <li>
+          <span class="bp-ai-num">01 · TRY</span>
+          <strong>First use is free</strong>
+          <p>No registration or payment required for your first use.</p>
+        </li>
+        <li>
+          <span class="bp-ai-num">02 · REGISTER</span>
+          <strong>Registration required for second use</strong>
+          <p>Provide your name, email and full address to unlock further access. Broker license number is optional.</p>
+        </li>
+        <li>
+          <span class="bp-ai-num">03 · CONTINUE</span>
+          <strong>Free access for registered brokers</strong>
+          <p>Continue using the broker tools after registration, without a payment requirement.</p>
+        </li>
+      </ol>
+      <p class="bp-ai-note">This broker access program is planned and not yet available. Tool access is separate from the property management partnership application.</p>
     </div>
   </div>
 </section>
@@ -1319,6 +1386,7 @@ input[type=range]::-moz-range-thumb {
         <div class="footer-links">
           <a href="#the-deal">The Deal</a>
           <a href="#your-income">Your Income</a>
+          <a href="#broker-ai-tools">Broker AI Tools</a>
           <a href="#faq">FAQ</a>
           <a href="#request-beta-access">Request Access</a>
         </div>
