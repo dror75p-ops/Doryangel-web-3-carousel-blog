@@ -491,6 +491,7 @@ input[type=range]::-moz-range-thumb {
 }
 .form-input:focus { border-color: var(--blue); }
 .form-input.error { border-color: #DC2626; }
+.form-card:focus-visible, .form-input:focus-visible, .form-submit:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .form-error { font-size: 11px; color: #DC2626; margin-top: 4px; }
 .form-submit {
   width: 100%; background: var(--blue); color: #fff;
@@ -613,6 +614,9 @@ input[type=range]::-moz-range-thumb {
   .breakdown-item { padding: 14px 0; border-left: none !important; border-top: 1px solid var(--grey-mid); }
   .breakdown-item:first-child { border-top: none; }
   .cta-grid { grid-template-columns: 1fr; gap: 32px; }
+  .form-card { padding: 28px 20px; min-width: 0; }
+  .form-input { font-size: 16px; }
+  .hero-actions { margin-bottom: 28px; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .bp-nav-links { display: none; }
   .bp-nav-divider { display: none; }
@@ -656,7 +660,7 @@ input[type=range]::-moz-range-thumb {
         <path d="M15.5 8.5h-7a.5.5 0 0 0-.45.72l2.2 4.78H8a1 1 0 0 0 0 2h2.5l.5 4h-1a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2h-1l.5-4H16a1 1 0 0 0 0-2h-2.25l2.2-4.78A.5.5 0 0 0 15.5 8.5z"/>
       </svg>
     </button>
-    <button class="bp-nav-cta" onclick="scrollToSection('request-beta-access')">Request Beta Access</button>
+    <button class="bp-nav-cta" onclick="scrollToSection('form-card')">Request Beta Access</button>
     <button class="bp-icon-btn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" id="hamburger-btn">
       <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true" id="hamburger-icon">
         <rect y="0" width="22" height="2.5" rx="1.25" fill="white"/>
@@ -671,7 +675,7 @@ input[type=range]::-moz-range-thumb {
     <a href="#faq" onclick="closeMenu()">FAQ</a>
     <a href="index.html">← Back to DoryAngel.com</a>
     <div class="mob-cta">
-      <button onclick="closeMenu(); scrollToSection('request-beta-access')">Request Beta Access</button>
+      <button onclick="closeMenu(); scrollToSection('form-card')">Request Beta Access</button>
     </div>
   </div>
 </header>
@@ -683,13 +687,13 @@ input[type=range]::-moz-range-thumb {
   <div class="wrap" style="width:100%;">
     <div class="hero-inner">
       <div class="hero-eyebrow">United States · Broker Partner Program · Beta 2026</div>
-      <h1 class="hero-title">Keep Being a Broker.<br>Start Getting Paid Like an Owner.</h1>
+      <h1 class="hero-title">Your Clients. Your Relationships.<br>Our Management.</h1>
       <p class="hero-sub">
-        Keep doing what you do as a broker. We handle property management behind the scenes —
+        You keep the relationship with your clients. DoryAngel handles property management behind the scenes —
         and you earn $50 a month for every unit the owners you refer put under management. We run 99% of the work. You visit each property once a quarter.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" onclick="scrollToSection('request-beta-access')">Request Beta Access</button>
+        <button class="btn-primary" onclick="scrollToSection('form-card')">Request Beta Access</button>
         <a href="#the-deal" class="btn-outline-white">See How It Works</a>
       </div>
       <div class="hero-stats">
@@ -1215,38 +1219,38 @@ input[type=range]::-moz-range-thumb {
           </div>
         </div>
       </div>
-      <div class="form-card" id="form-card">
+      <div class="form-card" id="form-card" tabindex="-1" aria-labelledby="broker-form-title">
         <div id="form-wrap">
-          <div class="form-title">Request Beta Access</div>
-          <p class="form-sub">No commitment required. We'll reach out within 2 business days.</p>
+          <h3 class="form-title" id="broker-form-title">Request Beta Access</h3>
+          <p class="form-sub">Tell us about your brokerage and potential units. No commitment required. We'll reach out within 2 business days.</p>
           <form id="broker-form" onsubmit="handleBrokerSubmit(event)" novalidate>
             <input type="hidden" name="access_key" value="6991fa6b-8f6c-4c24-9167-b7ee52026a98">
             <input type="hidden" name="subject" value="New Broker Partner Application — DoryAngel">
             <input type="hidden" name="from_name" value="DoryAngel Broker Partner Page">
             <div class="form-group">
               <label class="form-label" for="bp-name">Full Name</label>
-              <input class="form-input" id="bp-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name">
-              <div class="form-error" id="err-name"></div>
+              <input class="form-input" id="bp-name" required aria-invalid="false" aria-describedby="err-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name">
+              <div class="form-error" id="err-name" aria-live="polite"></div>
             </div>
             <div class="form-group">
               <label class="form-label" for="bp-email">Email Address</label>
-              <input class="form-input" id="bp-email" name="email" type="email" placeholder="jane@abcrealty.com" autocomplete="email">
-              <div class="form-error" id="err-email"></div>
+              <input class="form-input" id="bp-email" required aria-invalid="false" aria-describedby="err-email" name="email" type="email" placeholder="jane@abcrealty.com" autocomplete="email">
+              <div class="form-error" id="err-email" aria-live="polite"></div>
             </div>
             <div class="form-group">
               <label class="form-label" for="bp-phone">Phone Number</label>
-              <input class="form-input" id="bp-phone" name="phone" type="tel" placeholder="(212) 555-0100" autocomplete="tel">
-              <div class="form-error" id="err-phone"></div>
+              <input class="form-input" id="bp-phone" required aria-invalid="false" aria-describedby="err-phone" name="phone" type="tel" placeholder="(212) 555-0100" autocomplete="tel">
+              <div class="form-error" id="err-phone" aria-live="polite"></div>
             </div>
             <div class="form-group">
               <label class="form-label" for="bp-brokerage">Brokerage Name</label>
-              <input class="form-input" id="bp-brokerage" name="brokerage" type="text" placeholder="ABC Realty Group" autocomplete="organization">
-              <div class="form-error" id="err-brokerage"></div>
+              <input class="form-input" id="bp-brokerage" required aria-invalid="false" aria-describedby="err-brokerage" name="brokerage" type="text" placeholder="ABC Realty Group" autocomplete="organization">
+              <div class="form-error" id="err-brokerage" aria-live="polite"></div>
             </div>
             <div class="form-group">
               <label class="form-label" for="bp-units">Approx. Units You Could Bring</label>
-              <input class="form-input" id="bp-units" name="units" type="number" min="1" placeholder="10">
-              <div class="form-error" id="err-units"></div>
+              <input class="form-input" id="bp-units" required aria-invalid="false" aria-describedby="err-units" name="units" type="number" min="1" step="1" inputmode="numeric" placeholder="10">
+              <div class="form-error" id="err-units" aria-live="polite"></div>
             </div>
             <button type="submit" class="form-submit">Submit Application</button>
             <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:10px;line-height:1.5;">By submitting this form you agree to our <a href="privacy.html" style="color:var(--blue);">Privacy Policy</a>. Your information is used solely to contact you about the DoryAngel Broker Partner Program.</p>
@@ -1340,7 +1344,10 @@ document.getElementById('copy-year').textContent = new Date().getFullYear();
 
 function scrollToSection(id) {
   var el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!el) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (id === 'form-card') el.focus({ preventScroll: true });
+  el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
 }
 
 /* ─ Mobile menu ─ */
@@ -1398,6 +1405,8 @@ function toggleFAQ(btn) {
 /* ─ Form ─ */
 function handleBrokerSubmit(e) {
   e.preventDefault();
+  var btn = e.target.querySelector('.form-submit');
+  if (btn.disabled) return;
   var name      = document.getElementById('bp-name').value.trim();
   var email     = document.getElementById('bp-email').value.trim();
   var phone     = document.getElementById('bp-phone').value.trim();
@@ -1408,7 +1417,9 @@ function handleBrokerSubmit(e) {
   function setErr(id, msg) {
     var el = document.getElementById(id);
     el.textContent = msg;
-    document.getElementById(id.replace('err-', 'bp-')).classList.toggle('error', !!msg);
+    var field = document.getElementById(id.replace('err-', 'bp-'));
+    field.classList.toggle('error', !!msg);
+    field.setAttribute('aria-invalid', String(!!msg));
   }
 
   var emailOk = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -1416,16 +1427,20 @@ function handleBrokerSubmit(e) {
   setErr('err-email',     emailOk   ? '' : 'Enter a valid email address');
   setErr('err-phone',     phone     ? '' : 'Required');
   setErr('err-brokerage', brokerage ? '' : 'Required');
-  setErr('err-units',     (units && parseInt(units) >= 1) ? '' : 'Enter a valid unit count');
+  var unitsOk = units !== '' && Number.isSafeInteger(Number(units)) && Number(units) >= 1;
+  setErr('err-units',     unitsOk ? '' : 'Enter a positive whole number');
 
   if (!name)      valid = false;
   if (!emailOk)   valid = false;
   if (!phone)     valid = false;
   if (!brokerage) valid = false;
-  if (!units || parseInt(units) < 1) valid = false;
-  if (!valid) return;
+  if (!unitsOk) valid = false;
+  if (!valid) {
+    var firstInvalid = e.target.querySelector('[aria-invalid="true"]');
+    if (firstInvalid) firstInvalid.focus();
+    return;
+  }
 
-  var btn = e.target.querySelector('.form-submit');
   btn.disabled = true;
   btn.textContent = 'Submitting…';
 
@@ -1465,10 +1480,20 @@ function handleBrokerSubmit(e) {
 }
 
 function resetBrokerForm() {
-  document.getElementById('broker-form').reset();
+  var form = document.getElementById('broker-form');
+  form.reset();
+  var btn = form.querySelector('.form-submit');
+  btn.disabled = false;
+  btn.textContent = 'Submit Application';
+  form.querySelectorAll('.form-input').forEach(function(field) {
+    field.classList.remove('error');
+    field.setAttribute('aria-invalid', 'false');
+  });
+  form.querySelectorAll('.form-error').forEach(function(error) { error.textContent = ''; });
   document.getElementById('form-success').style.display = 'none';
   document.getElementById('form-wrap').style.display    = 'block';
   updateCalc(10);
+  document.getElementById('bp-name').focus();
 }
 
 /* ─ Lucide icons ─ */
