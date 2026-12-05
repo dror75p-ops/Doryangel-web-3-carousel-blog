@@ -941,7 +941,7 @@ footer a:hover { text-decoration: underline; }
 <div class="toast" id="toast">
   <div>
     <div class="t-ttl">Calendar Unlocked</div>
-    <div class="t-body">All 47 tasks revealed. First reminder arrives June 1 — check your inbox for May's full list.</div>
+    <div class="t-body">All <span data-annual-task-count>47</span> tasks revealed. First reminder arrives June 1 — check your inbox for May's full list.</div>
   </div>
 </div>
 
@@ -973,7 +973,7 @@ footer a:hover { text-decoration: underline; }
       May 2026 — Your Current Month
     </div>
     <h2 class="may-preview-title">Your Property Maintenance Checklist for May</h2>
-    <p class="may-preview-sub">These 4 tasks are due this month for every Bronx landlord. We're sharing them free — no signup needed. Miss any of them and you risk HPD violations, fines, or emergency repair costs.</p>
+    <p class="may-preview-sub">These 4 tasks are on this month’s checklist. Requirements depend on your building type. We're sharing them free — no signup needed.</p>
 
     <div class="may-tasks-grid">
       <div class="may-task-card">
@@ -1055,7 +1055,7 @@ footer a:hover { text-decoration: underline; }
 
       <!-- Stat chips -->
       <div class="stat-row">
-        <div class="stat-chip"><div class="sn">47</div><div class="sl">PM &amp; HPD Tasks</div></div>
+        <div class="stat-chip"><div class="sn"><span data-annual-task-count>47</span></div><div class="sl">PM &amp; HPD Tasks</div></div>
         <div class="stat-chip"><div class="sn">14</div><div class="sl">HPD Critical</div></div>
         <div class="stat-chip"><div class="sn">12</div><div class="sl">Months</div></div>
         <div class="stat-chip promo">
@@ -1079,7 +1079,7 @@ footer a:hover { text-decoration: underline; }
 
       <div class="inside-box">
         <div class="inside-title">What You Unlock</div>
-        <div class="inside-row"><div class="ir-dot"></div>47 preventive maintenance tasks &amp; HPD regulations</div>
+        <div class="inside-row"><div class="ir-dot"></div><span data-annual-task-count>47</span> preventive maintenance tasks &amp; HPD regulations</div>
         <div class="inside-row"><div class="ir-dot"></div>Monthly email on the 1st — zero effort required</div>
         <div class="inside-row"><div class="ir-dot"></div>HPD, DOB &amp; FDNY requirements, Bronx-specific</div>
         <div class="inside-row"><div class="ir-dot"></div>Seasonal prep checklists for heat, cooling &amp; more</div>
@@ -1542,23 +1542,28 @@ footer a:hover { text-decoration: underline; }
     <div class="mc" id="mc-dec">
       <div class="mc-head">
         <span class="mc-name">December</span>
-        <span class="mc-badge">4 Tasks</span>
+        <span class="mc-badge">5 Tasks</span>
         <span class="mc-streak"><span class="mc-streak-icon">&#10003;</span><span class="mc-streak-txt">Unlocked</span></span>
       </div>
       <div class="mc-body">
         <div class="first-task">
-          <div class="task-row"><div class="tdot r"></div><div class="task-name">Year-End Compliance Audit <span class="tag r">HPD</span></div></div>
-          <div class="task-why">Pull all HPD, DOB, and ECB violation reports. Resolve Class B and C violations before new year to reset your risk profile.</div>
+          <div class="task-row"><div class="tdot r"></div><div class="task-name">Annual Bed Bug Report <span class="tag r">HPD</span></div></div>
+          <div class="task-why">NYC multiple dwelling owners must file the annual bed bug report with HPD from December 1–31, even if no infestations occurred. Filing is free. <a href="https://www.nyc.gov/site/hpd/services-and-information/bedbugs.page" target="_blank" rel="noopener noreferrer">HPD instructions and filing</a>.</div>
         </div>
         <div class="locked-area">
           <div class="locked-rows">
+            <div class="locked-row"><div class="tdot r"></div>Year-End Compliance Audit</div>
             <div class="locked-row"><div class="tdot a"></div>Snow Removal Contract &amp; Plan</div>
             <div class="locked-row"><div class="tdot g"></div>Capital Improvement Plan Final</div>
             <div class="locked-row"><div class="tdot g"></div>Tenant Year-End Communication</div>
           </div>
-          <div class="lock-veil" onclick="scrollToForm()"><div class="lv-icon">&#128274;</div><div class="lv-label">Unlock 3 more</div></div>
+          <div class="lock-veil" onclick="scrollToForm()"><div class="lv-icon">&#128274;</div><div class="lv-label">Unlock 4 more</div></div>
         </div>
         <div class="task-list">
+          <div class="task">
+            <div class="task-row"><div class="tdot r"></div><div class="task-name">Year-End Compliance Audit <span class="tag r">HPD</span></div></div>
+          <div class="task-why">Pull all HPD, DOB, and ECB violation reports. Resolve Class B and C violations before new year to reset your risk profile.</div>
+          </div>
           <div class="task">
             <div class="task-row"><div class="tdot a"></div><div class="task-name">Snow Removal Contract &amp; Plan <span class="tag a">Seasonal</span></div></div>
             <div class="task-why">NYC requires snow removal within 4 hours of daytime snowfall. No contract = personal liability for slip-and-fall claims.</div>
@@ -1580,7 +1585,7 @@ footer a:hover { text-decoration: underline; }
   <!-- PM Insight Panel -->
   <div class="pm-panel">
     <div class="pm-title">Why Doryangel Clients Miss Zero Deadlines</div>
-    <div class="pm-row"><div class="pmr-dot"></div>We track all 47 compliance tasks on your behalf — with 48-hour advance alerts before every deadline.</div>
+    <div class="pm-row"><div class="pmr-dot"></div>We track all <span data-annual-task-count>47</span> compliance tasks on your behalf — with 48-hour advance alerts before every deadline.</div>
     <div class="pm-row"><div class="pmr-dot"></div>Our total preventive maintenance system (TPM) eliminates recurring emergencies and HPD repeat violations.</div>
     <div class="pm-row"><div class="pmr-dot"></div>Clients average fewer than 5 emergency calls per month across their entire portfolio.</div>
   </div>
@@ -1602,7 +1607,7 @@ footer a:hover { text-decoration: underline; }
         <div>
           <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;">You are here</div>
           <div style="font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:4px;">Preventive Maintenance &amp; Compliance Calendar</div>
-          <div style="font-size:12px;color:var(--gray-500);line-height:1.5;">47 HPD, DOB &amp; FDNY tasks with penalty amounts — delivered free every month.</div>
+          <div style="font-size:12px;color:var(--gray-500);line-height:1.5;"><span data-annual-task-count>47</span> HPD, DOB &amp; FDNY tasks with penalty amounts — delivered free every month.</div>
         </div>
       </div>
 
@@ -1629,7 +1634,7 @@ footer a:hover { text-decoration: underline; }
 <!-- BOTTOM BANNER -->
 <section class="bottom-banner">
   <h2>Ready to Go Fully Hands-Free?</h2>
-  <p>Doryangel manages every one of these 47 tasks for you — plus hundreds more. Get a free portfolio assessment.</p>
+  <p>Doryangel manages every one of these <span data-annual-task-count>47</span> tasks for you — plus hundreds more. Get a free portfolio assessment.</p>
   <a href="/#contact" class="bb-btn">Schedule Free Consultation</a>
 </section>
 
@@ -1701,15 +1706,37 @@ const MONTH_TASKS = [
    {dot:'g',name:'Tenant Year-End Communication',tag:'g',tl:'Routine',why:'Send annual notice with updated contact info, emergency procedures, and recycling reminders. Reduces 311 calls.'}]
 ];
 
+// The public December card is the single source for the statutory report.
+const decemberReport = document.querySelector('#mc-dec .first-task');
+MONTH_TASKS[11].unshift({
+  dot: 'r',
+  name: decemberReport.querySelector('.task-name').firstChild.textContent.trim(),
+  tag: 'r',
+  tl: 'HPD',
+  why: decemberReport.querySelector('.task-why').innerHTML
+});
+const annualTaskCount = MONTH_TASKS.reduce((sum, tasks) => sum + tasks.length, 0);
+document.querySelectorAll('[data-annual-task-count]').forEach(el => {
+  el.textContent = annualTaskCount;
+});
+document.querySelector('#mc-dec .mc-badge').textContent = MONTH_TASKS[11].length + ' Tasks';
+
+function nyCalendarDate(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric'
+  }).formatToParts(now);
+  const value = type => Number(parts.find(part => part.type === type).value);
+  return {year: value('year'), month: value('month'), day: value('day')};
+}
+
 // ── Auto-detect current month and update all page text ──
 function initCurrentMonth() {
-  const now      = new Date();
-  const mi       = now.getMonth();
-  const year     = now.getFullYear();
+  const {year, month, day} = nyCalendarDate();
+  const mi       = month - 1;
   const name     = MONTH_NAMES[mi];
   const nextName = MONTH_NAMES[(mi + 1) % 12];
-  const lastDay  = new Date(year, mi + 1, 0).getDate();
-  const daysLeft = Math.max(lastDay - now.getDate() + 1, 1);
+  const lastDay  = new Date(Date.UTC(year, mi + 1, 0)).getUTCDate();
+  const daysLeft = Math.max(lastDay - day + 1, 1);
 
   // Swap current/unlocked from the hardcoded May card to the real current month
   if (mi !== 4) {
@@ -1735,7 +1762,7 @@ function initCurrentMonth() {
     const title = document.querySelector('.may-preview-title');
     if (title) title.textContent = 'Your Property Maintenance Checklist for ' + name;
     const sub = document.querySelector('.may-preview-sub');
-    if (sub) sub.textContent = 'These ' + MONTH_TASKS[mi].length + ' tasks are due this month for every Bronx landlord. We’re sharing them free — no signup needed.';
+    if (sub) sub.textContent = 'These ' + MONTH_TASKS[mi].length + ' tasks are on this month’s checklist. Requirements depend on your building type. We’re sharing them free — no signup needed.';
     const grid = document.querySelector('.may-tasks-grid');
     if (grid) grid.innerHTML = MONTH_TASKS[mi].map(t =>
       '<div class="may-task-card"><div class="mtc-top"><div class="mtc-name">' + t.name + '</div>' +
@@ -1760,7 +1787,7 @@ function initCurrentMonth() {
 
     // Toast
     const toastBody = document.querySelector('.t-body');
-    if (toastBody) toastBody.textContent = 'All 47 tasks revealed. First reminder arrives ' + nextName + ' 1 — check your inbox for ' + name + '’s full list.';
+    if (toastBody) toastBody.textContent = 'All ' + annualTaskCount + ' tasks revealed. First reminder arrives ' + nextName + ' 1 — check your inbox for ' + name + '’s full list.';
 
     // Success state
     const successP = document.querySelector('#success-state p');
@@ -1848,7 +1875,7 @@ function shakeFocus(id) {
 
 // ── Unlock all — skips current month (already open) ──
 function unlockAll() {
-  const mi = new Date().getMonth();
+  const mi = nyCalendarDate().month - 1;
   const ids = MONTH_IDS.filter((_, i) => i !== mi);
   ids.forEach((id, i) => {
     setTimeout(() => {
