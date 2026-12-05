@@ -666,6 +666,46 @@ picture { display: contents; }
 }
 .audience-card--primary .audience-link svg { color: #fff; }
 
+
+/* Owner-first audience experiment — strictly scoped to #services. */
+#services .audience-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+#services .audience-card--primary {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr);
+  padding: 0; align-items: stretch; box-shadow: var(--shadow);
+}
+#services .audience-card--primary .audience-card-photo {
+  margin: 0; height: auto; min-height: 320px; position: relative; border-radius: 0;
+}
+#services .audience-card--primary .audience-card-photo img { position: absolute; inset: 0; }
+#services .owner-first-content { padding: clamp(24px,4vw,48px); min-width: 0; align-self: center; }
+#services .owner-first-content h3 { font-family: 'DM Serif Display',serif; font-size: clamp(27px,3vw,40px); font-weight: 400; line-height: 1.15; }
+#services .owner-first-content p { font-size: 16px; }
+#services .audience-card--primary .audience-badge { left: 14px; right: auto; }
+#services .audience-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+@media (max-width: 900px) {
+  #services .audience-card--primary { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #services .audience-card:not(.audience-card--primary) { padding: 24px 20px; }
+  #services .audience-card:not(.audience-card--primary) .audience-card-photo { margin: -24px -20px 18px; height: 150px; }
+}
+@media (max-width: 640px) {
+  #services .audience-grid { grid-template-columns: minmax(0,1fr); margin-top: 28px; gap: 14px; }
+  #services .audience-card--primary { grid-template-columns: minmax(0,1fr); }
+  #services .audience-card--primary .audience-card-photo { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  #services .owner-first-content { padding: 24px; }
+  #services .audience-card:not(.audience-card--primary) {
+    display: grid; grid-template-columns: 96px minmax(0,1fr); column-gap: 16px; padding: 16px;
+  }
+  #services .audience-card:not(.audience-card--primary) .audience-card-photo {
+    grid-row: 1 / 4; grid-column: 1; margin: 0; height: 100%; min-height: 104px; border-radius: 8px;
+  }
+  #services .audience-card:not(.audience-card--primary) .audience-icon { display: none; }
+  #services .audience-card:not(.audience-card--primary) h3,
+  #services .audience-card:not(.audience-card--primary) p,
+  #services .audience-card:not(.audience-card--primary) .audience-link { grid-column: 2; }
+  #services .audience-card:not(.audience-card--primary) h3 { margin-bottom: 4px; }
+  #services .audience-card:not(.audience-card--primary) .audience-link { margin-top: 8px; }
+}
+
 /* PILLARS */
 .pillars-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
@@ -2853,19 +2893,20 @@ retell-chat-web-component {
 <section class="audience-section" id="services">
   <div class="section-inner">
     <div class="section-label">Who We Serve</div>
-    <h2 class="section-title reveal">Built for every stakeholder<br>in your Bronx property</h2>
-    <p class="section-sub">Whether you're an owner protecting your investment, a tenant looking for a seamless experience, or a broker building partnerships — we have a path for you.</p>
+    <h2 class="section-title reveal">Your property comes first.</h2>
+    <p class="section-sub">Professional management for owners of Bronx and NYC-area properties, wherever you live. Our tenants, brokers and vendors have dedicated paths, too.</p>
 
     <div class="audience-grid reveal-stagger">
       <!-- Owners -->
       <a href="#pricing" class="audience-card audience-card--primary">
-        <span class="audience-badge">Start here</span>
+        <span class="audience-badge">For property owners</span>
         <div class="audience-card-photo">
           <picture>
             <source srcset="./assets/photo-owners-signing.webp" type="image/webp">
             <img src="./assets/photo-owners-signing.jpg" alt="Property owners signing a management agreement with their DoryAngel manager" loading="lazy" decoding="async">
           </picture>
         </div>
+        <div class="owner-first-content">
         <div class="audience-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
@@ -2873,10 +2914,11 @@ retell-chat-web-component {
           </svg>
         </div>
         <h3>Property Owners</h3>
-        <p>Flat-fee management, live reporting, compliance handling, and 24/7 maintenance coordination. Your asset, maximized.</p>
+        <p>Protect your investment without managing every detail yourself. Our local team handles day-to-day management, with flat-fee pricing, live reporting, compliance handling and 24/7 maintenance coordination.</p>
         <div class="audience-link">
-          See pricing
+          See flat-fee pricing
           <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </div>
         </div>
       </a>
 
