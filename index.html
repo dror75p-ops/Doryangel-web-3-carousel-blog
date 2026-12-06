@@ -666,6 +666,46 @@ picture { display: contents; }
 }
 .audience-card--primary .audience-link svg { color: #fff; }
 
+
+/* Owner-first audience experiment — strictly scoped to #services. */
+#services .audience-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+#services .audience-card--primary {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr);
+  padding: 0; align-items: stretch; box-shadow: var(--shadow);
+}
+#services .audience-card--primary .audience-card-photo {
+  margin: 0; height: auto; min-height: 320px; position: relative; border-radius: 0;
+}
+#services .audience-card--primary .audience-card-photo img { position: absolute; inset: 0; }
+#services .owner-first-content { padding: clamp(24px,4vw,48px); min-width: 0; align-self: center; }
+#services .owner-first-content h3 { font-family: 'DM Serif Display',serif; font-size: clamp(27px,3vw,40px); font-weight: 400; line-height: 1.15; }
+#services .owner-first-content p { font-size: 16px; }
+#services .audience-card--primary .audience-badge { left: 14px; right: auto; }
+#services .audience-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+@media (max-width: 900px) {
+  #services .audience-card--primary { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #services .audience-card:not(.audience-card--primary) { padding: 24px 20px; }
+  #services .audience-card:not(.audience-card--primary) .audience-card-photo { margin: -24px -20px 18px; height: 150px; }
+}
+@media (max-width: 640px) {
+  #services .audience-grid { grid-template-columns: minmax(0,1fr); margin-top: 28px; gap: 14px; }
+  #services .audience-card--primary { grid-template-columns: minmax(0,1fr); }
+  #services .audience-card--primary .audience-card-photo { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  #services .owner-first-content { padding: 24px; }
+  #services .audience-card:not(.audience-card--primary) {
+    display: grid; grid-template-columns: 96px minmax(0,1fr); column-gap: 16px; padding: 16px;
+  }
+  #services .audience-card:not(.audience-card--primary) .audience-card-photo {
+    grid-row: 1 / 4; grid-column: 1; margin: 0; height: 100%; min-height: 104px; border-radius: 8px;
+  }
+  #services .audience-card:not(.audience-card--primary) .audience-icon { display: none; }
+  #services .audience-card:not(.audience-card--primary) h3,
+  #services .audience-card:not(.audience-card--primary) p,
+  #services .audience-card:not(.audience-card--primary) .audience-link { grid-column: 2; }
+  #services .audience-card:not(.audience-card--primary) h3 { margin-bottom: 4px; }
+  #services .audience-card:not(.audience-card--primary) .audience-link { margin-top: 8px; }
+}
+
 /* PILLARS */
 .pillars-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
@@ -688,6 +728,26 @@ picture { display: contents; }
   font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px;
 }
 .pillar-item p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+
+/* Owner services experiment — scoped to the approved six-pillar block. */
+#about .owner-service-intro { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(24px,5vw,64px); align-items:center; margin:40px 0 48px; }
+#about .owner-service-photo { min-width:0; }
+#about .owner-service-image { width:100%; display:block; aspect-ratio:4 / 3; object-fit:cover; border-radius:var(--radius); }
+#about .owner-service-promise { font-family:'DM Serif Display',serif; font-size:clamp(26px,3.4vw,40px); color:var(--navy); line-height:1.2; margin-bottom:16px; }
+#about .owner-service-detail { font-size:16px; color:var(--text-muted); line-height:1.7; }
+#about .owner-services-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 36px; margin-top:0; border:0; border-radius:0; overflow:visible; background:transparent; border-top:1px solid var(--grey-mid); }
+#about .owner-services-list .pillar-item { display:grid; grid-template-columns:48px minmax(0,1fr); column-gap:16px; align-content:start; background:transparent; padding:26px 0; border-bottom:1px solid var(--grey-mid); }
+#about .owner-services-list .pillar-num { grid-column:1; grid-row:1; font-size:25px; color:var(--blue); margin:0; line-height:1.2; }
+#about .owner-services-list .pillar-icon { grid-column:1; grid-row:2 / 4; margin:8px 0 0; }
+#about .owner-services-list h3 { grid-column:2; grid-row:1; color:var(--text-muted); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin:0 0 6px; }
+#about .owner-services-list .owner-service-benefit { grid-column:2; grid-row:2; font-family:'DM Serif Display',serif; font-size:clamp(22px,2.4vw,27px); line-height:1.25; color:var(--navy); margin:0 0 9px; }
+#about .owner-services-list .pillar-item p:not(.owner-service-benefit) { grid-column:2; grid-row:3; font-size:15px; }
+@media (max-width:760px) {
+  #about .owner-service-intro { grid-template-columns:minmax(0,1fr); margin:28px 0 32px; gap:22px; }
+  #about .owner-services-list { grid-template-columns:minmax(0,1fr); }
+  #about .owner-services-list .pillar-item { grid-template-columns:36px minmax(0,1fr); column-gap:12px; padding:22px 0; }
+}
 
 /* OWNER-PORTAL REPORT SHOWCASE — lightweight rotating screenshots (replaced the live iframe) */
 .portal-shots { max-width: 760px; margin: 0 auto; }
@@ -2853,19 +2913,20 @@ retell-chat-web-component {
 <section class="audience-section" id="services">
   <div class="section-inner">
     <div class="section-label">Who We Serve</div>
-    <h2 class="section-title reveal">Built for every stakeholder<br>in your Bronx property</h2>
-    <p class="section-sub">Whether you're an owner protecting your investment, a tenant looking for a seamless experience, or a broker building partnerships — we have a path for you.</p>
+    <h2 class="section-title reveal">Your property comes first.</h2>
+    <p class="section-sub">Professional management for owners of Bronx and NYC-area properties, wherever you live. Our tenants, brokers and vendors have dedicated paths, too.</p>
 
     <div class="audience-grid reveal-stagger">
       <!-- Owners -->
       <a href="#pricing" class="audience-card audience-card--primary">
-        <span class="audience-badge">Start here</span>
+        <span class="audience-badge">For property owners</span>
         <div class="audience-card-photo">
           <picture>
             <source srcset="./assets/photo-owners-signing.webp" type="image/webp">
             <img src="./assets/photo-owners-signing.jpg" alt="Property owners signing a management agreement with their DoryAngel manager" loading="lazy" decoding="async">
           </picture>
         </div>
+        <div class="owner-first-content">
         <div class="audience-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
@@ -2873,10 +2934,11 @@ retell-chat-web-component {
           </svg>
         </div>
         <h3>Property Owners</h3>
-        <p>Flat-fee management, live reporting, compliance handling, and 24/7 maintenance coordination. Your asset, maximized.</p>
+        <p>Protect your investment without managing every detail yourself. Our local team handles day-to-day management, with flat-fee pricing, live reporting, compliance handling and 24/7 maintenance coordination.</p>
         <div class="audience-link">
-          See pricing
+          See flat-fee pricing
           <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </div>
         </div>
       </a>
 
@@ -2953,62 +3015,68 @@ retell-chat-web-component {
 <section id="about">
   <div class="section-inner">
     <div class="section-label">Our Approach</div>
-    <h2 class="section-title reveal">Six pillars of Bronx property management<br>that protect and grow your investment</h2>
-    <p class="section-sub">We don't manage buildings — we manage outcomes. Every service is built around measurable results for your property.</p>
+    <h2 class="section-title reveal">Six pillars of Bronx property management.<br>One team looking after your investment.</h2>
+    <p class="section-sub">From everyday maintenance to financial oversight, we handle the work while you stay informed and in control.</p>
 
-    <div style="display:flex;gap:48px;align-items:center;margin-top:40px;margin-bottom:56px;flex-wrap:wrap;">
-      <div style="flex:0 0 360px;max-width:100%;">
+    <div class="owner-service-intro">
+      <div class="owner-service-photo">
         <picture>
           <source srcset="./assets/photo-owner-checklist.webp" type="image/webp">
           <img src="./assets/photo-owner-checklist.jpg"
                alt="Property manager reviewing a property visit checklist on a tablet"
                loading="lazy"
                decoding="async"
-               style="width:100%;border-radius:16px;box-shadow:var(--shadow-lg);display:block;object-fit:cover;">
+               class="owner-service-image">
         </picture>
       </div>
-      <div style="flex:1;min-width:240px;">
-        <p style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--navy);line-height:1.4;margin-bottom:20px;">"We don't just manage properties — we protect your investment, so you can focus on what matters."</p>
-        <p style="font-size:15px;color:var(--text-muted);line-height:1.7;">Our six-pillar approach covers everything from compliance to cash flow, giving Bronx and NYC property owners complete peace of mind — and their time back.</p>
+      <div class="owner-service-story">
+        <p class="owner-service-promise">Local attention. Wherever you call home.</p>
+        <p class="owner-service-detail">Whether you live nearby or across the country, our local team coordinates the day-to-day work on your Bronx or NYC-area property, with clear reporting and a direct view of your finances.</p>
       </div>
     </div>
 
-    <div class="pillars-grid reveal-stagger">
+    <div class="pillars-grid owner-services-list reveal-stagger">
       <div class="pillar-item">
         <div class="pillar-num">01</div>
         <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <h3>Transparent Reporting</h3>
+        <p class="owner-service-benefit">Know where you stand.</p>
         <p>Live owner dashboard with financial reporting, rent tracking, and property metrics — accessible 24/7 from any device.</p>
       </div>
       <div class="pillar-item">
         <div class="pillar-num">02</div>
         <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
         <h3>Tenant Placement</h3>
+        <p class="owner-service-benefit">Find the right tenants.</p>
         <p>Placement and screening support coordinated with our licensed partner brokers, who handle all brokerage and regulated leasing activity.</p>
       </div>
       <div class="pillar-item">
         <div class="pillar-num">03</div>
         <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
         <h3>Maintenance & Repairs</h3>
+        <p class="owner-service-benefit">Keep your property in good hands.</p>
         <p>Vetted vendors, 24/7 emergency response, and a vendor network that helps keep repair and supply costs competitive.</p>
       </div>
       <div class="pillar-item">
         <div class="pillar-num">04</div>
         <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
         <h3>Regulatory Compliance</h3>
-        <p>NYC regulations change constantly. Our compliance team proactively monitors code requirements so you never fall behind.</p>
+        <p class="owner-service-benefit">Stay ahead of compliance.</p>
+        <p>Our compliance team proactively monitors NYC code requirements to help you stay on top of changing obligations.</p>
       </div>
       <div class="pillar-item">
         <div class="pillar-num">05</div>
         <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
         <h3>Financial Management</h3>
+        <p class="owner-service-benefit">Keep control of your money.</p>
         <p>Tenants pay rent directly to you. We review payment receipts, track expenses, flag discrepancies, and send a clear monthly Owner Statement.</p>
       </div>
       <div class="pillar-item">
         <div class="pillar-num">06</div>
         <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h.01M12 8h.01M17 8h.01"/></svg>
         <h3>Tech-Powered Operations</h3>
-        <p>Our modern software stack gives you real-time visibility, automated workflows, and a digital-first experience across every touchpoint.</p>
+        <p class="owner-service-benefit">Stay informed from anywhere.</p>
+        <p>Our systems help the team coordinate work and give you real-time visibility, without requiring you to manage every task yourself.</p>
       </div>
     </div>
 
