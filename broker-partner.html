@@ -719,7 +719,11 @@ input[type=range]::-moz-range-thumb {
     </div>
     <div class="deal-layout">
     <figure class="deal-reel-wrap">
-      <blockquote class="step-body">For example, if the monthly management fee is $200 per unit, your share would be $50 per unit per month.</blockquote>
+      <div style="position:relative">
+        <video class="deal-reel" id="deal-reel" muted playsinline loop preload="none" width="720" height="1280" poster="assets/broker-reel-poster.jpg" data-src="assets/broker-reel.mp4" aria-label="Illustrative earnings example at a $200 monthly management fee per unit" aria-describedby="broker-video-example"></video>
+        <span style="position:absolute;top:0;left:0;right:0;padding:8px 12px;background:#10253e;color:white;border-radius:18px 18px 0 0;text-align:center;font-size:14px;pointer-events:none">Example only · $200 fee × 25% = $50 per unit/month</span>
+      </div>
+      <figcaption class="deal-reel-cap" id="broker-video-example">For example, if the monthly management fee is $200 per unit, your share would be $50 per unit per month. Actual compensation depends on your written partner agreement.</figcaption>
     </figure>
     <div class="deal-steps">
       <div class="deal-step">
