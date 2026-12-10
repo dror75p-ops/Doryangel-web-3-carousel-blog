@@ -47,11 +47,34 @@
     "legalReviewed": false,
     "metric": "impressions on the 6 previously orphaned URLs",
     "expectedResult": "Orphaned posts begin receiving impressions in Search Console within 4–6 weeks; small lift in total site sessions.",
-    "baseline": null,
-    "status": "implemented",
+    "baseline": {
+      "days": 28,
+      "from": "2026-10-12",
+      "to": "2026-11-08",
+      "clicks": 95,
+      "impressions": 4269,
+      "ctr": 0.02225345514171937,
+      "position": 10.436401967673929,
+      "capturedOn": "2026-12-10",
+      "scope": "site",
+      "source": "Search Console, the 28 days before the change shipped (captured at measurement)"
+    },
+    "status": "measured",
     "implementedOn": "2026-11-09",
     "measureAfter": "2026-12-10",
-    "result": null
+    "result": {
+      "verdict": "underperforming",
+      "reason": "clicks 95→53, impressions 4269→3704, position 10.4→13.4 — no improvement so far",
+      "after": {
+        "from": "2026-11-10",
+        "to": "2026-12-07",
+        "clicks": 53,
+        "impressions": 3704,
+        "ctr": 0.014308855291576673,
+        "position": 13.356371490280777
+      },
+      "measuredOn": "2026-12-10"
+    }
   },
   {
     "id": "ARLO-2026-11-08-04",

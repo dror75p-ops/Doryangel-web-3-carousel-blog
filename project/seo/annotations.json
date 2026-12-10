@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "events": [
     {
       "date": "2026-04-25",
@@ -3216,6 +3216,11 @@
       "date": "2026-12-08",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-08"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "site",
+      "subject": "Clarify broker partner agreement FAQ (owner approved LIVE 2026-12-09)"
     }
   ]
 }
