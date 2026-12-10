@@ -1384,6 +1384,8 @@ function toggleFAQ(btn) {
 /* ─ Form ─ */
 function handleBrokerSubmit(e) {
   e.preventDefault();
+  var btn = e.target.querySelector('.form-submit');
+  if (btn.disabled) return;
   var name      = document.getElementById('bp-name').value.trim();
   var email     = document.getElementById('bp-email').value.trim();
   var phone     = document.getElementById('bp-phone').value.trim();
@@ -1411,7 +1413,6 @@ function handleBrokerSubmit(e) {
   if (!units || parseInt(units) < 1) valid = false;
   if (!valid) return;
 
-  var btn = e.target.querySelector('.form-submit');
   btn.disabled = true;
   btn.textContent = 'Submitting…';
 
@@ -1451,7 +1452,11 @@ function handleBrokerSubmit(e) {
 }
 
 function resetBrokerForm() {
-  document.getElementById('broker-form').reset();
+  var form = document.getElementById('broker-form');
+  form.reset();
+  var btn = form.querySelector('.form-submit');
+  btn.disabled = false;
+  btn.textContent = 'Submit Application';
   document.getElementById('form-success').style.display = 'none';
   document.getElementById('form-wrap').style.display    = 'block';
   updateCalc();
