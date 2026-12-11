@@ -87,11 +87,34 @@
     "legalReviewed": false,
     "metric": "average position for 'bronx property management'",
     "expectedResult": "Move 'bronx property management' from position 12 to 8–10; first clicks on the query.",
-    "baseline": null,
-    "status": "implemented",
+    "baseline": {
+      "days": 28,
+      "from": "2026-10-13",
+      "to": "2026-11-09",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7,
+      "capturedOn": "2026-12-11",
+      "scope": "page",
+      "source": "Search Console, the 28 days before the change shipped (captured at measurement)"
+    },
+    "status": "measured",
     "implementedOn": "2026-11-10",
     "measureAfter": "2026-12-11",
-    "result": null
+    "result": {
+      "verdict": "neutral",
+      "reason": "insufficient evidence — 1 → 7 impressions is too little traffic to read either way",
+      "after": {
+        "from": "2026-11-11",
+        "to": "2026-12-08",
+        "clicks": 1,
+        "impressions": 7,
+        "ctr": 0.14285714285714285,
+        "position": 7
+      },
+      "measuredOn": "2026-12-11"
+    }
   },
   {
     "id": "ARLO-2026-11-22-01",
