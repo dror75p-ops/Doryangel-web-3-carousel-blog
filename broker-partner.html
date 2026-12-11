@@ -143,7 +143,10 @@ button { cursor: pointer; font-family: inherit; }
   background: #fff; border-top: 1px solid var(--grey-mid);
   width: 100%;
 }
-.mobile-menu.open { display: flex; }
+@media (max-width: 768px) {
+  .mobile-menu.open { display: flex; max-height: calc(100vh - 134px); max-height: calc(100dvh - 134px); overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-menu > * { flex-shrink: 0; }
+}
 .mobile-menu a {
   font-size: 16px; font-weight: 500; color: var(--text);
   padding: 14px 20px; border-bottom: 1px solid var(--grey-light);
@@ -627,6 +630,7 @@ input[type=range]::-moz-range-thumb {
   body { padding-top: 134px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
@@ -661,7 +665,7 @@ input[type=range]::-moz-range-thumb {
       </svg>
     </button>
     <button class="bp-nav-cta" onclick="scrollToSection('request-beta-access')">Request Beta Access</button>
-    <button class="bp-icon-btn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" id="hamburger-btn">
+    <button class="bp-icon-btn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="hamburger-btn">
       <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true" id="hamburger-icon">
         <rect y="0" width="22" height="2.5" rx="1.25" fill="white"/>
         <rect y="6.75" width="22" height="2.5" rx="1.25" fill="white"/>
@@ -1353,24 +1357,40 @@ document.getElementById('copy-year').textContent = new Date().getFullYear();
 })();
 
 function scrollToSection(id) {
+  closeMenu();
   var el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el) el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
 }
 
 /* ─ Mobile menu ─ */
 var menuOpen = false;
 function toggleMenu() {
-  menuOpen = !menuOpen;
-  var m = document.getElementById('mobile-menu');
+  if (menuOpen) { closeMenu(); return; }
+  if (window.innerWidth > 768) return;
+  menuOpen = true;
+  document.getElementById('mobile-menu').classList.add('open');
   var b = document.getElementById('hamburger-btn');
-  m.classList.toggle('open', menuOpen);
-  b.setAttribute('aria-expanded', String(menuOpen));
+  b.setAttribute('aria-expanded', 'true');
+  b.setAttribute('aria-label', 'Close menu');
 }
-function closeMenu() {
+function closeMenu(restoreFocus) {
   menuOpen = false;
   document.getElementById('mobile-menu').classList.remove('open');
-  document.getElementById('hamburger-btn').setAttribute('aria-expanded', 'false');
+  var b = document.getElementById('hamburger-btn');
+  b.setAttribute('aria-expanded', 'false');
+  b.setAttribute('aria-label', 'Open menu');
+  if (restoreFocus === true) b.focus();
 }
+document.addEventListener('keydown', function(e) {
+  if (menuOpen && e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+});
+document.addEventListener('click', function(e) {
+  if (menuOpen && !document.getElementById('bp-nav').contains(e.target)) closeMenu();
+});
+window.addEventListener('resize', function() {
+  if (menuOpen && window.innerWidth > 768) closeMenu();
+});
 
 /* ─ Calculator ─ */
 function updateCalc() {
