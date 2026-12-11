@@ -869,7 +869,10 @@ input[type=range]::-moz-range-thumb {
         </div>
       </div>
     </div>
-    
+    <div class="center" style="margin-top:24px;">
+      <button type="button" class="btn-primary" id="calc-apply" onclick="transferCalcUnits()">Use Unit Count in Application</button>
+      <p class="section-sub" style="font-size:13px;margin:10px auto 0;">Copies a valid unit count only if that field is empty. Your other application details stay unchanged.</p>
+    </div>
   </div>
 </section>
 
@@ -1215,6 +1218,7 @@ input[type=range]::-moz-range-thumb {
         <div id="form-wrap">
           <div class="form-title">Request Beta Access</div>
           <p class="form-sub">No commitment required. We'll reach out within 2 business days.</p>
+          <p id="calc-transfer-status" role="status" style="font-size:13px;color:var(--navy);margin-bottom:12px;" hidden></p>
           <form id="broker-form" onsubmit="handleBrokerSubmit(event)" novalidate>
             <input type="hidden" name="access_key" value="6991fa6b-8f6c-4c24-9167-b7ee52026a98">
             <input type="hidden" name="subject" value="New Broker Partner Application — DoryAngel">
@@ -1380,6 +1384,40 @@ function updateCalc() {
   show('monthly-val', monthly);
   show('annual-val', monthly * 12);
   show('fiveyear-val', monthly * 60);
+  document.getElementById('calc-apply').disabled = !validCalcUnits(units);
+}
+
+function validCalcUnits(units) {
+  return units.validity.valid && Number.isSafeInteger(units.valueAsNumber) && units.valueAsNumber >= 1;
+}
+
+function transferCalcUnits() {
+  var source = document.getElementById('units-slider');
+  if (!validCalcUnits(source)) return;
+  var form = document.getElementById('broker-form');
+  var submit = form.querySelector('.form-submit');
+  var target = document.getElementById('bp-units');
+  var status = document.getElementById('calc-transfer-status');
+  var success = document.getElementById('form-success');
+  if (success.style.display === 'block') {
+    scrollToSection('request-beta-access');
+    success.querySelector('.form-reset').focus({preventScroll:true});
+    return;
+  }
+  if (submit.disabled) {
+    status.textContent = 'Your application is being submitted. No details were changed.';
+  } else if (target.value !== '' || target.validity.badInput) {
+    status.textContent = 'Your existing unit count was kept.';
+  } else {
+    target.value = String(source.valueAsNumber);
+    target.classList.remove('error');
+    target.setAttribute('aria-invalid', 'false');
+    document.getElementById('err-units').textContent = '';
+    status.textContent = 'Unit count copied from the calculator. You can edit it below.';
+  }
+  status.hidden = false;
+  scrollToSection('request-beta-access');
+  if (!submit.disabled) document.getElementById('bp-name').focus({preventScroll:true});
 }
 updateCalc();
 
@@ -1488,6 +1526,9 @@ function handleBrokerSubmit(e) {
 function resetBrokerForm() {
   var form = document.getElementById('broker-form');
   form.reset();
+  var transferStatus = document.getElementById('calc-transfer-status');
+  transferStatus.textContent = '';
+  transferStatus.hidden = true;
   form.querySelectorAll('.form-input').forEach(function(field) {
     field.classList.remove('error');
     field.setAttribute('aria-invalid', 'false');
