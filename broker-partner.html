@@ -159,6 +159,23 @@ button { cursor: pointer; font-family: inherit; }
   font-size: 15px; font-weight: 600; min-height: 48px;
 }
 
+/* ─── PARTNERSHIP INTRO ─── */
+.bp-path-intro { background: #F7FAFD; border-bottom: 1px solid var(--grey-mid); }
+.bp-path-inner { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: 40px; padding-top: 30px; padding-bottom: 30px; }
+.bp-path-kicker { color: #245D99; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 5px; }
+.bp-path-title { font-family: 'Barlow Condensed', sans-serif; color: var(--navy); font-size: clamp(26px, 3.3vw, 40px); font-weight: 700; line-height: 1.1; margin-bottom: 7px; }
+.bp-path-copy { color: var(--text-muted); font-size: 14px; line-height: 1.55; max-width: 520px; }
+.bp-path-art { display: block; width: 100%; max-width: 340px; height: auto; justify-self: end; }
+@media (max-width: 768px) {
+  .bp-path-inner { grid-template-columns: minmax(0, 1fr) 82px; gap: 12px; padding-top: 24px; padding-bottom: 24px; }
+  .bp-path-title { font-size: 28px; }
+  .bp-path-copy { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .bp-path-inner { grid-template-columns: minmax(0, 1fr) 58px; gap: 10px; }
+  .bp-path-title { font-size: 25px; }
+}
+
 /* ─── HERO ─── */
 .hero {
   position: relative; min-height: 560px; overflow: hidden;
@@ -683,6 +700,27 @@ input[type=range]::-moz-range-thumb {
     </div>
   </div>
 </header>
+
+<!-- ═══ PARTNERSHIP INTRO ═══ -->
+<section class="bp-path-intro" aria-label="A new business partnership">
+  <div class="wrap bp-path-inner">
+    <div>
+      <p class="bp-path-kicker">A shared opportunity</p>
+      <p class="bp-path-title">Two strengths. One new path.</p>
+      <p class="bp-path-copy">Your client relationships. Our property management expertise. A partnership built for long-term value.</p>
+    </div>
+    <svg class="bp-path-art" viewBox="0 0 340 132" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 113H320M20 19H320" stroke="#E2E8F0" stroke-dasharray="3 7"/>
+      <path d="M24 104H74C112 104 122 66 164 66H219" stroke="#0D1E3A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M24 28H74C112 28 122 66 164 66" stroke="#3A7BDD" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="24" cy="28" r="8" fill="#EBF3FD" stroke="#3A7BDD" stroke-width="3"/>
+      <circle cx="24" cy="104" r="8" fill="#F7FAFD" stroke="#0D1E3A" stroke-width="3"/>
+      <circle cx="164" cy="66" r="10" fill="#F7FAFD" stroke="#3A7BDD" stroke-width="3"/>
+      <path d="M219 66H300M283 49L300 66L283 83" stroke="#3A7BDD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M229 47V21L254 7L279 21V47M240 47V25H268V47M250 25V47M239 35H269" stroke="#8B9BAE" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
 
 <!-- ═══ HERO ═══════════════════════════════════════════════ -->
 <section class="hero">
