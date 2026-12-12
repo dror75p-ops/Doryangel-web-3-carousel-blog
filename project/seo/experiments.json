@@ -132,5 +132,22 @@
     "implementedOn": "2026-11-23",
     "measureAfter": "2026-12-24",
     "result": null
+  },
+  {
+    "id": "ARLO-2026-12-06-02",
+    "title": "Your Bronx Rental Just Sprung a Leak at Midnight: What a $400–$1,500 Emergency Plumber Call Actually Covers—and How Fast Response Stops $5,000+ in Water Damage",
+    "action": "new-content",
+    "targetSlug": "bronx-rental-water-leak-emergency-first-hour-response",
+    "recommendedOn": "2026-12-06",
+    "approvedOn": "2026-12-08",
+    "approvedBy": "Dory (authenticated GitHub email gateway)",
+    "legalReviewed": false,
+    "metric": "impressions on new post",
+    "expectedResult": "15-40 new impressions within 28 days for 'bronx water leak' / 'emergency plumber bronx rental' variants; 1-3 clicks",
+    "baseline": null,
+    "status": "queued",
+    "implementedOn": null,
+    "measureAfter": null,
+    "result": null
   }
 ]
