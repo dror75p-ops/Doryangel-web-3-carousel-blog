@@ -1663,7 +1663,7 @@ function updateCalc() {
   var units = document.getElementById('units-slider');
   var fee = document.getElementById('unit-fee');
   var monthly = units.valueAsNumber * fee.valueAsNumber * 0.25;
-  var valid = units.validity.valid && fee.validity.valid && Number.isFinite(monthly * 60);
+  var valid = validCalcUnits(units) && fee.validity.valid && Number.isFinite(monthly * 60);
   function show(id, amount) {
     document.getElementById(id).textContent = valid ? "$" + amount.toLocaleString('en-US', {maximumFractionDigits: 2}) : '—';
   }
