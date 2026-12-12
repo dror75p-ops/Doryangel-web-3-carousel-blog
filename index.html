@@ -364,6 +364,8 @@ nav.bar-hidden { top: 0; }
   max-width: 100%;
   text-wrap: pretty;
 }
+.hero-sub .hero-pricing-link { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero-sub .hero-pricing-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .btn-primary {
   background: var(--blue); color: white;
@@ -2445,8 +2447,8 @@ retell-chat-web-component {
   <div class="toolgate-modal" id="enrollModal" style="width:min(460px,94vw);max-height:92vh;overflow:auto;">
     <div class="toolgate-head">
       <button class="toolgate-close" id="enrollClose" type="button" aria-label="Close">&times;</button>
-      <h4 id="enrollTitle">Notify me when online enrollment opens</h4>
-      <p>Coming soon. No payment or agreement is processed here.</p>
+      <h4 id="enrollTitle">Secure your online offer</h4>
+      <p>Enrollment preview — one-time initial payment, no subscription.</p>
     </div>
     <div class="toolgate-body">
       <form id="enrollForm" novalidate>
@@ -2455,18 +2457,19 @@ retell-chat-web-component {
         <input type="hidden" name="subject" value="Online Enrollment Interest (coming-soon preview)">
         <input type="hidden" name="from_name" value="DoryAngel Website">
         <input type="hidden" name="source" value="website_online_enrollment_preview">
-        <input type="hidden" name="interest" value="online_enrollment_preview_99_first_6_months">
+        <input type="hidden" name="interest" value="online_enrollment_preview_99_first_3_months">
         <div class="toolgate-field">
-          <label for="enrollAddress">Property address <span style="font-weight:400;">(optional)</span></label>
-          <input type="text" id="enrollAddress" name="property_address" autocomplete="street-address" placeholder="Street, Bronx NY">
+          <label for="enrollAddress">Property address *</label>
+          <input type="text" id="enrollAddress" required name="property_address" autocomplete="street-address" placeholder="Street, Bronx NY">
         </div>
+        <div class="toolgate-field"><label for="enrollName">Full name *</label><input id="enrollName" name="owner_name" autocomplete="name" required></div>
         <div class="ep-field-row">
           <div class="toolgate-field">
-            <label for="enrollCovered">Units to manage <span style="font-weight:400;">(optional)</span></label>
+            <label for="enrollCovered">Total units to manage *</label>
             <input type="number" id="enrollCovered" name="units_to_manage" min="1" max="999" inputmode="numeric">
           </div>
           <div class="toolgate-field">
-            <label for="enrollOccupied">Occupied today <span style="font-weight:400;">(optional)</span></label>
+            <label for="enrollOccupied">Occupied units only *</label>
             <input type="number" id="enrollOccupied" name="units_occupied" min="0" max="999" inputmode="numeric">
           </div>
         </div>
@@ -2482,9 +2485,29 @@ retell-chat-web-component {
           <input type="checkbox" id="enrollConsent" name="tcpa_consent" value="yes">
           <label for="enrollConsent"><strong>Optional:</strong> let <strong>DoryAngel LLC</strong> contact me by phone or text about this. Not required to submit or to use our services. Message frequency varies; message and data rates may apply. Reply STOP to opt out. See <a href="./sms-consent.html">SMS Consent</a> and <a href="./privacy.html">Privacy Policy</a>.</label>
         </div>
+        <div class="ep-consent">
+          <input type="checkbox" id="enrollOwnership" name="ownership_confirmed" value="yes" required>
+          <label for="enrollOwnership"><strong>Property ownership (required)</strong><br>I confirm that I am the legal owner of the property being enrolled.</label>
+        </div>
+        <div class="ep-consent">
+          <input type="checkbox" id="enrollInsurance" name="insurance_confirmed" value="yes" required>
+          <label for="enrollInsurance"><strong>Property insurance (required)</strong><br>I confirm that the property is covered by an active property insurance policy.</label>
+        </div>
+        <p class="toolgate-note">Proof of ownership and active property insurance will be required when signing the final management agreement.</p>
+        <div id="enrollEstimate" class="toolgate-note" aria-live="polite" style="text-align:left;background:#EEF4FF;border-radius:8px;padding:12px;">Enter unit counts to see your estimated monthly management fee.</div>
+        <div class="toolgate-note" style="text-align:left;border:1px solid #D6E0EA;border-radius:8px;padding:12px;margin:12px 0;" aria-live="polite">
+          <strong>Next step: secure payment via Stripe</strong>
+          <ol style="padding-left:20px;margin:8px 0;">
+            <li>Your total unit count is transferred automatically to Stripe.</li>
+            <li id="enrollQtyInstruction">The payment includes every enrolled unit, including vacant units.</li>
+            <li id="enrollAmountInstruction">Check your payment total before paying.</li>
+          </ol>
+          <span>Vacant units are included in the initial payment only. Starting with the first service month, monthly fees apply only to actually rented units. Your enrollment details are securely attached to your checkout; enter payment details only. <span id="enrollDialogMode">No recurring charge.</span></span>
+        </div>
+        <div class="ep-consent"><input type="checkbox" id="enrollTerms" required><label for="enrollTerms">I accept the initial payment and refund terms described above and below.</label></div>
         <p class="ep-error" id="enrollError" role="alert"></p>
-        <button type="submit" class="toolgate-submit" id="enrollSubmit">Notify Me &rarr;</button>
-        <p class="toolgate-note">We will email you when enrollment opens. Nothing is charged or signed.</p>
+        <button type="submit" class="toolgate-submit" id="enrollSubmit">Continue to Stripe &rarr;</button>
+        <p class="toolgate-note">Your initial payment reserves the promotional rate. First-month credits and any excess deposit will be reconciled in the written management agreement; no double billing. Full refund if no management agreement is reached. <span id="enrollTermsMode"></span></p>
       </form>
       <div id="enrollSuccess" class="toolgate-success" style="display:none;" role="status" tabindex="-1">
         <div class="toolgate-success-icon" style="background:#EEF4FF;">&#10003;</div>
@@ -2834,7 +2857,7 @@ retell-chat-web-component {
          then re-registers it as a late candidate (measured 6.7s). Painting it
          immediately puts LCP back at ~0.3s. -->
     <h1>Your Property, Cared For<br>Like It&rsquo;s Our Own.<br><span class="hero-promise" id="hero-promise"><span class="hero-mask"><em class="hero-rotator" id="hero-rotator">Real Peace of Mind.</em></span><svg class="hero-underline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5 C 60 3, 150 3, 297 6.5"/></svg></span></h1>
-    <p class="hero-sub">We treat your building like our own — proactive care, clear monthly Owner Statements, and a team that actually picks up the phone. Flat-fee management with local Bronx support.</p>
+    <p class="hero-sub">We treat your building like our own — proactive care, clear monthly Owner Statements, and a team that actually picks up the phone. Flat-fee management with local Bronx support. <a href="#pricing" class="hero-pricing-link">See flat-fee pricing</a>.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
         Get My Free Rental Analysis
@@ -3255,22 +3278,27 @@ retell-chat-web-component {
     <p class="pricing-terms">Only occupied covered units are billed. Lease-renewal administration is $100 per completed renewal. Brokerage work (handled by licensed brokers or other authorized providers) and third-party vendor costs are disclosed before you authorize them. Full terms are in your written management agreement.</p>
 
     <div class="enroll-preview" id="enroll-preview">
-      <span class="enroll-preview-tag">Coming soon</span>
-      <h3>Online Enrollment Preview &mdash; $99/occupied unit/month for your first 6 months</h3>
-      <p>Interested in signing up online? Be among the first to know when enrollment opens. Owners of any size, including buildings with 10 or more units, who sign up through the website within 48 hours pay $99 per occupied unit per month for the first 6 months, so you can test our capabilities. After 6 months the price is $150 per occupied unit per month, our regular price, or $125 for buildings with 10 or more units. Vacant units are not billed. We talk through expectations with you first, and the price is shown and confirmed in writing before you enroll.</p>
+      <span class="enroll-preview-tag" id="enrollModeTag">Coming soon</span>
+      <h3 id="enrollHeading">Online Enrollment Preview &mdash; Reserve your promotional rate</h3>
+      <p>The initial payment is $99 for each unit enrolled, including vacant units. Starting with the first service month, owners of 1–9 units pay $99 per rented unit per month for the first three months, then $150. The separate 10+ unit portfolio plan remains unchanged. Vacant units incur no ongoing monthly fee. First-month credits and any excess deposit are reconciled in the written agreement. Full refund if no management agreement is reached.</p>
       <ol class="enroll-preview-steps" aria-label="How the preview offer is planned to work">
-        <li>1. First 6 months: $99/occupied unit/mo, when you sign up within 48 hours</li>
-        <li>2. Then: $150/occupied unit/mo, our regular price ($125 for 10+ units)</li>
-        <li>3. Shown and confirmed in writing before you enroll</li>
+        <li>1. Initial payment: $99 per enrolled unit, including vacant units</li>
+        <li>2. First 3 service months: $99 per rented unit/month (1–9 units)</li>
+        <li>3. From month 4: $150 per rented unit/month (1–9 units)</li>
       </ol>
-      <button type="button" class="btn-secondary" id="enroll-interest-open" aria-haspopup="dialog">I&rsquo;m Interested &mdash; Notify Me</button>
-      <p class="enroll-preview-note">Coming soon. No payment or agreement is processed here yet.</p>
+      <div class="toolgate-note" style="text-align:left;max-width:600px;margin:16px auto;padding:14px;border:1px solid #D6E0EA;border-radius:8px;">
+        <strong>Before you start</strong>
+        <p style="margin:6px 0;">Have your property address, contact details and unit counts ready. Enter the total units you want us to manage, including vacant units, and separately enter how many are currently rented.</p>
+        <p style="margin:6px 0;">Your initial payment is USD 99 × all enrolled units. Your quantity is carried forward automatically to Stripe; check the subtotal before paying. From the first service month onward, monthly fees apply only to rented units. We will contact you after payment to finalize the agreement and reconcile your deposit.</p>
+      </div>
+      <button type="button" class="btn-secondary" id="enroll-interest-open" aria-haspopup="dialog" disabled>Reserve My Offer</button>
+      <p class="enroll-preview-note" id="enrollModeNote">Secure checkout is not yet available.</p>
     </div>
 
     <div class="pricing-faq" role="group" aria-label="Pricing questions">
-      <details><summary>What counts as an occupied or covered unit?</summary><p>Covered units are the units listed in your management agreement. You are billed only for covered units that are occupied. Vacant covered units cost $0 until a tenant moves in. Units outside the agreement are not managed or charged.</p></details>
-      <details><summary>Is the $99 rate available for my 2-unit property?</summary><p>With at least 10 units in one management agreement, the rate is $99 per occupied unit for the first 6 months, then $125. Properties under 10 units are $150 per occupied unit per month. When online enrollment opens, owners who sign up within 48 hours pay $99 per occupied unit per month for the first 6 months, then $150.</p></details>
-      <details><summary>What happens to pricing after month six of an online promotion?</summary><p>Online enrollment is not open yet. The planned offer is $99 per occupied unit per month for the first 6 months, for owners who sign up through the website within 48 hours. After 6 months the price is $150 per occupied unit per month, our regular price, or $125 for buildings with 10 or more units. We first talk through expectations with you, and the price is shown and confirmed in writing before you enroll.</p></details>
+      <details><summary>What counts as an occupied or covered unit?</summary><p>Covered units are the units listed in your management agreement. Monthly management fees apply only to rented covered units. The online enrollment initial payment is based on all enrolled units, including vacant units. Units outside the agreement are not managed or charged.</p></details>
+      <details><summary>Is the $99 rate available for my 2-unit property?</summary><p>With at least 10 units in one management agreement, the rate is $99 per occupied unit for the first 6 months, then $125. Properties under 10 units are $150 per occupied unit per month. When online enrollment opens, eligible owners of 1–9 units will pay $99 per occupied unit per month for the first three monthly billing cycles, then $150.</p></details>
+      <details><summary>What happens after the three-month online promotion?</summary><p>Online enrollment is not open yet. The planned offer for 1–9 units is $99 per occupied unit per month for the first three monthly billing cycles, then $150 per rented unit per month. No automatic recurring charges. The separate 10+ unit plan remains unchanged. All terms and the service start date are confirmed in writing before billing.</p></details>
       <details><summary>What is the $100 lease-renewal fee?</summary><p>It covers the administration and coordination of a completed lease renewal. It is listed separately from the monthly rate so you can see it up front.</p></details>
       <details><summary>Who receives my tenants’ rent?</summary><p>You do. Tenants pay directly into your bank account. We review payment receipts and your confirmations, flag discrepancies, and send a monthly Owner Statement. We do not hold your rent funds.</p></details>
       <details><summary>How do I meet someone in person?</summary><p>We hold scheduled meetings at our Bronx office, 440 E 140th St, Bronx, NY 10454. Call <a href="tel:+15168474999">(516) 847-4999</a> to book a time. Our licensed broker partner can join when a listing or sale is involved.</p></details>
@@ -6321,10 +6349,24 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!openBtn || !overlay) return;
   var form = document.getElementById('enrollForm'), ok = document.getElementById('enrollSuccess');
   var err = document.getElementById('enrollError'), btn = document.getElementById('enrollSubmit');
-  var email = document.getElementById('enrollEmail'), lastFocus = null;
+  var email = document.getElementById('enrollEmail'), lastFocus = null, requestId = null, lastPayload = null;
+  var checkoutMode = 'unavailable', checkoutLabel = 'Continue to Stripe';
+  fetch('/api/enrollment-checkout',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(c){if(!c.available || (c.mode!=='test' && c.mode!=='live'))return; checkoutMode=c.mode; var live=c.mode==='live'; checkoutLabel=live?'Continue to Stripe':'Continue to Stripe (TEST)'; document.getElementById('enrollModeTag').textContent=live?'Online enrollment':'Test preview'; document.getElementById('enrollHeading').textContent=live?'Online Enrollment — Reserve your promotional rate':'Online Enrollment Preview — Reserve your promotional rate'; document.getElementById('enrollModeNote').textContent=live?'One-time initial payment. Applicable tax calculated by Stripe before payment.':'TEST preview only. No real payment or management agreement is processed.'; document.getElementById('enrollDialogMode').textContent=live?'Applicable tax calculated at checkout.':'TEST only; no real payment.'; document.getElementById('enrollTermsMode').textContent=live?'No automatic recurring charge.':'TEST only: no real payment is collected.';openBtn.textContent=live?'Reserve My Offer':'Reserve My Offer — TEST';btn.textContent=checkoutLabel;openBtn.disabled=false;}).catch(function(){});
+  var covered = document.getElementById('enrollCovered'), occupied = document.getElementById('enrollOccupied'), estimate = document.getElementById('enrollEstimate');
+  function validCounts() { var a = Number(covered.value), b = Number(occupied.value); return covered.value !== '' && occupied.value !== '' && Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a <= 999 && b >= 0 && b <= a; }
+  function updateEstimate() {
+    var qtyHint = document.getElementById('enrollQtyInstruction'), amountHint = document.getElementById('enrollAmountInstruction');
+    if (!validCounts()) { estimate.textContent = 'Enter valid unit counts to see your initial payment.'; qtyHint.textContent = 'The payment includes every enrolled unit, including vacant units.'; amountHint.textContent = 'Check your payment total before paying.'; return; }
+    var a = Number(covered.value), b = Number(occupied.value), months = a >= 10 ? 6 : 3, regular = a >= 10 ? 125 : 150;
+    qtyHint.textContent = 'Stripe will charge for ' + a + ' total unit(s), including vacant units.';
+    amountHint.textContent = 'Verify your subtotal is USD ' + (99*a).toLocaleString('en-US') + ' before paying.';
+    estimate.textContent = 'Initial payment (all units): USD ' + (99*a).toLocaleString('en-US') + ' | Monthly fee during first ' + months + ' service months (rented units only): USD ' + (99*b).toLocaleString('en-US') + ' | Monthly fee thereafter: USD ' + (regular*b).toLocaleString('en-US') + '. Before applicable tax and deposit credits. No automatic recurring charge.';
+  }
+  covered.addEventListener('input', updateEstimate); occupied.addEventListener('input', updateEstimate);
   function ga(name, label) { try { if (typeof gtag !== 'undefined') gtag('event', name, { event_category: 'lead', event_label: label }); } catch (e) {} }
   function focusables() { return Array.prototype.filter.call(overlay.querySelectorAll('button, [href], input:not([type=hidden]):not([name=botcheck]), select, textarea'), function (el) { return el.offsetParent !== null && !el.disabled; }); }
   function open() {
+    if(checkoutMode==='unavailable')return;
     lastFocus = document.activeElement;
     form.style.display = ''; ok.style.display = 'none'; err.style.display = 'none'; btn.disabled = false;
     overlay.classList.remove('hidden'); document.body.style.overflow = 'hidden';
@@ -6335,6 +6377,7 @@ document.addEventListener('DOMContentLoaded', function () {
     overlay.classList.add('hidden'); document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  window.addEventListener('pageshow', function () { btn.disabled = false; });
   openBtn.addEventListener('click', open);
   document.getElementById('enrollClose').addEventListener('click', close);
   document.getElementById('enrollDone').addEventListener('click', close);
@@ -6358,20 +6401,20 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!v || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { email.style.borderColor = '#D14343'; email.focus(); fail('Please enter a valid email address.'); return; }
     email.style.borderColor = '';
     if (btn.disabled) return;
-    btn.disabled = true;   // debounce: one submit, one inbox email
-    var data = new FormData(form);
-    if (!document.getElementById('enrollConsent').checked) data.set('tcpa_consent', 'no');
-    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
-      .then(function (r) { return r.json(); })
-      .then(function (res) {
-        if (!res || res.success !== true) throw new Error('rejected');
-        ga('online_enrollment_interest_submit', 'pricing_preview');
-        if (typeof gtag !== 'undefined') { try { gtag('event', 'generate_lead', { event_category: 'lead', event_label: 'online_enrollment_interest' }); } catch (e2) {} }
-        form.style.display = 'none'; ok.style.display = 'block'; ok.focus();
-      })
-      .catch(function () {
-        fail('Sorry, that did not go through. Please try again or call <a href="tel:+15168474999">(516) 847-4999</a>.');
-      });
+    btn.disabled = true;   // prevent repeated navigation
+    if (!document.getElementById('enrollOwnership').checked || !document.getElementById('enrollInsurance').checked) { fail('Please confirm property ownership and active property insurance.'); return; }
+    if (!validCounts()) { fail('Enter valid unit counts. Occupied units cannot exceed units to manage.'); return; }
+    if (!document.getElementById('enrollAddress').value.trim() || !document.getElementById('enrollName').value.trim()) { fail('Please enter your name and property address.'); return; }
+    if (!document.getElementById('enrollTerms').checked) { fail('Please accept the initial payment and refund terms.'); return; }
+    if (document.getElementById('enrollBotcheck').checked) { fail('Unable to continue.'); return; }
+    var payload = {name:document.getElementById('enrollName').value.trim(),address:document.getElementById('enrollAddress').value.trim(),email:v,phone:document.getElementById('enrollPhone').value.trim(),totalUnits:Number(covered.value),rentedUnits:Number(occupied.value),ownership:true,insurance:true,terms:true};
+    var signature = JSON.stringify(payload);
+    if (signature !== lastPayload || !requestId) { requestId = crypto.randomUUID(); lastPayload = signature; }
+    payload.requestId = requestId;
+    btn.textContent = 'Preparing secure checkout…';
+    fetch('/api/enrollment-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(async function(r){var d=await r.json();if(!r.ok||typeof d.url!=='string'||!d.url.startsWith('https://checkout.stripe.com/'))throw Error('checkout');window.location.assign(d.url);})
+      .catch(function(){btn.textContent=checkoutLabel;fail('Secure checkout is unavailable. Please try again later. No payment was taken.');});
   });
 });
 </script>
