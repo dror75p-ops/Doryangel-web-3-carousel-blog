@@ -1854,7 +1854,7 @@ document.addEventListener('DOMContentLoaded', function() {
       'data-color': '#1E5AA8',
       'data-bot-name': 'Hailey',
       'data-popup-message': "Hi! I'm Hailey — ask me anything about DoryAngel's property management.",
-      'data-show-ai-popup': 'true',
+      'data-show-ai-popup': window.matchMedia('(max-width: 768px), (pointer: coarse)').matches ? 'false' : 'true',
       'data-show-ai-popup-time': '8',
       'data-chat-bubble-position': 'left'
     };
