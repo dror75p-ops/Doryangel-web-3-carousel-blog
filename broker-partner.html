@@ -284,6 +284,20 @@ button { cursor: pointer; font-family: inherit; }
   .bp-value-item svg { width: 21px; height: 21px; flex-basis: 21px; }
   .bp-value-actions a { flex-basis: 100%; }
 }
+/* BP-RC2 / P01: prioritize the partnership message and one primary action. */
+.bp-path-copy strong { color: var(--navy); }
+.bp-intro-actions { margin-top: 16px; }
+.bp-intro-actions .bp-value-primary { min-width: 172px; }
+@media (max-width:768px) {
+  .bp-path-intro .bp-path-inner { padding-top: 20px; }
+  .bp-path-kicker { margin-bottom: 8px; }
+  .bp-global-note { margin-bottom: 8px; }
+  .bp-path-title { margin-bottom: 10px; }
+  .bp-path-copy { line-height: 1.5; }
+  .bp-intro-actions { margin-top: 14px; }
+  .bp-intro-actions a { flex: 0 1 auto; }
+}
+
 /* ─── HERO ─── */
 .hero {
   position: relative; min-height: 0; overflow: hidden;
@@ -862,8 +876,9 @@ input[type=range]::-moz-range-thumb {
     <div class="bp-path-text">
       <p class="bp-path-kicker">DoryAngel Broker Hub</p>
       <div class="bp-global-note"><span class="bp-global-flags" aria-hidden="true"><span>🇺🇸</span><span>🇬🇧</span><span>🇨🇦</span></span><span>NYC launch &middot; Global vision</span></div>
-      <p class="bp-path-title">Your relationships. Your local expertise. <span>Our technology. Our commitment.</span></p>
-      <p class="bp-path-copy">You know the people, the properties and the market. We help you protect that trust with intelligent tools, transparent property data and hands-on management.</p>
+      <p class="bp-path-title">Your relationships. Your local expertise. <span>Our management.</span></p>
+      <p class="bp-path-copy"><strong>You bring:</strong> client relationships and local market knowledge.<br><strong>DoryAngel manages:</strong> property operations, tenants, vendors and compliance behind the scenes.</p>
+      <div class="bp-value-actions bp-intro-actions"><a class="bp-value-primary" href="#request-beta-access">Partner With Us</a></div>
     </div>
     <div class="bp-value-block">
       <h2 class="bp-value-title">A partner you can trust with your clients.</h2>
@@ -873,7 +888,7 @@ input[type=range]::-moz-range-thumb {
         <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z M7 16v-4m5 4V7m5 9v-7"/></svg><div><h3>Transparent property data</h3><p>Owners can use the Buildium dashboard for rent tracking, financial reports and maintenance requests.</p></div></article>
         <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6z M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><div><h3>Intelligent tools for brokers</h3><p>Explore property analysis, compliance insights and decision support. Broker tool access is currently in TEST.</p></div></article>
       </div>
-      <div class="bp-value-actions"><a class="bp-value-primary" href="#request-beta-access">Partner With Us</a><a class="bp-value-secondary" href="#broker-ai-tools">Explore Broker Tools</a></div>
+      <div class="bp-value-actions"><a class="bp-value-secondary" href="#broker-ai-tools">Explore Broker Tools</a></div>
       <a class="bp-value-proof" href="index.html#services">Discover our property management services on DoryAngel.com &rarr;</a>
     </div>
     <div class="bp-network-footer">
