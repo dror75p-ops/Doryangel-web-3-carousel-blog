@@ -161,27 +161,28 @@ button { cursor: pointer; font-family: inherit; }
 
 /* ─── PARTNERSHIP INTRO — living data network ─── */
 .bp-path-intro { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 84% 58%,#D5E9FC 0%,#F0F7FF 56%,#fff 92%); border-bottom: 1px solid var(--grey-mid); }
-.bp-path-intro .bp-path-inner { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: 20px; padding-top: 56px; padding-bottom: 28px; min-height: 490px; }
-.bp-path-text { max-width: 500px; min-width: 0; }
+.bp-path-intro .bp-path-inner { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 48px; padding-top: 64px; padding-bottom: 26px; min-height: 540px; }
+.bp-path-text { max-width: 560px; min-width: 0; position: relative; isolation: isolate; }
+.bp-path-text::before { content: ""; position: absolute; z-index: -1; inset: -18px -24px; pointer-events: none; background: radial-gradient(ellipse at 34% 50%,rgba(255,255,255,.92) 0%,rgba(248,252,255,.76) 48%,rgba(248,252,255,0) 80%); }
 .bp-path-kicker { color: #245D99; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 12px; }
 .bp-path-title { font-family: 'Barlow Condensed', sans-serif; color: var(--navy); font-size: clamp(38px,4.8vw,64px); font-weight: 700; line-height: 1.02; margin-bottom: 18px; }
 .bp-path-title span { color: #245D99; }
 .bp-path-copy { color: #41556D; font-size: 16px; line-height: 1.65; max-width: 450px; }
-.bp-network { display: block; width: 100%; height: auto; min-width: 0; overflow: visible; pointer-events: none; }
-.bp-network-edges { fill: none; stroke: #568BC2; stroke-width: 1.35; opacity: .74; stroke-linecap: round; }
-.bp-network-fine { fill: none; stroke: #568BC2; stroke-width: .9; opacity: .45; }
-.bp-network-pulse { fill: none; stroke: #176DC0; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1 99; stroke-dashoffset: 100; opacity: 0; }
-.bp-network-pulse:nth-child(4n+2) { stroke: #07877D; }
-.bp-network-pulse:nth-child(4n+3) { stroke: #7954C7; }
-.bp-network-pulse:nth-child(4n+4) { stroke: #C77B13; }
-.bp-network-live .bp-network-pulse { animation: bp-data-flow 5.6s linear infinite; }
+.bp-network { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.bp-network-edges { fill: none; stroke: #568BC2; stroke-width: 1.25; opacity: .60; stroke-linecap: round; }
+.bp-network-fine { fill: none; stroke: #568BC2; stroke-width: .8; opacity: .35; }
+.bp-network-edges path, .bp-network-fine path { vector-effect: non-scaling-stroke; }
+.bp-network-pulse { fill: none; stroke: #176DC0; stroke-width: 4.8; stroke-linecap: round; stroke-dasharray: .75 99.25; stroke-dashoffset: 100; opacity: 0; }
+.bp-network-pulse.bp-data-black { stroke: #17202B; }
+.bp-network-pulse.bp-data-yellow { stroke: #F0BC18; stroke-width: 5.5; }
+.bp-network-live .bp-network-pulse { animation: bp-data-flow var(--bp-flow-speed,5.6s) linear infinite; }
 .bp-network-live .bp-network-halo { animation: bp-hub-breathe 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .bp-network-paused .bp-network-pulse, .bp-network-paused .bp-network-halo { animation-play-state: paused; }
 @keyframes bp-data-flow { 0% { stroke-dashoffset: 100; opacity: 0; } 12%,85% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes bp-hub-breathe { 0%,100% { transform: scale(.88); opacity: .45; } 50% { transform: scale(1.17); opacity: .8; } }
-.bp-network-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: end; }
+.bp-network-footer { display: flex; align-items: center; gap: 12px; align-self: flex-start; }
 .bp-network-caption { font-size: 10px; letter-spacing: .1em; font-weight: 700; color: #245D99; }
-.bp-network-control { flex: 0 0 44px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #245D99; border: 1px solid #A9C5E2; border-radius: 50%; background: rgba(255,255,255,.94); }
+.bp-network-control { order: -1; flex: 0 0 44px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #245D99; border: 1px solid #A9C5E2; border-radius: 50%; background: rgba(255,255,255,.94); }
 .bp-network-control[hidden] { display: none; }
 .bp-network-control:focus-visible { outline: 2px solid #245D99; outline-offset: 3px; }
 .bp-network-control svg { width: 18px; height: 18px; }
@@ -189,10 +190,14 @@ button { cursor: pointer; font-family: inherit; }
 .bp-network-control[aria-pressed="true"] .bp-pause-icon { display: none; }
 .bp-network-control[aria-pressed="true"] .bp-play-icon { display: block; }
 @media (max-width: 768px) {
-  .bp-path-intro .bp-path-inner { grid-template-columns: minmax(0,1fr); gap: 16px; padding-top: 36px; padding-bottom: 22px; min-height: 0; }
+  .bp-path-intro .bp-path-inner { gap: 32px; padding-top: 42px; padding-bottom: 24px; min-height: 510px; min-height: clamp(470px,72svh,600px); }
   .bp-path-title { font-size: clamp(35px,8.8vw,48px); margin-bottom: 12px; }
   .bp-path-copy { font-size: 15px; }
-  .bp-network { width: 100%; height: clamp(220px,64vw,340px); }
+  .bp-path-text::before { inset: -16px -20px; background: radial-gradient(ellipse at 42% 43%,rgba(255,255,255,.92) 0%,rgba(248,252,255,.76) 55%,rgba(248,252,255,0) 88%); }
+  .bp-network-edges { opacity: .56; }
+  .bp-network-fine { opacity: .32; }
+  .bp-network-pulse { stroke-width: 5.8; }
+  .bp-network-pulse.bp-data-yellow { stroke-width: 6.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bp-network-live .bp-network-pulse, .bp-network-live .bp-network-halo { animation: none !important; }
@@ -756,25 +761,23 @@ input[type=range]::-moz-range-thumb {
 
 <!-- ═══ PARTNERSHIP INTRO ═══ -->
 <section class="bp-path-intro" id="bp-network-intro" aria-label="DoryAngel Broker Hub">
+  <svg class="bp-network" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="bp-hub-light"><stop stop-color="#4A95DA" stop-opacity=".36"/><stop offset="1" stop-color="#4A95DA" stop-opacity="0"/></radialGradient></defs>
+    <g class="bp-network-fine"><path d="M-20 350 C61 382 119 207 208 219"/><path d="M170 79 C211 130 160 154 208 219"/><path d="M350 91 C302 147 402 215 350 275"/><path d="M570 49 C545 108 543 144 480 193"/><path d="M208 219 C166 281 255 316 208 366"/><path d="M692 439 C738 380 770 391 815 350"/><path d="M680 119 C626 166 684 220 630 279"/><path d="M85 510 C146 486 164 459 208 366"/><path d="M350 275 C311 355 376 402 350 515"/><path d="M510 382 C538 469 581 473 603 515"/></g>
+    <g class="bp-network-edges"><path d="M-25 28 C68 12 97 109 170 79 S288 20 350 91"/><path d="M-15 158 C72 135 97 124 170 79 S262 151 350 91"/><path d="M-20 276 C66 225 133 278 208 219 S290 173 350 91"/><path d="M-20 416 C80 470 105 324 208 366 S288 311 350 275"/><path d="M45 510 C103 431 127 423 208 366 S285 396 350 275"/><path d="M210 -20 C180 12 218 50 170 79 S174 176 208 219"/><path d="M350 -20 C420 58 298 45 350 91 S440 144 480 193"/><path d="M208 219 C259 256 283 255 350 275 S437 217 480 193"/><path d="M208 366 C244 310 303 342 350 275 S430 354 510 382"/><path d="M350 91 C418 29 504 79 570 49 S719 67 815 6"/><path d="M480 193 C546 126 618 176 680 119 S756 136 820 158"/><path d="M480 193 C544 238 581 209 630 279 S738 291 815 252"/><path d="M350 275 C425 234 452 319 510 382 S585 348 630 279"/><path d="M510 382 C570 431 647 385 692 439 S765 479 815 456"/><path d="M350 515 C415 435 433 444 510 382 S615 469 692 439"/><path d="M570 49 C619 75 633 117 680 119 S737 89 815 94"/><path d="M630 279 C675 315 648 399 692 439"/><path d="M815 350 C732 331 730 268 630 279"/></g>
+    <g><path class="bp-network-pulse bp-data-blue" d="M-25 28 C68 12 97 109 170 79 S288 20 350 91" pathLength="100" style="animation-delay:0s;--bp-flow-speed:5.2s"/><path class="bp-network-pulse bp-data-black" d="M-15 158 C72 135 97 124 170 79 S262 151 350 91" pathLength="100" style="animation-delay:-0.83s;--bp-flow-speed:5.8500000000000005s"/><path class="bp-network-pulse bp-data-blue" d="M-20 276 C66 225 133 278 208 219 S290 173 350 91" pathLength="100" style="animation-delay:-1.66s;--bp-flow-speed:6.5s"/><path class="bp-network-pulse bp-data-yellow" d="M-20 416 C80 470 105 324 208 366 S288 311 350 275" pathLength="100" style="animation-delay:-2.4899999999999998s;--bp-flow-speed:7.15s"/><path class="bp-network-pulse bp-data-blue" d="M45 510 C103 431 127 423 208 366 S285 396 350 275" pathLength="100" style="animation-delay:-3.32s;--bp-flow-speed:5.2s"/><path class="bp-network-pulse bp-data-blue" d="M210 -20 C180 12 218 50 170 79 S174 176 208 219" pathLength="100" style="animation-delay:-4.1499999999999995s;--bp-flow-speed:5.8500000000000005s"/><path class="bp-network-pulse bp-data-black" d="M350 -20 C420 58 298 45 350 91 S440 144 480 193" pathLength="100" style="animation-delay:-4.9799999999999995s;--bp-flow-speed:6.5s"/><path class="bp-network-pulse bp-data-blue" d="M208 219 C259 256 283 255 350 275 S437 217 480 193" pathLength="100" style="animation-delay:0s;--bp-flow-speed:7.15s"/><path class="bp-network-pulse bp-data-yellow" d="M208 366 C244 310 303 342 350 275 S430 354 510 382" pathLength="100" style="animation-delay:-0.83s;--bp-flow-speed:5.2s"/><path class="bp-network-pulse bp-data-blue" d="M350 91 C418 29 504 79 570 49 S719 67 815 6" pathLength="100" style="animation-delay:-1.66s;--bp-flow-speed:5.8500000000000005s"/><path class="bp-network-pulse bp-data-blue" d="M480 193 C546 126 618 176 680 119 S756 136 820 158" pathLength="100" style="animation-delay:-2.4899999999999998s;--bp-flow-speed:6.5s"/><path class="bp-network-pulse bp-data-black" d="M480 193 C544 238 581 209 630 279 S738 291 815 252" pathLength="100" style="animation-delay:-3.32s;--bp-flow-speed:7.15s"/><path class="bp-network-pulse bp-data-blue" d="M350 275 C425 234 452 319 510 382 S585 348 630 279" pathLength="100" style="animation-delay:-4.1499999999999995s;--bp-flow-speed:5.2s"/><path class="bp-network-pulse bp-data-blue" d="M510 382 C570 431 647 385 692 439 S765 479 815 456" pathLength="100" style="animation-delay:-4.9799999999999995s;--bp-flow-speed:5.8500000000000005s"/><path class="bp-network-pulse bp-data-yellow" d="M350 515 C415 435 433 444 510 382 S615 469 692 439" pathLength="100" style="animation-delay:0s;--bp-flow-speed:6.5s"/><path class="bp-network-pulse bp-data-blue" d="M570 49 C619 75 633 117 680 119 S737 89 815 94" pathLength="100" style="animation-delay:-0.83s;--bp-flow-speed:7.15s"/><path class="bp-network-pulse bp-data-blue" d="M630 279 C675 315 648 399 692 439" pathLength="100" style="animation-delay:-1.66s;--bp-flow-speed:5.2s"/><path class="bp-network-pulse bp-data-blue" d="M815 350 C732 331 730 268 630 279" pathLength="100" style="animation-delay:-2.4899999999999998s;--bp-flow-speed:5.8500000000000005s"/></g>
+    <g fill="#5489BF" opacity=".80"><circle cx="170" cy="79" r="3.8"/><circle cx="208" cy="219" r="3.8"/><circle cx="208" cy="366" r="3.8"/><circle cx="350" cy="91" r="3.8"/><circle cx="350" cy="275" r="3.8"/><circle cx="480" cy="193" r="3.8"/><circle cx="570" cy="49" r="3.8"/><circle cx="680" cy="119" r="3.8"/><circle cx="630" cy="279" r="3.8"/><circle cx="510" cy="382" r="3.8"/><circle cx="692" cy="439" r="3.8"/></g>
+    <g class="bp-network-halo" style="animation-delay:0s"><circle cx="350" cy="91" r="29" fill="url(#bp-hub-light)"/><circle cx="350" cy="91" r="10" fill="none" stroke="#619DD5" opacity=".7"/></g><circle cx="350" cy="91" r="5" fill="#E5F3FF" stroke="#2475C6" stroke-width="1.3"/><circle cx="350" cy="91" r="2" fill="#2475C6"/>
+    <g class="bp-network-halo" style="animation-delay:-1.1s"><circle cx="480" cy="193" r="42" fill="url(#bp-hub-light)"/><circle cx="480" cy="193" r="16" fill="none" stroke="#619DD5" opacity=".7"/></g><circle cx="480" cy="193" r="8" fill="#E5F3FF" stroke="#2475C6" stroke-width="1.3"/><circle cx="480" cy="193" r="3.5" fill="#2475C6"/>
+    <g class="bp-network-halo" style="animation-delay:-2.2s"><circle cx="350" cy="275" r="29" fill="url(#bp-hub-light)"/><circle cx="350" cy="275" r="10" fill="none" stroke="#619DD5" opacity=".7"/></g><circle cx="350" cy="275" r="5" fill="#E5F3FF" stroke="#2475C6" stroke-width="1.3"/><circle cx="350" cy="275" r="2" fill="#2475C6"/>
+    <g class="bp-network-halo" style="animation-delay:-3.3000000000000003s"><circle cx="510" cy="382" r="29" fill="url(#bp-hub-light)"/><circle cx="510" cy="382" r="10" fill="none" stroke="#619DD5" opacity=".7"/></g><circle cx="510" cy="382" r="5" fill="#E5F3FF" stroke="#2475C6" stroke-width="1.3"/><circle cx="510" cy="382" r="2" fill="#2475C6"/>
+  </svg>
   <div class="wrap bp-path-inner">
     <div class="bp-path-text">
       <p class="bp-path-kicker">DoryAngel Broker Hub</p>
       <p class="bp-path-title">Turn your data into <span>new opportunities.</span></p>
       <p class="bp-path-copy">Your knowledge. Our technology. More value for your clients.</p>
     </div>
-  <svg class="bp-network" viewBox="0 0 690 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="bp-hub-light"><stop stop-color="#4A95DA" stop-opacity=".42"/><stop offset="1" stop-color="#4A95DA" stop-opacity="0"/></radialGradient>
-    </defs>
-    <g class="bp-network-fine"><path d="M8 18 Q62 72 0 92 M50 45 Q102 100 152 63 M12 190 Q62 119 104 145 T176 181 M122 0 Q145 16 152 63 M152 63 Q175 120 176 181 M209 69 Q255 40 299 71 M258 122 Q288 164 288 224 M299 71 Q342 28 386 44 T424 105 M288 224 Q351 261 372 180 M424 105 Q455 4 496 17 T548 46 M548 46 Q560 100 543 132 M543 132 Q491 169 513 226 M513 226 Q539 274 579 279 M682 154 Q637 182 687 246 M209 69 Q181 24 152 63 M104 145 Q137 91 152 63"/><path d="M8 18 Q85 115 104 145 T209 69 M0 92 Q65 180 176 181 M122 0 Q215 55 299 71 M258 122 Q343 65 386 44 M288 224 Q330 137 424 105 M372 180 Q426 240 513 226 M496 17 Q508 89 543 132 M548 46 Q632 116 682 76 M543 132 Q609 260 687 246"/></g>
-    <g class="bp-network-edges"><path d="M8 18 C65 6 89 74 152 63 S239 16 299 71 S368 128 424 105"/><path d="M0 92 C55 128 82 25 152 63 S207 117 258 122 S369 81 424 105"/><path d="M12 190 C95 184 113 234 176 181 S210 105 258 122 S360 158 424 105"/><path d="M27 270 C78 213 115 252 176 181 S222 196 288 224 S377 177 424 105"/><path d="M122 0 C108 40 188 34 209 69 S214 139 258 122"/><path d="M205 280 C235 258 252 253 288 224 S337 188 372 180 S400 134 424 105"/><path d="M424 105 C465 61 497 29 548 46 S606 55 682 12"/><path d="M424 105 C466 122 500 91 543 132 S608 200 686 154"/><path d="M424 105 C451 169 480 180 513 226 S611 277 687 246"/><path d="M682 76 C621 103 590 52 548 46"/><path d="M690 277 C634 219 586 243 513 226"/><path d="M543 132 C584 103 606 113 682 76"/></g>
-    <g><path class="bp-network-pulse" d="M8 18 C65 6 89 74 152 63 S239 16 299 71 S368 128 424 105" pathLength="100" style="animation-delay:0s"/><path class="bp-network-pulse" d="M0 92 C55 128 82 25 152 63 S207 117 258 122 S369 81 424 105" pathLength="100" style="animation-delay:-2.1s"/><path class="bp-network-pulse" d="M12 190 C95 184 113 234 176 181 S210 105 258 122 S360 158 424 105" pathLength="100" style="animation-delay:-3.5s"/><path class="bp-network-pulse" d="M27 270 C78 213 115 252 176 181 S222 196 288 224 S377 177 424 105" pathLength="100" style="animation-delay:-1.2s"/><path class="bp-network-pulse" d="M122 0 C108 40 188 34 209 69 S214 139 258 122" pathLength="100" style="animation-delay:-4.2s"/><path class="bp-network-pulse" d="M205 280 C235 258 252 253 288 224 S337 188 372 180 S400 134 424 105" pathLength="100" style="animation-delay:-2.8s"/><path class="bp-network-pulse" d="M424 105 C465 61 497 29 548 46 S606 55 682 12" pathLength="100" style="animation-delay:-1.5s"/><path class="bp-network-pulse" d="M424 105 C466 122 500 91 543 132 S608 200 686 154" pathLength="100" style="animation-delay:-3.8s"/><path class="bp-network-pulse" d="M424 105 C451 169 480 180 513 226 S611 277 687 246" pathLength="100" style="animation-delay:-0.6s"/><path class="bp-network-pulse" d="M682 76 C621 103 590 52 548 46" pathLength="100" style="animation-delay:-2.2s"/><path class="bp-network-pulse" d="M690 277 C634 219 586 243 513 226" pathLength="100" style="animation-delay:-4.6s"/><path class="bp-network-pulse" d="M543 132 C584 103 606 113 682 76" pathLength="100" style="animation-delay:-1.9s"/></g>
-    <g fill="#5489BF" opacity=".83"><circle cx="50" cy="45" r="2"/><circle cx="104" cy="145" r="2.4"/><circle cx="152" cy="63" r="4"/><circle cx="176" cy="181" r="4"/><circle cx="209" cy="69" r="2.5"/><circle cx="258" cy="122" r="4.4"/><circle cx="288" cy="224" r="3.4"/><circle cx="299" cy="71" r="2.3"/><circle cx="372" cy="180" r="2.6"/><circle cx="386" cy="44" r="2"/><circle cx="496" cy="17" r="2"/><circle cx="548" cy="46" r="4"/><circle cx="543" cy="132" r="4"/><circle cx="513" cy="226" r="4"/><circle cx="682" cy="76" r="2"/><circle cx="687" cy="246" r="2"/><circle cx="579" cy="279" r="2"/></g>
-    <g class="bp-network-halo"><circle cx="424" cy="105" r="55" fill="url(#bp-hub-light)"/><circle cx="424" cy="105" r="25" fill="none" stroke="#619DD5" stroke-width="1.1" opacity=".6"/></g>
-    <circle cx="424" cy="105" r="12" fill="#E5F3FF" stroke="#2475C6" stroke-width="1.6"/>
-    <circle cx="424" cy="105" r="5" fill="#2475C6"/>
-    <circle cx="258" cy="122" r="13" fill="url(#bp-hub-light)"/><circle cx="543" cy="132" r="16" fill="url(#bp-hub-light)"/>
-  </svg>
     <div class="bp-network-footer">
       <span class="bp-network-caption">Data · Intelligence · Value</span>
       <button type="button" class="bp-network-control" id="bp-network-toggle" aria-label="Pause animation" aria-pressed="false" hidden>
@@ -831,8 +834,8 @@ input[type=range]::-moz-range-thumb {
         <div class="tool-icon-wrap"><i data-lucide="clipboard-check" aria-hidden="true"></i></div>
         <h3 class="tool-name">NYC Compliance Check</h3>
         <p class="tool-desc">Understand violations, compliance risks and potential property costs.</p>
-        <a class="bp-tool-link" href="https://doryangel-compliance-check.dror75p.chatgpt.site" target="_blank" rel="noopener noreferrer">Open Compliance Check ↗</a>
-        <p class="bp-tool-mode">Existing public tool. Standard access and pricing apply.</p>
+        <a class="bp-tool-link" href="https://doryangel-compliance-pay-test.vercel.app/tools/compliance-check" target="_blank" rel="noopener noreferrer">Open Compliance Check TEST ↗</a>
+        <p class="bp-tool-mode">Updated TEST version. Sign-in may be required; no real charges. Broker free access is not yet active.</p>
       </article>
       <article class="bp-ai-tool">
         <div class="tool-icon-wrap"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></div>
