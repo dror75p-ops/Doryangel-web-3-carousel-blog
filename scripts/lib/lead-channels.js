@@ -33,7 +33,7 @@ export function leadChannelsRequest() {
 export function siteOf(host) {
   const h = String(host || '').toLowerCase();
   if (!h || h === '(not set)') return 'unknown';
-  if (h.includes('chatgpt.site') || h.startsWith('tools.') || h.includes('ai-tools')) return 'ai-tools';
+  if (h.includes('chatgpt.site') || h.startsWith('tools.') || h.startsWith('check.') || h.includes('ai-tools')) return 'ai-tools';
   if (h.endsWith('doryangel.com')) return 'website';
   return 'other';
 }
