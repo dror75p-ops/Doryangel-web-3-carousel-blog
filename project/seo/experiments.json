@@ -132,5 +132,22 @@
     "implementedOn": "2026-11-23",
     "measureAfter": "2026-12-24",
     "result": null
+  },
+  {
+    "id": "ARLO-2026-12-06-03",
+    "title": "Bronx vs. Yonkers Multifamily Cap Rates: What Small Landlords Actually Net on a 4-Unit After Management, Maintenance, and Vacancy",
+    "action": "new-content",
+    "targetSlug": "yonkers-vs-bronx-multifamily-cap-rates-small-landlord",
+    "recommendedOn": "2026-12-06",
+    "approvedOn": "2026-12-08",
+    "approvedBy": "Dory (authenticated GitHub email gateway)",
+    "legalReviewed": false,
+    "metric": "clicks for cap-rate queries",
+    "expectedResult": "Rank on page 2 for both cap-rate queries within 28 days; 1-3 clicks from the combined 107 impressions",
+    "baseline": null,
+    "status": "queued",
+    "implementedOn": null,
+    "measureAfter": null,
+    "result": null
   }
 ]
