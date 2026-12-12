@@ -247,6 +247,8 @@ button { cursor: pointer; font-family: inherit; }
 .bp-ai-tools { max-width: 900px; margin: 0 auto 28px; }
 .bp-ai-tool { background: #fff; border: 1px solid var(--grey-mid); border-radius: var(--radius); padding: 24px; min-width: 0; }
 .bp-ai-tool .tool-name { font-size: 22px; }
+.bp-tool-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: #245D99; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.bp-tool-mode { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
 .bp-ai-access { max-width: 900px; margin: 0 auto; padding: 26px; background: #fff; border: 1px solid var(--grey-mid); border-radius: var(--radius); }
 .bp-ai-access h3 { font-size: 18px; color: var(--navy); margin-bottom: 18px; }
 .bp-ai-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; }
@@ -790,11 +792,15 @@ input[type=range]::-moz-range-thumb {
         <div class="tool-icon-wrap"><i data-lucide="clipboard-check" aria-hidden="true"></i></div>
         <h3 class="tool-name">NYC Compliance Check</h3>
         <p class="tool-desc">Understand violations, compliance risks and potential property costs.</p>
+        <a class="bp-tool-link" href="https://doryangel-compliance-check.dror75p.chatgpt.site" target="_blank" rel="noopener noreferrer">Open Compliance Check ↗</a>
+        <p class="bp-tool-mode">Existing public tool. Standard access and pricing apply.</p>
       </article>
       <article class="bp-ai-tool">
         <div class="tool-icon-wrap"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></div>
         <h3 class="tool-name">Deal Analyzer</h3>
         <p class="tool-desc">Evaluate property value, operating costs and potential investment returns.</p>
+        <a class="bp-tool-link" href="https://doryangel-ai-tools-65wbg8den-dror75p-1795s-projects.vercel.app/tools/deal-analyzer" target="_blank" rel="noopener noreferrer">Open Deal Analyzer TEST ↗</a>
+        <p class="bp-tool-mode">Protected preview; Vercel sign-in may be required. Not a public launch.</p>
       </article>
     </div>
     <div class="bp-ai-access">
@@ -816,7 +822,7 @@ input[type=range]::-moz-range-thumb {
           <p>The planned broker program offers continued free access after registration.</p>
         </li>
       </ol>
-      <p class="bp-ai-note">Preview of the planned broker access program. Free broker reports and tool registration are not yet available through this page. The property management partnership application below is separate.</p>
+      <p class="bp-ai-note">Preview of the planned broker access program. The links above open the existing tools independently. The planned free broker reports and tool registration are not yet available through this page. The property management partnership application below is separate.</p>
     </div>
   </div>
 </section>
