@@ -159,21 +159,39 @@ button { cursor: pointer; font-family: inherit; }
   font-size: 15px; font-weight: 600; min-height: 48px;
 }
 
-/* ─── PARTNERSHIP INTRO ─── */
-.bp-path-intro { background: #F7FAFD; border-bottom: 1px solid var(--grey-mid); }
-.bp-path-inner { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: 40px; padding-top: 30px; padding-bottom: 30px; }
-.bp-path-kicker { color: #245D99; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 5px; }
-.bp-path-title { font-family: 'Barlow Condensed', sans-serif; color: var(--navy); font-size: clamp(26px, 3.3vw, 40px); font-weight: 700; line-height: 1.1; margin-bottom: 7px; }
-.bp-path-copy { color: var(--text-muted); font-size: 14px; line-height: 1.55; max-width: 520px; }
-.bp-path-art { display: block; width: 100%; max-width: 340px; height: auto; justify-self: end; }
+/* ─── PARTNERSHIP INTRO — living data network ─── */
+.bp-path-intro { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(110deg,#fff 5%,#F2F8FF 60%,#E4F0FD); border-bottom: 1px solid var(--grey-mid); }
+.bp-path-inner { position: relative; z-index: 1; padding-top: 40px; padding-bottom: 40px; min-height: 252px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; pointer-events: none; }
+.bp-path-text { max-width: 500px; width: 57%; }
+.bp-path-kicker { color: #245D99; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 9px; }
+.bp-path-title { font-family: 'Barlow Condensed', sans-serif; color: var(--navy); font-size: clamp(32px,4.4vw,52px); font-weight: 700; line-height: 1.02; margin-bottom: 12px; }
+.bp-path-title span { color: #245D99; }
+.bp-path-copy { color: #41556D; font-size: 15px; line-height: 1.65; max-width: 450px; }
+.bp-network { position: absolute; inset: 0 0 0 auto; width: 76%; height: 100%; pointer-events: none; }
+.bp-network-fade { position: absolute; inset: 0; background: linear-gradient(90deg,#fff 0%,rgba(255,255,255,.96) 23%,rgba(248,251,255,.84) 39%,rgba(248,251,255,.12) 62%,transparent 80%); pointer-events: none; }
+.bp-network-edges { fill: none; stroke: #6C9BCC; stroke-width: 1; opacity: .43; stroke-linecap: round; }
+.bp-network-fine { fill: none; stroke: #78A4D0; stroke-width: .6; opacity: .28; }
+.bp-network-pulse { fill: none; stroke: #2475C6; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2.5 97.5; stroke-dashoffset: 100; opacity: 0; }
+.bp-network-live .bp-network-pulse { animation: bp-data-flow 5.6s linear infinite; }
+.bp-network-live .bp-network-halo { animation: bp-hub-breathe 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bp-network-paused .bp-network-pulse, .bp-network-paused .bp-network-halo { animation-play-state: paused; }
+@keyframes bp-data-flow { 0% { stroke-dashoffset: 100; opacity: 0; } 12%,85% { opacity: .88; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes bp-hub-breathe { 0%,100% { transform: scale(.88); opacity: .45; } 50% { transform: scale(1.17); opacity: .8; } }
+.bp-network-control { position: absolute; z-index: 2; right: max(20px,calc((100% - 1096px)/2)); bottom: 12px; color: #245D99; font-size: 12px; min-height: 44px; padding: 6px 12px; border: 1px solid #B6CEE8; border-radius: 8px; background: rgba(255,255,255,.94); }
+.bp-network-control[hidden] { display: none; }
+.bp-network-control:focus-visible { outline: 2px solid #245D99; outline-offset: 3px; }
 @media (max-width: 768px) {
-  .bp-path-inner { grid-template-columns: minmax(0, 1fr) 82px; gap: 12px; padding-top: 24px; padding-bottom: 24px; }
-  .bp-path-title { font-size: 28px; }
-  .bp-path-copy { font-size: 13px; }
+  .bp-path-inner { padding-top: 28px; padding-bottom: 144px; min-height: 0; }
+  .bp-path-text { width: 100%; max-width: 500px; }
+  .bp-path-title { font-size: clamp(30px,7.5vw,40px); }
+  .bp-path-copy { font-size: 14px; }
+  .bp-network { width: 100%; height: 156px; top: auto; bottom: 0; }
+  .bp-network-fade { background: linear-gradient(180deg,#fff 0%,rgba(255,255,255,.95) 36%,rgba(255,255,255,.1) 77%,transparent 100%); }
+  .bp-network-control { right: 12px; bottom: 8px; }
 }
-@media (max-width: 360px) {
-  .bp-path-inner { grid-template-columns: minmax(0, 1fr) 58px; gap: 10px; }
-  .bp-path-title { font-size: 25px; }
+@media (prefers-reduced-motion: reduce) {
+  .bp-network-live .bp-network-pulse, .bp-network-live .bp-network-halo { animation: none !important; }
+  .bp-network-control { display: none; }
 }
 
 /* ─── HERO ─── */
@@ -726,24 +744,29 @@ input[type=range]::-moz-range-thumb {
 </header>
 
 <!-- ═══ PARTNERSHIP INTRO ═══ -->
-<section class="bp-path-intro" aria-label="A new business partnership">
+<section class="bp-path-intro" id="bp-network-intro" aria-label="DoryAngel Broker Hub">
+  <svg class="bp-network" viewBox="0 0 690 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bp-hub-light"><stop stop-color="#4A95DA" stop-opacity=".32"/><stop offset="1" stop-color="#4A95DA" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="bp-network-fine"><path d="M8 18 Q62 72 0 92 M50 45 Q102 100 152 63 M12 190 Q62 119 104 145 T176 181 M122 0 Q145 16 152 63 M152 63 Q175 120 176 181 M209 69 Q255 40 299 71 M258 122 Q288 164 288 224 M299 71 Q342 28 386 44 T424 105 M288 224 Q351 261 372 180 M424 105 Q455 4 496 17 T548 46 M548 46 Q560 100 543 132 M543 132 Q491 169 513 226 M513 226 Q539 274 579 279 M682 154 Q637 182 687 246 M209 69 Q181 24 152 63 M104 145 Q137 91 152 63"/></g>
+    <g class="bp-network-edges"><path d="M8 18 C65 6 89 74 152 63 S239 16 299 71 S368 128 424 105"/><path d="M0 92 C55 128 82 25 152 63 S207 117 258 122 S369 81 424 105"/><path d="M12 190 C95 184 113 234 176 181 S210 105 258 122 S360 158 424 105"/><path d="M27 270 C78 213 115 252 176 181 S222 196 288 224 S377 177 424 105"/><path d="M122 0 C108 40 188 34 209 69 S214 139 258 122"/><path d="M205 280 C235 258 252 253 288 224 S337 188 372 180 S400 134 424 105"/><path d="M424 105 C465 61 497 29 548 46 S606 55 682 12"/><path d="M424 105 C466 122 500 91 543 132 S608 200 686 154"/><path d="M424 105 C451 169 480 180 513 226 S611 277 687 246"/><path d="M682 76 C621 103 590 52 548 46"/><path d="M690 277 C634 219 586 243 513 226"/><path d="M543 132 C584 103 606 113 682 76"/></g>
+    <g><path class="bp-network-pulse" d="M8 18 C65 6 89 74 152 63 S239 16 299 71 S368 128 424 105" pathLength="100" style="animation-delay:0s"/><path class="bp-network-pulse" d="M0 92 C55 128 82 25 152 63 S207 117 258 122 S369 81 424 105" pathLength="100" style="animation-delay:-2.1s"/><path class="bp-network-pulse" d="M12 190 C95 184 113 234 176 181 S210 105 258 122 S360 158 424 105" pathLength="100" style="animation-delay:-3.5s"/><path class="bp-network-pulse" d="M27 270 C78 213 115 252 176 181 S222 196 288 224 S377 177 424 105" pathLength="100" style="animation-delay:-1.2s"/><path class="bp-network-pulse" d="M122 0 C108 40 188 34 209 69 S214 139 258 122" pathLength="100" style="animation-delay:-4.2s"/><path class="bp-network-pulse" d="M205 280 C235 258 252 253 288 224 S337 188 372 180 S400 134 424 105" pathLength="100" style="animation-delay:-2.8s"/><path class="bp-network-pulse" d="M424 105 C465 61 497 29 548 46 S606 55 682 12" pathLength="100" style="animation-delay:-1.5s"/><path class="bp-network-pulse" d="M424 105 C466 122 500 91 543 132 S608 200 686 154" pathLength="100" style="animation-delay:-3.8s"/><path class="bp-network-pulse" d="M424 105 C451 169 480 180 513 226 S611 277 687 246" pathLength="100" style="animation-delay:-0.6s"/><path class="bp-network-pulse" d="M682 76 C621 103 590 52 548 46" pathLength="100" style="animation-delay:-2.2s"/><path class="bp-network-pulse" d="M690 277 C634 219 586 243 513 226" pathLength="100" style="animation-delay:-4.6s"/><path class="bp-network-pulse" d="M543 132 C584 103 606 113 682 76" pathLength="100" style="animation-delay:-1.9s"/></g>
+    <g fill="#5489BF" opacity=".83"><circle cx="50" cy="45" r="2"/><circle cx="104" cy="145" r="2.4"/><circle cx="152" cy="63" r="4"/><circle cx="176" cy="181" r="4"/><circle cx="209" cy="69" r="2.5"/><circle cx="258" cy="122" r="4.4"/><circle cx="288" cy="224" r="3.4"/><circle cx="299" cy="71" r="2.3"/><circle cx="372" cy="180" r="2.6"/><circle cx="386" cy="44" r="2"/><circle cx="496" cy="17" r="2"/><circle cx="548" cy="46" r="4"/><circle cx="543" cy="132" r="4"/><circle cx="513" cy="226" r="4"/><circle cx="682" cy="76" r="2"/><circle cx="687" cy="246" r="2"/><circle cx="579" cy="279" r="2"/></g>
+    <g class="bp-network-halo"><circle cx="424" cy="105" r="55" fill="url(#bp-hub-light)"/><circle cx="424" cy="105" r="25" fill="none" stroke="#619DD5" stroke-width="1.1" opacity=".6"/></g>
+    <circle cx="424" cy="105" r="12" fill="#E5F3FF" stroke="#2475C6" stroke-width="1.6"/>
+    <circle cx="424" cy="105" r="5" fill="#2475C6"/>
+    <circle cx="258" cy="122" r="13" fill="url(#bp-hub-light)"/><circle cx="543" cy="132" r="16" fill="url(#bp-hub-light)"/>
+  </svg>
+  <div class="bp-network-fade" aria-hidden="true"></div>
   <div class="wrap bp-path-inner">
-    <div>
+    <div class="bp-path-text">
       <p class="bp-path-kicker">DoryAngel Broker Hub</p>
-      <p class="bp-path-title">Two strengths. One new path.</p>
-      <p class="bp-path-copy">Your client relationships. Our property management expertise. A partnership built for long-term value.</p>
+      <p class="bp-path-title">Turn your data into <span>new opportunities.</span></p>
+      <p class="bp-path-copy">Connect your market knowledge with property intelligence and technology. Create more value for your clients.</p>
     </div>
-    <svg class="bp-path-art" viewBox="0 0 340 132" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <path d="M20 113H320M20 19H320" stroke="#E2E8F0" stroke-dasharray="3 7"/>
-      <path d="M24 104H74C112 104 122 66 164 66H219" stroke="#0D1E3A" stroke-width="4" stroke-linecap="round"/>
-      <path d="M24 28H74C112 28 122 66 164 66" stroke="#3A7BDD" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="24" cy="28" r="8" fill="#EBF3FD" stroke="#3A7BDD" stroke-width="3"/>
-      <circle cx="24" cy="104" r="8" fill="#F7FAFD" stroke="#0D1E3A" stroke-width="3"/>
-      <circle cx="164" cy="66" r="10" fill="#F7FAFD" stroke="#3A7BDD" stroke-width="3"/>
-      <path d="M219 66H300M283 49L300 66L283 83" stroke="#3A7BDD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M229 47V21L254 7L279 21V47M240 47V25H268V47M250 25V47M239 35H269" stroke="#8B9BAE" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    </svg>
   </div>
+  <button type="button" class="bp-network-control" id="bp-network-toggle" hidden>Pause animation</button>
 </section>
 
 <!-- ═══ HERO ═══════════════════════════════════════════════ -->
@@ -1755,6 +1778,29 @@ document.addEventListener('DOMContentLoaded', function() {
       else if (!v.paused) { v.pause(); }
     });
   }, { rootMargin: '200px 0px', threshold: 0.25 }).observe(v);
+})();
+</script>
+<script>
+(function(){
+  var intro = document.getElementById('bp-network-intro');
+  var btn = document.getElementById('bp-network-toggle');
+  if (!intro || !btn || !window.matchMedia) return;
+  var media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var paused = false, visible = true;
+  function sync() {
+    intro.classList.toggle('bp-network-live', !media.matches);
+    intro.classList.toggle('bp-network-paused', paused || !visible || document.hidden);
+    btn.hidden = media.matches;
+    btn.textContent = paused ? 'Resume animation' : 'Pause animation';
+  }
+  btn.addEventListener('click', function(){ paused = !paused; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  if (media.addEventListener) media.addEventListener('change', sync);
+  else if (media.addListener) media.addListener(sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(entries){
+    visible = entries.some(function(entry){return entry.isIntersecting;}); sync();
+  }, {threshold: 0}).observe(intro);
+  sync();
 })();
 </script>
 </body>
