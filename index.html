@@ -831,6 +831,27 @@ picture { display: contents; }
   text-transform: uppercase; padding: 4px 14px; border-radius: 100px;
   white-space: nowrap;
 }
+/* PROMO STAR (added 2026-12-13, owner request). Remove this block and the .promo-star link in #pricing to take it down. */
+.promo-star {
+  position: absolute; top: -26px; right: -10px; z-index: 2;
+  width: 92px; height: 92px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #F59E0B; color: var(--navy); text-decoration: none;
+  clip-path: polygon(50% 0%, 59% 13%, 75% 7%, 78% 22%, 93% 25%, 87% 41%, 100% 50%, 87% 59%, 93% 75%, 78% 78%, 75% 93%, 59% 87%, 50% 100%, 41% 87%, 25% 93%, 22% 78%, 7% 75%, 13% 59%, 0% 50%, 13% 41%, 7% 25%, 22% 22%, 25% 7%, 41% 13%);
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 4px 8px rgba(15,40,71,0.25));
+  animation: promoStarNudge 4s ease-in-out infinite;
+}
+.promo-star:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.promo-star-price { font-size: 24px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.promo-star-label { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 3px; }
+@keyframes promoStarNudge {
+  0%, 82%, 100% { transform: rotate(-12deg) scale(1); }
+  88% { transform: rotate(-4deg) scale(1.08); }
+  94% { transform: rotate(-16deg) scale(1.02); }
+}
+@media (max-width: 480px) { .promo-star { right: -2px; top: -24px; width: 84px; height: 84px; } .promo-star-price { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .promo-star { animation: none; } }
 .pricing-tier {
   font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
@@ -3230,6 +3251,7 @@ retell-chat-web-component {
 
     <div class="pricing-grid pricing-grid--two reveal-stagger">
       <div class="pricing-card">
+        <a href="#enroll-preview" class="promo-star" aria-label="$99 promotion: see the online enrollment offer below"><span class="promo-star-price">$99</span><span class="promo-star-label">Promo</span></a>
         <div class="pricing-tier">1–9 units</div>
         <div class="pricing-price">$150<span>/occupied unit/mo</span></div>
         <div class="pricing-desc">Our regular flat fee for properties under 10 units. Vacant covered units are not billed.</div>
