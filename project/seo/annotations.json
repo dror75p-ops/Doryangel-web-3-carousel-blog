@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "events": [
     {
       "date": "2026-04-25",
@@ -3226,6 +3226,41 @@
       "date": "2026-12-10",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-10"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "site",
+      "subject": "BP-RC2 P03: share safe unit validation between calculator and application (TEST only)"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "site",
+      "subject": "BP-RC2 P02: suppress unsolicited Hailey greeting on mobile/touch (TEST only)"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "site",
+      "subject": "BP-RC2 P01: prioritize broker roles and primary CTA above services (TEST only)"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "site",
+      "subject": "Align three existing homepage links with Broker Hub branding"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "site",
+      "subject": "Stage approved Broker Hub B2 with mobile optical polish and public-safe tool states"
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "post",
+      "subject": "Auto-publish: new blog post 2026-12-12"
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "seo",
+      "subject": "Publish canonical NYC Compliance Check links on main and Broker Hub"
     }
   ]
 }
