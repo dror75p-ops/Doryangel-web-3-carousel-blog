@@ -1,32 +1,10 @@
 {
   "format": "days[YYYY-MM-DD] = { total|www|apex|beta: [clicks, impressions, avgPosition] }",
   "note": "Per-day, non-overlapping. Use this — not rank-history.json — to attribute a change to a date.",
-  "updatedAt": "2026-12-15",
-  "fetchedFrom": "2026-12-01",
-  "fetchedTo": "2026-12-12",
+  "updatedAt": "2026-12-16",
+  "fetchedFrom": "2026-12-02",
+  "fetchedTo": "2026-12-13",
   "days": {
-    "2025-06-21": {
-      "total": [
-        0,
-        41,
-        15.32
-      ],
-      "www": [
-        0,
-        23,
-        56.61
-      ],
-      "apex": [
-        0,
-        31,
-        2.16
-      ],
-      "beta": [
-        0,
-        0,
-        0
-      ]
-    },
     "2025-06-22": {
       "total": [
         1,
@@ -11878,6 +11856,28 @@
         0,
         9,
         5.89
+      ],
+      "beta": [
+        0,
+        0,
+        0
+      ]
+    },
+    "2026-12-13": {
+      "total": [
+        3,
+        91,
+        13.71
+      ],
+      "www": [
+        3,
+        98,
+        13.91
+      ],
+      "apex": [
+        0,
+        8,
+        6.13
       ],
       "beta": [
         0,
