@@ -48,5 +48,23 @@
     },
     "publishedOn": "2026-11-23",
     "publishedSlug": "bronx-no-heat-hot-water-emergency-response-landlord-guide"
+  },
+  {
+    "recommendationId": "ARLO-2026-12-06-03",
+    "reportDate": "2026-12-06",
+    "approvedOn": "2026-12-08",
+    "approvedBy": "Dory (authenticated GitHub email gateway)",
+    "action": "new-content",
+    "status": "pending",
+    "targetSlug": "yonkers-vs-bronx-multifamily-cap-rates-small-landlord",
+    "note": "New investments post anchored on Bronx multifamily cap rates compared against Yonkers, with a realistic small-owner net-yield breakdown including flat-fee management costs. Bronx is the primary geography in the title and lede.",
+    "brief": {
+      "slug": "yonkers-vs-bronx-multifamily-cap-rates-small-landlord",
+      "title": "Bronx vs. Yonkers Multifamily Cap Rates: What Small Landlords Actually Net on a 4-Unit After Management, Maintenance, and Vacancy",
+      "category": "investments",
+      "excerpt": "New investments post anchored on Bronx multifamily cap rates compared against Yonkers, with a realistic small-owner net-yield breakdown including flat-fee management costs. Bronx is the primary geography in the title and lede.",
+      "author": "DoryAngel Team",
+      "featured": false
+    }
   }
 ]
