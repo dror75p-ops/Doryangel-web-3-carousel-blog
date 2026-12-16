@@ -3271,6 +3271,11 @@
       "date": "2026-12-14",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-14"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "post",
+      "subject": "Auto-publish: new blog post 2026-12-16"
     }
   ]
 }
