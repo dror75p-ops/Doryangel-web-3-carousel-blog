@@ -48,5 +48,23 @@
     },
     "publishedOn": "2026-11-23",
     "publishedSlug": "bronx-no-heat-hot-water-emergency-response-landlord-guide"
+  },
+  {
+    "recommendationId": "ARLO-2026-12-06-02",
+    "reportDate": "2026-12-06",
+    "approvedOn": "2026-12-08",
+    "approvedBy": "Dory (authenticated GitHub email gateway)",
+    "action": "new-content",
+    "status": "pending",
+    "targetSlug": "bronx-rental-water-leak-emergency-first-hour-response",
+    "note": "New post in the property-management category covering the first-hour response playbook for a water leak or burst pipe in a Bronx rental: shutoff locations, tenant communication, vendor dispatch SLAs, and what a flat-fee manager handles vs. an owner self-managing. Mirrors the format of the no-heat emergency post but on a different failure mode.",
+    "brief": {
+      "slug": "bronx-rental-water-leak-emergency-first-hour-response",
+      "title": "Your Bronx Rental Just Sprung a Leak at Midnight: What a $400–$1,500 Emergency Plumber Call Actually Covers—and How Fast Response Stops $5,000+ in Water Damage",
+      "category": "property-management",
+      "excerpt": "New post in the property-management category covering the first-hour response playbook for a water leak or burst pipe in a Bronx rental: shutoff locations, tenant communication, vendor dispatch SLAs, and what a flat-fee manager handles vs. an owner self-managing. Mirrors the format of the no-heat emergency post but on a different failure mode.",
+      "author": "DoryAngel Team",
+      "featured": false
+    }
   }
 ]
