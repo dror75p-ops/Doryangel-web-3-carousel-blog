@@ -102,6 +102,21 @@ check('stripRelatedReading leaves a body without the line as it was',
   stripRelatedReading('A.\n\n## Q?\n\nB.') === 'A.\n\n## Q?\n\nB.');
 check(`the line cap is ${MAX_LINKS_PER_LINE}`, MAX_LINKS_PER_LINE === 3);
 
+
+// Regression: heading-first and legacy late markers.
+{
+  const target = { title: 'New link', slug: 'new-link' };
+  const headingFirst = '## First question?\n\nOriginal answer.';
+  const fresh = addRelatedLink(headingFirst, target);
+  check('heading-first: inserts before first heading', markerBeforeFirstHeading(fresh) && markerLines(fresh) === 1);
+  check('heading-first: body fingerprint preserved', stripRelatedReading(fresh) === stripRelatedReading(headingFirst));
+  const legacy = headingFirst + '\n\n' + MARKER + ' [Old link](/blog/old-link/)\n';
+  const moved = addRelatedLink(legacy, target);
+  check('legacy late line: relocates rather than duplicates', markerBeforeFirstHeading(moved) && markerLines(moved) === 1);
+  check('legacy late line: retains both links', relatedLinkCount(moved) === 2 && linkedSlugs(moved).has('old-link') && linkedSlugs(moved).has('new-link'));
+  check('legacy late line: body fingerprint preserved', stripRelatedReading(moved) === stripRelatedReading(legacy));
+}
+
 // ── On the real blog: replay each of the last 10 posts as if it were new ──
 {
   const all = JSON.parse(readFileSync('./content/blog/posts-index.json', 'utf8'));

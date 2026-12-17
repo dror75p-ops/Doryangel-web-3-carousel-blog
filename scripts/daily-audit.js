@@ -25,7 +25,7 @@ import {
   parseArloIds, QUEUE_COMMIT, extractHeadSeo,
 } from './lib/arlo-memory.js';
 import { KIND, KIND_LABEL, tallySheet, errorEntries, summariseByKind } from './lib/lead-counts.js';
-import { summariseBronxRank, positionMove } from './lib/bronx-rank.js';
+import { summariseBronxRank, summariseFixedBronxRank, reliablePositionMove, FIXED_BRONX_TERMS, MIN_RANK_IMPRESSIONS } from './lib/bronx-rank.js';
 import { labelOpportunityHosts, LEVERS, LEVER_LABEL } from './lib/opportunity-host.js';
 import { splitClarityPages, runScheduleLine } from './lib/report-hygiene.js';
 import { stripRelatedReading } from './lib/back-links.js';
@@ -716,7 +716,7 @@ async function fetchHostQueries(token, window) {
 // ─── Bronx basket ────────────────────────────────────────────────────────────
 //
 // Position for the Bronx property-management searches only, split into the
-// Google profile listing and the website. See scripts/lib/bronx-rank.js for why
+// legacy apex homepage and www URL observations. See scripts/lib/bronx-rank.js for why
 // the site-wide average was dropped. ONE request, with a SINGLE `contains`
 // filter: the API only accepts groupType 'and', so this is the safe shape (see
 // the warning in fetchWatchSeries). The narrower Bronx test runs in code.
@@ -729,7 +729,19 @@ async function fetchBronxRank(token, window, windows) {
       filters: [{ dimension: 'query', operator: 'contains', expression: 'bronx' }],
     }],
   });
-  return { windows, ...summariseBronxRank(rows, windows) };
+  const result = { windows, ...summariseBronxRank(rows, windows), fixed: null };
+  try {
+    const fixedRows = await querySearchConsole(token, {
+      ...window, dataState: 'final', type: 'web', rowLimit: 25000,
+      dimensions: ['date', 'query'], aggregationType: 'byProperty',
+      dimensionFilterGroups: [{ filters: [{ dimension: 'query', operator: 'includingRegex', expression: '^(' + FIXED_BRONX_TERMS.join('|') + ')$' }] }],
+    });
+    if (fixedRows.length >= 25000) throw new Error('Fixed query result reached row limit');
+    result.fixed = summariseFixedBronxRank(fixedRows, windows);
+  } catch (e) {
+    console.log(`::warning title=${AGENT_NAME}::Fixed Bronx query data unavailable: ${e.message}`);
+  }
+  return result;
 }
 
 // Sums a slice of the daily series. Used for 7-day vs previous-7-day, which is
@@ -950,7 +962,7 @@ async function getSearchConsoleStats() {
     if (snapshot.bronx) {
       const b = snapshot.bronx;
       const f = p => p?.position?.toFixed(1) ?? '—';
-      console.log(`GSC Bronx basket (${b.queries.length} queries): profile 7d ${f(b.week.profile)} (prev ${f(b.prevWeek.profile)}) · site 7d ${f(b.week.site)} (prev ${f(b.prevWeek.site)})`);
+      console.log(`GSC Bronx basket (${b.queries.length} queries): legacy apex 7d ${f(b.week.profile)} (prev ${f(b.prevWeek.profile)}) · www 7d ${f(b.week.site)} (prev ${f(b.prevWeek.site)})`);
     }
     console.log(`GSC hosts: ${hosts.map(h => `${h.key} ${h.impressions} impr @ ${h.position?.toFixed(1) ?? '—'}`).join(' · ')}`);
     console.log(`GSC series: ${trend.days} days on file${backfilled ? ' (backfilled this run)' : ''}, ${Object.keys(watchSeries).length} watch terms, ${annotations.length} change-log entries`);
@@ -1767,7 +1779,7 @@ RULES:
 - Only these categories may be proposed for new content: ${APPROVED_CATEGORIES.join(', ')}.
 - Every "why" must cite a number you were actually given above. Do not invent metrics.
 - Owner direction (2026-10-11): do NOT recommend anything on legal or regulatory topics (HPD, DOB, evictions, housing court, tenant rights, rent regulation, Local Laws, compliance deadlines, fines, taxes). Prefer practical building problems that need a response at any hour: no heat or hot water, leaks and floods, boiler or electrical failures, pests, locked-out or emergency repairs, vendor response. Still set legal_review_required=true if a recommendation touches those topics anyway.
-- An opportunity marked "google-profile" is about the Google Business Profile listing (the map), not the website. Do NOT answer it with a title, meta description or content change; if you recommend anything for it, say plainly that the lever is the Google profile (photos, posts, reviews, categories) and use action "site-change" only if a website change genuinely helps.
+- GSC host data does not identify Maps results. Do not infer a Maps ranking, profile problem, or lost authority from a legacy URL. For a query marked unknown with a legacy-heavy split, recommend verification of canonical and independent local metrics before any profile or site change. Treat www position as GSC web-search data, not a verified organic-only SERP rank.
 - Never include any person's name, email address or phone number.
 - Bronx must be the primary geography of any new post title.
 
@@ -2621,9 +2633,9 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
       const legacyShare = Math.round(
         (hostRows.filter(h => h.key !== 'www').reduce((n, h) => n + h.impressions, 0) / totalImpr) * 100
       );
-      hostBlock = `<p style="font-size:12px;color:#8B9BAE;margin:0 0 8px;">Which host Google is showing (all 308-redirect to www)</p>
+      hostBlock = `<p style="font-size:12px;color:#8B9BAE;margin:0 0 8px;">GSC impressions attributed to URL hosts</p>
       <table style="border-collapse:collapse;width:100%;margin-bottom:6px;border:1px solid #E2E8F0;border-radius:6px;overflow:hidden;">${rows}</table>
-      <p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">${legacyShare}% of impressions still land on a pre-cutover URL. Until that reaches 0, the site-wide average blends hosts that rank very differently, which is why the Bronx rankings above are split by host.</p>`;
+      <p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">${legacyShare}% of page-attributed impressions are on legacy hosts. This is a diagnostic, not a Maps measurement or proof of a migration fault. Property-level averages use a different aggregation and need not equal the sum of host rows.</p>`;
     }
 
     // ── What the traffic is actually made of ────────────────────────────────
@@ -2666,17 +2678,17 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
           ${HOST_BUCKETS.map(h => `<th style="padding:8px 10px;text-align:right;color:#8B9BAE;font-size:11px;text-transform:uppercase;">${h.key}</th>`).join('')}
         </tr>${rows}
       </table>
-      <p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">These queries are served under more than one host at once. Where a legacy host ranks better than www on the SAME query, the old URL is holding the position — that is a consolidation problem, not a content problem.</p>`;
+      <p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">These queries have GSC observations under more than one host. This is a diagnostic signal, not proof of a consolidation problem or of a Maps result. Verify Google-selected canonical and independent local ranking before choosing a remedy.</p>`;
     }
 
     // ── Bronx searches: the headline ────────────────────────────────────────
     // Position for the Bronx property-management searches, split into the
-    // Google profile listing and the website, last 7 days vs the 7 before.
+    // Legacy apex homepage and www URL observations, last 7 days vs the 7 before.
     // ⚠️ Keep the two halves apart; never put one blended number back here.
     // See scripts/lib/bronx-rank.js for the 2026-11-10 misreading this fixes.
     const bronx = snapshot.bronx;
     const weekMove = (now, before) => {
-      const d = positionMove(now, before);
+      const d = reliablePositionMove(now, before);
       if (d == null) return '<span style="color:#8B9BAE;">—</span>';
       if (Math.abs(d) < 0.1) return '<span style="color:#8B9BAE;">no change</span>';
       return `<span style="color:${d > 0 ? '#1E9E6A' : '#B91C1C'};font-weight:700;">${d > 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)}</span>`;
@@ -2685,7 +2697,7 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
       const w = bronx.week[key], p = bronx.prevWeek[key], m = bronx.month[key];
       return `<td style="padding:10px 12px;vertical-align:top;width:50%;">
         <p style="margin:0;font-size:12px;color:#556070;">${label}</p>
-        <p style="margin:2px 0 0;font-size:26px;font-weight:700;color:#0F2847;">${fmtPos(w.position)} <span style="font-size:13px;">${weekMove(w.position, p.position)}</span></p>
+        <p style="margin:2px 0 0;font-size:26px;font-weight:700;color:#0F2847;">${fmtPos(w.position)} <span style="font-size:13px;">${weekMove(w, p)}</span></p>
         <p style="margin:2px 0 0;font-size:11px;color:#8B9BAE;">${w.impressions} impr · ${w.clicks} clicks this week · 28 days: pos ${fmtPos(m.position)}, ${m.impressions} impr</p>
         <p style="margin:2px 0 0;font-size:11px;color:#8B9BAE;">${note}</p>
       </td>`;
@@ -2694,10 +2706,10 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
       ? `<div style="background:#EBF3FD;border:1px solid #BFDBFE;border-radius:8px;padding:6px 4px;margin-bottom:12px;">
       <p style="margin:6px 12px 0;font-size:12px;color:#0F2847;font-weight:700;">Bronx property-management searches: position, last 7 days (move vs the 7 before)</p>
       <table style="border-collapse:collapse;width:100%;"><tr>
-        ${bronxHalf('Google profile listing', 'Links to doryangel.com; mostly the local map pack.', 'profile')}
-        ${bronxHalf('Website (www.doryangel.com)', 'The organic website result.', 'site')}
+        ${bronxHalf('Legacy apex homepage (GSC)', 'URL diagnostic only; NOT a Maps rank.', 'profile')}
+        ${bronxHalf('Website (www.doryangel.com)', 'GSC web-search page data; not organic-only.', 'site')}
       </tr></table>
-      <p style="margin:0 12px 8px;font-size:11px;color:#8B9BAE;">${bronx.queries.length} Bronx searches counted, position weighted by impressions. Lower is better; page 1 ends at 10.</p>
+      <p style="margin:0 12px 8px;font-size:11px;color:#8B9BAE;">${bronx.queries.length} observed Bronx queries in host diagnostics. Position weighted by impressions. Lower is better. Changes suppressed below ${MIN_RANK_IMPRESSIONS} impressions in either week.</p>
     </div>`
       : `<div style="background:${onPage1 ? '#ECFDF5' : '#EBF3FD'};border:1px solid ${onPage1 ? '#6EE7B7' : '#BFDBFE'};border-radius:8px;padding:14px 16px;margin-bottom:12px;">
       <p style="margin:0;font-size:12px;color:#556070;">"bronx property management"</p>
@@ -2705,9 +2717,19 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
       <p style="margin:4px 0 0;font-size:12px;color:#556070;">${onPage1 ? 'On page 1.' : 'Page 1 starts at position 10.'} ${commercialLine}</p>
     </div>`;
 
+    const fixedTable = bronx?.fixed ? `<p style="font-size:12px;color:#556070;margin:8px 0;">Fixed 10 commercial Bronx queries · GSC property-level web search · ${bronx.windows.week.from} – ${bronx.windows.week.to} vs ${bronx.windows.prevWeek.from} – ${bronx.windows.prevWeek.to}</p>
+      <table style="border-collapse:collapse;width:100%;font-size:11px;margin-bottom:12px;">
+      <tr><th align="left">Query</th><th>Prev pos / impr</th><th>Now pos / impr</th><th>Move</th><th>Clicks</th></tr>
+      ${bronx.fixed.map(q => `<tr><td>${q.query}</td><td align="center">${fmtPos(q.prevWeek.position)} / ${q.prevWeek.impressions}</td><td align="center">${fmtPos(q.week.position)} / ${q.week.impressions}</td><td align="center">${weekMove(q.week,q.prevWeek)}</td><td align="center">${q.week.clicks}</td></tr>`).join('')}
+      </table><p style="font-size:11px;color:#8B9BAE;">No recorded impressions means no GSC observation, not rank zero or proof of being unranked. A dash in Move means insufficient data or low volume. GSC web results are not organic-only SERP ranks.</p>`
+      : '<p style="font-size:11px;color:#8B9BAE;">Fixed commercial query data unavailable; no rank conclusion.</p>';
+    const mapsStatus = '<p style="font-size:12px;color:#556070;"><strong>Google Maps / Local Pack: not measured.</strong> Independent location-based rank source not connected. No Maps position can be derived from GSC URL hosts.</p>';
+
     gscSection = `
     <!-- Search Console rankings -->
     <h3 style="font-size:13px;color:#0F2847;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;">🔍 Google rankings</h3>
+    ${mapsStatus}
+    ${fixedTable}
     ${headline}
     <p style="font-size:12px;color:#8B9BAE;margin:0 0 8px;">Watch list, last 28 days</p>
     <table style="border-collapse:collapse;width:100%;margin-bottom:14px;border:1px solid #E2E8F0;border-radius:6px;overflow:hidden;">
@@ -3211,5 +3233,5 @@ export {
   runImprovementCycle, findOpportunities, finaliseRecommendations,
   classifyExperiment, renderImprovementSections, readCycleState, detectImplementation,
   gatherHistory, recentChanges, getMakeStats, getClarityStats, sendDigest,
-  getGA4Stats, summariseBrokerCampaign,
+  getGA4Stats, summariseBrokerCampaign, fetchBronxRank,
 };

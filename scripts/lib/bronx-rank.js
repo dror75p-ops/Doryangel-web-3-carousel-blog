@@ -20,21 +20,16 @@
 // (manager, management company, apartment or building management). Job
 // searches are left out.
 //
-// The split, because the two halves rank nothing alike:
-//   - profile = the apex homepage (http(s)://doryangel.com/). That is the
-//     website link on the Google Business Profile, so its impressions are
-//     mostly the local pack. This is an inference from the link, stated as one
-//     in the email; GSC itself does not label local-pack results.
-//   - site    = any www.doryangel.com page (the organic website result).
-//   - other   = anything else (beta.doryangel.com, old apex paths such as /home).
-// Never add the halves into one number in the headline. Position is
-// impression-weighted within each half.
+// URL buckets are diagnostic only; GSC page attribution does not identify Maps.
+// Historical snapshot key "profile" denotes the apex homepage, not a business
+// profile. Retain the key for history compatibility. The fixed commercial basket
+// below is queried separately at property level; do not sum page rows into it.
 
 const PM_INTENT = /property manage|management compan|property manager|apartment management|building management|rental management/;
 const NOT_A_CLIENT = /\b(jobs?|careers?|hiring|salary|salaries|resume|intern(ship)?)\b/;
 
 export const HOST_PARTS = Object.freeze([
-  { key: 'profile', label: 'Google profile listing', test: u => /^https?:\/\/doryangel\.com\/?$/i.test(u) },
+  { key: 'profile', label: 'Legacy apex homepage (GSC)', test: u => /^https?:\/\/doryangel\.com\/?$/i.test(u) },
   { key: 'site',    label: 'Website (www)',          test: u => /^https:\/\/www\.doryangel\.com\//i.test(u) },
   { key: 'other',   label: 'Old addresses',          test: () => true },
 ]);
@@ -104,3 +99,34 @@ export function positionMove(now, before) {
   return Number((before - now).toFixed(2));
 }
 
+
+// Fixed query basket: property-level GSC rows (date, query), never page rows.
+// No Maps rank or organic-only rank can be inferred from these observations.
+export const FIXED_BRONX_TERMS = Object.freeze([
+  'bronx property management', 'property management bronx', 'property management bronx ny',
+  'bronx property management companies', 'property management companies bronx',
+  'property management in bronx', 'property management in the bronx',
+  'property management companies bronx ny', 'bronx property manager',
+  'property management company bronx',
+]);
+export const MIN_RANK_IMPRESSIONS = 20; // reporting threshold, not a statistical confidence interval
+export function reliablePositionMove(now, before) {
+  return now?.impressions >= MIN_RANK_IMPRESSIONS && before?.impressions >= MIN_RANK_IMPRESSIONS
+    ? positionMove(now.position, before.position) : null;
+}
+export function summariseFixedBronxRank(rows, windows) {
+  const acc = Object.fromEntries(FIXED_BRONX_TERMS.map(q => [q,
+    Object.fromEntries(Object.keys(windows).map(k => [k, empty()]))]));
+  for (const r of rows || []) {
+    const [date, query] = r.keys || [];
+    const term = String(query || '').toLowerCase();
+    if (!Object.hasOwn(acc, term) || !Number.isFinite(r.position) || r.position <= 0 || !(r.impressions > 0)) continue;
+    for (const [k,w] of Object.entries(windows)) {
+      if (date < w.from || date > w.to) continue;
+      const b = acc[term][k];
+      b.impressions += r.impressions; b.clicks += r.clicks || 0; b.weighted += r.position * r.impressions;
+    }
+  }
+  return FIXED_BRONX_TERMS.map(query => ({query, ...Object.fromEntries(
+    Object.entries(acc[query]).map(([k,b]) => [k, finish(b)]))}));
+}

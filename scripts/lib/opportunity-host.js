@@ -1,6 +1,6 @@
 // scripts/lib/opportunity-host.js
 //
-// Tells Arlo WHICH listing a search opportunity is really about, kept pure so it
+// Host attribution is diagnostic only, not a way to identify Maps results. Kept pure so it
 // can be tested offline. daily-audit.js calls labelOpportunityHosts() on the
 // opportunities findOpportunities() builds, before they reach the email or the
 // recommendation prompt.
@@ -35,7 +35,7 @@ export const LEVERS = Object.freeze({
 export const LEVER_LABEL = Object.freeze({
   'google-profile': 'Google profile',
   'website': 'Website',
-  'unknown': 'Not split',
+  'unknown': 'Unverified',
 });
 
 // Opportunities whose subject is a search query. Page-level kinds already name
@@ -45,7 +45,7 @@ const QUERY_KINDS = new Set(['striking-distance', 'weak-ctr']);
 export const PROFILE_SHARE = 0.5;
 
 function fmtPos(p) {
-  return Number.isFinite(Number(p)) ? Number(p).toFixed(1) : '?';
+  return p != null && Number.isFinite(Number(p)) ? Number(p).toFixed(1) : '?';
 }
 
 /**
@@ -83,8 +83,8 @@ export function labelOpportunityHost(opportunity, hostQueries) {
     : 'the website itself (www) does not appear for it';
 
   if (share.apexShare >= PROFILE_SHARE) {
-    o.lever = LEVERS.PROFILE;
-    o.evidence = `${o.evidence} Split by address: ${pct}% of the impressions are on the old address doryangel.com at position ${fmtPos(share.apex.position)} (the Google profile's website link, so mostly the map listing, where people call rather than click); ${wwwPart}. A title or content change will not move the map listing; the Google Business Profile is the lever.`;
+    o.lever = LEVERS.UNKNOWN;
+    o.evidence = `${o.evidence} Split by address: ${pct}% of the impressions are on the old address doryangel.com at position ${fmtPos(share.apex.position)} (GSC URL attribution only); ${wwwPart}. Maps ranking and the appropriate lever are unverified. Check Google-selected canonical and independent local metrics before making a change.`;
   } else {
     o.lever = LEVERS.WEBSITE;
     o.evidence = `${o.evidence} Split by address: ${wwwPart}; ${pct}% of the impressions are on the old address doryangel.com.`;
