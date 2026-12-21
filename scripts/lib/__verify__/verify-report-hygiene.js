@@ -287,6 +287,22 @@ const missingRec=m.finaliseRecommendations([{action:'site-change',title:'Rewrite
 check('legacy-heavy query cannot become a snippet action via different title',missingRec.length===0 && missingBlocked.length===1);
 const blockedHtml=m.renderImprovementSections({ran:true,reportDate:'2026-12-21',recommendations:[],screenedOut:blocked,opportunities:replayOpp,experiments:[],scout:{used:0},gscCalls:0});
 check('blocked proposals explicitly diagnostic and not offered for approval',blockedHtml.includes('Screened out (not offered for approval)') && blockedHtml.includes('No recommendations this cycle.'));
+// Wording-independent policy: omit the topical keywords entirely.
+const paraphrases=[
+  {action:'site-change',title:'Unify hostname visibility',what:'Send visitors from bare doryangel.com permanently to www',why:'Old address has 20 impressions'},
+  {action:'site-change',title:'Improve business listing in local search',what:'Refresh categories, photos and reviews',why:'53% of impressions'},
+  {action:'improve-existing',title:'Revise questions-and-answers page snippets',what:'Update question headings and title',why:'101 impressions at 7.4, 0 clicks'},
+];
+const phrasedOut=[];
+check('all three alternate phrasings fail closed without relying on keywords',m.finaliseRecommendations(paraphrases,{posts:[],experiments:[],todayISO:'2026-12-21',opportunities:[],screenedOut:phrasedOut}).length===0 && phrasedOut.length===3);
+globalThis.fetch=async()=>new Response(JSON.stringify({rows:[
+  {keys:['https://www.doryangel.com/','bronx property management'],impressions:25,clicks:1,position:null},
+  {keys:['https://www.doryangel.com/','bronx property management'],impressions:25,clicks:1,position:12},
+  {keys:['http://doryangel.com/','bronx property management'],impressions:5,clicks:0,position:3},
+]}),{status:200});
+const missingSplit=await m.fetchHostQueries('stub',rankWindow);
+check('page-query host split preserves counts and null rank',missingSplit.split[0].hosts.www.position===null && missingSplit.split[0].hosts.www.impressions===50 && missingSplit.split[0].hosts.www.clicks===2);
+check('null www rank never implies website lever',labelOpportunityHost({kind:'weak-ctr',subject:'bronx property management',evidence:'E.'},missingSplit.split).lever===LEVERS.UNKNOWN);
 globalThis.fetch = realFetch;
 console.log(`Report hygiene: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

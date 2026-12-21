@@ -28,7 +28,7 @@ const QUERY_KINDS = new Set(['striking-distance', 'weak-ctr']);
 export const PROFILE_SHARE = 0.5;
 
 function fmtPos(p) {
-  return p != null && Number.isFinite(Number(p)) ? Number(p).toFixed(1) : '?';
+  return Number.isFinite(p) && p > 0 ? Number(p).toFixed(1) : '?';
 }
 
 /**
@@ -65,7 +65,7 @@ export function labelOpportunityHost(opportunity, hostQueries) {
     ? `the website itself (www) sits at position ${fmtPos(share.www.position)} with ${share.www.impressions} impressions and ${share.www.clicks} clicks`
     : 'there is no recorded www observation for it';
 
-  if (share.apexShare >= PROFILE_SHARE || !share.www.impressions) {
+  if (share.apexShare >= PROFILE_SHARE || !share.www.impressions || !Number.isFinite(share.www.position) || share.www.position <= 0) {
     o.lever = LEVERS.UNKNOWN;
     o.evidence = `${o.evidence} Split by address: ${pct}% of the impressions are on the old address doryangel.com at position ${fmtPos(share.apex.position)} (GSC URL attribution only); ${wwwPart}. Maps ranking and the appropriate lever are unverified. Check Google-selected canonical and independent local metrics before making a change.`;
   } else {

@@ -536,6 +536,19 @@ check('an unknown recommendation ID is REFUSED', runGate(['--id', 'ARLO-2026-01-
 check('a malformed recommendation ID is REFUSED', runGate(['--id', 'not-an-id', '--dry-run']).code === 1);
 check('no --id at all prints usage and exits non-zero', runGate([]).code === 2);
 
+// Test the previous recommendation IDs using copied original records only,
+// then restore the historical fixture before the independent write-path test.
+const gateRecPath=join(gate,'project/seo/recommendations.json');
+const oldGateFixture=readFileSync(gateRecPath,'utf8');
+const originalIds=['ARLO-2026-12-20-01','ARLO-2026-12-20-02','ARLO-2026-12-20-03'];
+// Frozen synthetic approvals by ID keep this gate check independent of the changing ledger.
+writeFileSync(gateRecPath,JSON.stringify({reportDate:'2026-12-20',recommendations:originalIds.map((id,i)=>({id,action:i===2?'improve-existing':'site-change',targetSlug:null,title:'Held historical recommendation'})).concat([{id:'ARLO-2026-12-20-99',action:'site-change',title:'Unify hostname visibility'}])}));
+for (const id of [...originalIds,'ARLO-2026-12-20-99']) {
+  const result=runGate(['--id',id,'--dry-run']);
+  check(`unverified SEO recommendation ${id} REFUSED before writes`,result.code===1 && result.out.includes('held for SEO evidence review'));
+}
+writeFileSync(gateRecPath,oldGateFixture);
+
 // Nothing was written by any of the above — every one used --dry-run.
 check('no queue file was created during dry runs', !existsSync(join(gate, 'content/blog/approved-queue.json')));
 check('no experiment ledger was created during dry runs', !existsSync(join(gate, 'project/seo/experiments.json')));

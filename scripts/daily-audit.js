@@ -684,15 +684,19 @@ async function fetchHostQueries(token, window) {
 
   const byQuery = new Map();
   for (const r of rows) {
-    const [page, query] = r.keys;
+    const [page, query] = r.keys || [];
+    if (!page || !query || !Number.isFinite(r.impressions) || r.impressions <= 0) continue;
     const host = HOST_BUCKETS.find(h => new RegExp(h.regex, 'i').test(page));
     if (!host) continue;
     const entry = byQuery.get(query) || (byQuery.set(query, { query, total: 0, hosts: {} }), byQuery.get(query));
     entry.total += r.impressions;
-    const h = entry.hosts[host.key] || (entry.hosts[host.key] = { clicks: 0, impressions: 0, weighted: 0 });
-    h.clicks += r.clicks;
+    const h = entry.hosts[host.key] || (entry.hosts[host.key] = { clicks: 0, impressions: 0, weighted: 0, positionImpressions: 0 });
+    h.clicks += r.clicks || 0;
     h.impressions += r.impressions;
-    h.weighted += r.position * r.impressions;
+    if (Number.isFinite(r.position) && r.position > 0) {
+      h.weighted += r.position * r.impressions;
+      h.positionImpressions += r.impressions;
+    }
   }
 
   // Only the queries where more than one host appears are interesting, plus the
@@ -706,7 +710,7 @@ async function fetchHostQueries(token, window) {
       hosts: Object.fromEntries(Object.entries(e.hosts).map(([k, v]) => [k, {
         clicks: v.clicks,
         impressions: v.impressions,
-        position: Number((v.weighted / v.impressions).toFixed(2)),
+        position: v.impressions === v.positionImpressions ? Number((v.weighted / v.impressions).toFixed(2)) : null,
       }])),
     }));
 
@@ -1781,6 +1785,7 @@ RULES:
 - Only these categories may be proposed for new content: ${APPROVED_CATEGORIES.join(', ')}.
 - Every "why" must cite a number you were actually given above. Do not invent metrics.
 - Owner direction (2026-10-11): do NOT recommend anything on legal or regulatory topics (HPD, DOB, evictions, housing court, tenant rights, rent regulation, Local Laws, compliance deadlines, fines, taxes). Prefer practical building problems that need a response at any hour: no heat or hot water, leaks and floods, boiler or electrical failures, pests, locked-out or emergency repairs, vendor response. Still set legal_review_required=true if a recommendation touches those topics anyway.
+- Site-change proposals are held until a structured verified technical evidence source exists; do not recommend them for approval. Improve-existing must name a real published blog post.
 - GBP and local rank changes require independent verified profile/local metrics. Redirect or canonical changes require a documented technical fault; 301 and 308 are both permanent, so never propose replacing 308 with 301 for ranking reasons. FAQ page-level totals alone do not establish query intent; no FAQ metadata change until exact FAQ query data is reviewed.
 - GSC host data does not identify Maps results. Do not infer a Maps ranking, profile problem, or lost authority from a legacy URL. For a query marked unknown with a legacy-heavy split, recommend verification of canonical and independent local metrics before any profile or site change. Treat www position as GSC web-search data, not a verified organic-only SERP rank.
 - Never include any person's name, email address or phone number.
@@ -1841,7 +1846,8 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
         ? 'No verified redirect or canonical fault; 301 and 308 are both permanent'
         : /\b(?:faqs?|frequently\s+asked\s+questions)\b/i.test(claim)
           ? 'FAQ exact page/query intent review required'
-          : unverifiedQuery ? 'Unverified query host attribution; verify the exact page and query first' : null;
+          : unverifiedQuery ? 'Unverified query host attribution; verify the exact page and query first'
+            : action === 'site-change' ? 'Site-change held pending structured verified technical evidence' : null;
     if (reason) {
       screenedOut.push({ title, action, targetSlug: null, reason });
       continue;
@@ -1888,6 +1894,10 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
       }
     }
     const finalAction = duplicateOf ? 'improve-existing' : action;
+    if (finalAction === 'improve-existing' && (!targetSlug || !posts.some(p => p.slug === targetSlug))) {
+      screenedOut.push({ title, action: finalAction, targetSlug, reason: 'No resolved published blog target; verify the exact page and query first' });
+      continue;
+    }
 
     // Has this exact target been tried before?
     const prior = experiments.filter(e => e.targetSlug && e.targetSlug === targetSlug);
@@ -3255,5 +3265,5 @@ export {
   runImprovementCycle, findOpportunities, finaliseRecommendations,
   classifyExperiment, renderImprovementSections, readCycleState, detectImplementation,
   gatherHistory, recentChanges, getMakeStats, getClarityStats, sendDigest,
-  getGA4Stats, summariseBrokerCampaign, fetchBronxRank,
+  getGA4Stats, summariseBrokerCampaign, fetchBronxRank, fetchHostQueries,
 };
