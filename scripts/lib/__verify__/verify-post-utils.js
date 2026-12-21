@@ -10,7 +10,7 @@
 // consolidation). Does not call any network API and does not write anything.
 
 import { readFileSync } from 'fs';
-import { generateSlug, uniqueSlug, toISODate, wordsToMinutes } from '../post-utils.js';
+import { generateSlug, uniqueSlug, toISODate, wordsToMinutes, isCityComparison, recentCityComparison } from '../post-utils.js';
 
 // Reference copy of generate-post.js's original (fixed) generateSlug, as it
 // was before this consolidation — the shared module must match this exactly.
@@ -103,6 +103,28 @@ for (const p of posts) {
   if (ok) uniqueOk++;
 }
 console.log(`uniqueSlug: ${uniqueOk}/${posts.length} titles get a fresh slug against the live index; ${dupSlugs.length} duplicate live slugs`);
+
+// 6. City-comparison cap: at most one "Bronx vs. <city>" title in 8 posts.
+const plain = n => Array.from({ length: n }, (_, i) => ({ title: `Plain Bronx topic ${i}` }));
+const cmp = { title: 'Bronx vs. Yonkers: Why Does Salt Damage Cost More?' };
+for (const t of [cmp.title, 'Bronx vs. Mt. Vernon HVAC: Who Pays Less?', 'Yonkers vs Bronx: Which Is Better?',
+  "Your Bronx Building's Roof vs. Mount Vernon: Which Landlords Catch Leaks?"]) check(`is a city comparison: ${t}`, isCityComparison(t));
+for (const t of ['How Much Is Inefficient Management Costing Your Bronx or Queens Rental?',
+  'Self-Managing Your Bronx Rental vs. Hiring Help', 'Your Bronx Boiler Died at 2 AM: What Should You Do in the First Hour?'])
+  check(`is NOT a city comparison: ${t}`, !isCityComparison(t));
+check('comparison blocked when one is 8 posts back', recentCityComparison(cmp.title, [...plain(7), cmp]) === cmp.title);
+check('comparison allowed when the last one is 9 posts back', recentCityComparison(cmp.title, [...plain(8), cmp]) === null);
+check('plain title never blocked', recentCityComparison('What Should You Check on Your Bronx Roof?', [cmp]) === null);
+const nave = readFileSync('./scripts/generate-post.js', 'utf8');
+const fallbacks = [...nave.slice(nave.indexOf('const FALLBACK_TOPICS'), nave.indexOf('const CATEGORIES')).matchAll(/title: (['"])(.*?)\1, category/g)].map(m => m[2]);
+check('fallback topics parsed', fallbacks.length >= 25);
+check('no fallback topic is a city comparison', !fallbacks.some(isCityComparison));
+console.log(`city comparisons: cap verified, ${fallbacks.length} fallback topics clean`);
+
+// 7. Publishing cadence is weekly (owner decision 2026-12-22).
+const wf = readFileSync('./.github/workflows/blog-autopublish.yml', 'utf8');
+const crons = [...wf.matchAll(/^\s*- cron: '([^']+)'/gm)].map(m => m[1]);
+check(`auto-publish runs once a week (crons: ${crons.join(' | ')})`, crons.length === 1 && /^\d+ \d+ \* \* [0-6]$/.test(crons[0]));
 
 if (failures > 0) {
   console.error(`\n${failures} check(s) failed.`);

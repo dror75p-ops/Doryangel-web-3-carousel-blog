@@ -38,6 +38,24 @@ export function uniqueSlug(title, takenSlugs) {
   for (let n = 2; ; n++) if (!taken.has(`${base}-${n}`)) return `${base}-${n}`;
 }
 
+// "Bronx vs. <another city/borough>" titles. The format earned traffic once, then
+// took over: 14 of the 17 posts from 2026-11-21 to 12-21 used it and all 17
+// together got 1 Google click. sharedTitleOpening() missed them because the words
+// after the colon differed. "Self-managing vs. hiring" is not a city comparison.
+const OTHER_PLACES = /\b(yonkers|(mount|mt\.?) vernon|new rochelle|westchester|queens|manhattan|brooklyn|staten island|new jersey|long island)\b/i;
+export function isCityComparison(title) {
+  const t = String(title);
+  return /\bbronx\b/i.test(t) && /\b(vs|versus)\b/i.test(t) && OTHER_PLACES.test(t);
+}
+
+// If `title` is a city comparison and one was already published within the last
+// `recent` posts (newest first; 8 posts is about two months at one a week),
+// returns that post's title. Otherwise null.
+export function recentCityComparison(title, posts, recent = 8) {
+  if (!isCityComparison(title)) return null;
+  return posts.slice(0, recent).find(p => isCityComparison(p.title))?.title ?? null;
+}
+
 // Date object -> "YYYY-MM-DD". Not to be confused with build-blog.js's own
 // formatDate(iso), which goes the other direction (ISO string -> human display
 // date) for a different purpose — that one stays local to build-blog.js.
