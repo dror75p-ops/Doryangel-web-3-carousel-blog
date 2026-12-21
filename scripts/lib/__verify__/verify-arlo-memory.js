@@ -56,9 +56,14 @@ check('11-08-02 (title on #1 pages) would have been dropped', screenRecommendati
 check('11-08-03 (orphans) would have been dropped — PR #323 was waiting', /#323/.test(screenRecommendation(recs1108[2], ctxThen) || ''));
 check('11-08-04 (pipe-freeze, genuinely new) is kept', screenRecommendation(recs1108[3], ctxThen) === null);
 
-// ── Today: 11-08-03/-04 shipped by #346 and are queued in the ledger ──
+// ── Historical scenario: #346 has shipped but measurements are still pending ──
+// Freeze the historical status rather than depend on the mutable live ledger.
+const historicalExperiments = [
+  { id: 'ARLO-2026-11-08-03', title: 'Add internal links from popular posts to the 6 orphaned posts', action: 'site-change', targetSlug: null, status: 'implemented' },
+  { id: 'ARLO-2026-11-08-04', title: "Expand the pipe-freeze post with a 24/7 emergency response angle targeting 'bronx property management'", action: 'improve-existing', targetSlug: 'why-your-bronx-rentals-pipes-freeze-before-january-and-what', status: 'implemented' },
+];
 const handledNow = buildHandledList({
-  experiments: JSON.parse(readFileSync('./project/seo/experiments.json', 'utf8')),
+  experiments: historicalExperiments,
   openApprovalPrs: [],
   commits: [
     { date: '2026-11-09', subject: 'Ship ARLO-2026-11-08-03 and -04: orphan-post links + 2 a.m. burst section (#346)' },
@@ -74,6 +79,20 @@ check('a reworded orphan idea is dropped',
   screenRecommendation({ action: 'site-change', targetSlug: null, title: 'Link older posts back to recent ones that have no inbound links' }, { handled: handledNow }) !== null);
 check('an unrelated new post is kept',
   screenRecommendation({ action: 'new-content', targetSlug: 'bronx-boiler-no-heat-first-hour', title: 'No Heat in Your Bronx Building at 2 a.m.: The First Hour' }, { handled: handledNow }) === null);
+
+// Verify the current ledger independently of the historical scenario.
+{
+  const current = JSON.parse(readFileSync('./project/seo/experiments.json', 'utf8'));
+  for (const fixture of historicalExperiments) {
+    const entry = current.find(e => e.id === fixture.id);
+    check('live ledger retains ' + fixture.id, Boolean(entry));
+    if (!entry) continue;
+    const h = buildHandledList({ experiments: [entry], commits: [{ date: '2026-11-09', subject: 'Ship ' + entry.id }] })[0];
+    check('live ledger status controls blocking for ' + entry.id,
+      ['implemented', 'queued', 'measured'].includes(entry.status) &&
+      h.inFlight === (entry.status !== 'measured'));
+  }
+}
 
 // ── A measured experiment no longer blocks (a different approach may follow) ──
 const measured = buildHandledList({ experiments: [{ id: 'ARLO-2026-01-01-01', action: 'improve-existing', targetSlug: 'p', status: 'measured', title: 'Old idea' }] });

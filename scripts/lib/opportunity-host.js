@@ -1,30 +1,13 @@
 // scripts/lib/opportunity-host.js
 //
-// Tells Arlo WHICH listing a search opportunity is really about, kept pure so it
+// Host attribution is diagnostic only, not a way to identify Maps results. Kept pure so it
 // can be tested offline. daily-audit.js calls labelOpportunityHosts() on the
 // opportunities findOpportunities() builds, before they reach the email or the
 // recommendation prompt.
 //
-// ⚠️ WHY THIS EXISTS. The query opportunities ("striking-distance", "weak-ctr")
-// are built from a query-only Search Console pull, which blends every address
-// the site is served under into one position. Measured in the 2026-10-25 cycle:
-// "bronx property management companies" read as one result at ~3-4 with a weak
-// CTR, and Arlo recommended rewriting the homepage title to lift the CTR. The
-// blend hid two different results: the old address http://doryangel.com/ at
-// ~1.5 (the website link on the Google Business Profile, so mostly the map
-// pack, where people call instead of clicking) and www at ~17. A title rewrite
-// cannot move the map pack, and the "weak CTR" was mostly people calling.
-//
-// The rule: when the old apex address (doryangel.com) carries at least half of
-// a query's impressions, the opportunity is labelled lever = 'google-profile'
-// and its evidence says the title is not the lever. Otherwise it is labelled
-// 'website' and, when the split is known, the evidence quotes www's own
-// position, because that is the listing a title or content change can move.
-// When the split is unknown (the query is not in the page×query pull) the
-// opportunity is left as it was, labelled 'unknown'.
-//
-// "Mostly the Google profile" is an inference from the link, not a label GSC
-// gives; the evidence says so.
+// Historical apex observations cannot establish the search surface. A majority
+// of legacy URL impressions (or no www observation) therefore requires verification.
+// The retained google-profile enum is for compatibility, not inferred from GSC.
 
 export const LEVERS = Object.freeze({
   PROFILE: 'google-profile',
@@ -35,7 +18,7 @@ export const LEVERS = Object.freeze({
 export const LEVER_LABEL = Object.freeze({
   'google-profile': 'Google profile',
   'website': 'Website',
-  'unknown': 'Not split',
+  'unknown': 'Unverified',
 });
 
 // Opportunities whose subject is a search query. Page-level kinds already name
@@ -45,7 +28,7 @@ const QUERY_KINDS = new Set(['striking-distance', 'weak-ctr']);
 export const PROFILE_SHARE = 0.5;
 
 function fmtPos(p) {
-  return Number.isFinite(Number(p)) ? Number(p).toFixed(1) : '?';
+  return Number.isFinite(p) && p > 0 ? Number(p).toFixed(1) : '?';
 }
 
 /**
@@ -80,11 +63,11 @@ export function labelOpportunityHost(opportunity, hostQueries) {
   const pct = Math.round(share.apexShare * 100);
   const wwwPart = share.www.impressions
     ? `the website itself (www) sits at position ${fmtPos(share.www.position)} with ${share.www.impressions} impressions and ${share.www.clicks} clicks`
-    : 'the website itself (www) does not appear for it';
+    : 'there is no recorded www observation for it';
 
-  if (share.apexShare >= PROFILE_SHARE) {
-    o.lever = LEVERS.PROFILE;
-    o.evidence = `${o.evidence} Split by address: ${pct}% of the impressions are on the old address doryangel.com at position ${fmtPos(share.apex.position)} (the Google profile's website link, so mostly the map listing, where people call rather than click); ${wwwPart}. A title or content change will not move the map listing; the Google Business Profile is the lever.`;
+  if (share.apexShare >= PROFILE_SHARE || !share.www.impressions || !Number.isFinite(share.www.position) || share.www.position <= 0) {
+    o.lever = LEVERS.UNKNOWN;
+    o.evidence = `${o.evidence} Split by address: ${pct}% of the impressions are on the old address doryangel.com at position ${fmtPos(share.apex.position)} (GSC URL attribution only); ${wwwPart}. Maps ranking and the appropriate lever are unverified. Check Google-selected canonical and independent local metrics before making a change.`;
   } else {
     o.lever = LEVERS.WEBSITE;
     o.evidence = `${o.evidence} Split by address: ${wwwPart}; ${pct}% of the impressions are on the old address doryangel.com.`;

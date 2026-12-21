@@ -84,16 +84,20 @@ export function addRelatedLink(content, target) {
   const text = String(content || '');
   const lines = text.split('\n');
   const at = lines.findIndex(l => l.startsWith(MARKER));
-  if (at >= 0) {
+  const heading = lines.findIndex(l => /^#{2,3}\s/.test(l));
+  if (at >= 0 && (heading < 0 || at < heading)) {
     lines[at] = `${lines[at].trimEnd()} · ${mdLink(target)}`;
     return lines.join('\n');
   }
-  const md = `${MARKER} ${mdLink(target)}`;
+  // Move an older misplaced Related-reading line, preserving its links.
+  const md = at >= 0
+    ? `${lines.splice(at, 1)[0].trimEnd()} · ${mdLink(target)}`
+    : `${MARKER} ${mdLink(target)}`;
   const firstHeading = lines.findIndex(l => /^#{2,3}\s/.test(l));
-  if (firstHeading <= 0) return `${text.trimEnd()}\n\n${md}\n`;
+  if (firstHeading < 0) return `${lines.join('\n').trimEnd()}\n\n${md}\n`;
   const before = lines.slice(0, firstHeading).join('\n').trimEnd();
   const after = lines.slice(firstHeading).join('\n');
-  return `${before}\n\n${md}\n\n${after}`;
+  return `${before ? before + '\n\n' : ''}${md}\n\n${after}`;
 }
 
 /**

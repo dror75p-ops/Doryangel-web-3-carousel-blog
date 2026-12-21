@@ -180,6 +180,15 @@ function main() {
     fail(`No recommendation "${args.id}" in ${RECOMMENDATIONS_FILE} (report date ${report.reportDate}).\n         Available in this report: ${available}\n         If the ID is from an older email, that cycle has been superseded — Arlo keeps only the current one.`);
   }
 
+  // SEO-01B: hold the December 20 recommendations even if an old email link
+  // is used. Site-wide changes currently have no verified structured evidence
+  // channel; the blog improvement path requires an actual published target.
+  if (['ARLO-2026-12-20-01', 'ARLO-2026-12-20-02', 'ARLO-2026-12-20-03'].includes(rec.id)
+      || rec.action === 'site-change'
+      || (rec.action === 'improve-existing' && !rec.targetSlug)) {
+    fail(`${rec.id} is held for SEO evidence review; no change may be queued from this recommendation.`);
+  }
+
   // ⚠️ Already approved? Refuse. Without this, running the command twice — a
   // scrolled-back terminal, a re-read email, two people acting on the same
   // digest — queues the same brief twice, and Nave publishes the same post

@@ -1,0 +1,30 @@
+# Offline regression gate: does not invoke the live audit or use any service credentials.
+name: Arlo offline verification
+on:
+  push:
+    branches: [gpt/arlo-rank-integrity-20261205]
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'package*.json'
+      - '.github/workflows/arlo-offline-verify.yml'
+permissions:
+  contents: read
+concurrency:
+  group: arlo-offline-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: node --check scripts/daily-audit.js
+      - run: npm run verify
