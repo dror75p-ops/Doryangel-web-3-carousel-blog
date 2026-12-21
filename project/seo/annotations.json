@@ -3198,6 +3198,56 @@
       "subject": "DAWEB-20: add December HPD annual bed bug report (#373)"
     },
     {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: add read-only offline verification gate to PR"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: persist integration regression and clarify attribution"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: persist integration regression and clarify attribution"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: persist integration regression and clarify attribution"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: correct fixed-query regex insertion and verify script syntax"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: regression tests for unverified host attribution"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: regression tests for rank integrity"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: stop inferring profile lever from legacy host"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: separate Maps from GSC and report fixed basket"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "site",
+      "subject": "Arlo P0: fixed commercial ranking and safe deltas"
+    },
+    {
       "date": "2026-12-06",
       "kind": "site",
       "subject": "Publish owner-first homepage services layout (#375)"
@@ -3268,6 +3318,21 @@
       "subject": "Publish canonical NYC Compliance Check links on main and Broker Hub"
     },
     {
+      "date": "2026-12-13",
+      "kind": "site",
+      "subject": "ARLO G01 TEST: freeze historical memory fixture and verify current ledger separately"
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "site",
+      "subject": "ARLO G01 TEST: regression coverage for heading-first and misplaced links"
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "site",
+      "subject": "ARLO G01 TEST: place backlinks before first heading and repair late marker on touch"
+    },
+    {
       "date": "2026-12-14",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-14"
@@ -3286,6 +3351,21 @@
       "date": "2026-12-19",
       "kind": "post",
       "subject": "Auto-publish: new blog post 2026-12-19"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "seo",
+      "subject": "SEO-01C: Arlo recommends a change only when measured data supports it"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "post",
+      "subject": "Auto-publish: new blog post 2026-12-21"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "seo",
+      "subject": "SEO-01B TEST: fail closed on unsupported site-change and historical approvals"
     }
   ]
 }
