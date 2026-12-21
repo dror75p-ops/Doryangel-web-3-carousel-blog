@@ -45,6 +45,10 @@ import {
   validateBrief, findDuplicate, findSubjectOverlap, findPII,
 } from './lib/improvement-governance.js';
 
+import { newPostScope,
+  EVIDENCE_FILE, validateChange, newPostProblems, sitemapPages,
+} from './lib/recommendation-evidence.js';
+
 const REPO = 'dror75p-ops/Doryangel-web-3-carousel-blog';
 
 // ─── 1. The CI guard ──────────────────────────────────────────────────────────
@@ -148,6 +152,38 @@ function slugFromTitle(title) {
     .replace(/-+$/g, '');
 }
 
+// ─── Evidence re-check ────────────────────────────────────────────────────────
+
+function recheckEvidence(rec, report) {
+  const posts = readJson(POSTS_INDEX_FILE, []);
+  const sitePages = existsSync('./sitemap.xml') ? sitemapPages(readFileSync('./sitemap.xml', 'utf8')) : [];
+  if (rec.action === 'new-content') {
+    return newPostProblems({
+      title: rec.title, targetSlug: rec.targetSlug,
+      operation: rec.operation, targetUrl: rec.targetUrl,
+    }, { sitePages });
+  }
+  if (rec.action !== 'improve-existing' && rec.action !== 'site-change') return [`"${rec.action}" is not a known action`];
+  if (!rec.request) return ['it carries no structured evidence'];
+  const evidence = readJson(EVIDENCE_FILE, null);
+  if (evidence?.capturedOn !== report.reportDate || rec.reportDate !== report.reportDate) {
+    return ['the evidence file is not from the same cycle as the recommendation'];
+  }
+  // Judged as of today, so an approval that waited too long is checked again.
+  const checked = validateChange(rec.request, { evidence, posts, sitePages, asOf: new Date().toISOString().split('T')[0] });
+  if (!checked.ok) return checked.problems;
+  const c = checked.change;
+  const expected = {
+    action: rec.request.action, title: c.title, what: c.scope, why: c.why, operation: c.operation,
+    targetUrl: c.targetUrl, targetSlug: c.targetSlug, query: c.query,
+    baseline: c.baseline, success: c.success, acceptance: c.acceptance,
+    expectedResult: c.expectedResult, metric: c.metric, evidence: c.evidence,
+  };
+  return Object.entries(expected)
+    .filter(([k, v]) => JSON.stringify(rec[k] ?? null) !== JSON.stringify(v ?? null))
+    .map(([k]) => `"${k}" differs from what the checked evidence produces`);
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 function main() {
@@ -180,13 +216,18 @@ function main() {
     fail(`No recommendation "${args.id}" in ${RECOMMENDATIONS_FILE} (report date ${report.reportDate}).\n         Available in this report: ${available}\n         If the ID is from an older email, that cycle has been superseded — Arlo keeps only the current one.`);
   }
 
-  // SEO-01B: hold the December 20 recommendations even if an old email link
-  // is used. Site-wide changes currently have no verified structured evidence
-  // channel; the blog improvement path requires an actual published target.
-  if (['ARLO-2026-12-20-01', 'ARLO-2026-12-20-02', 'ARLO-2026-12-20-03'].includes(rec.id)
-      || rec.action === 'site-change'
-      || (rec.action === 'improve-existing' && !rec.targetSlug)) {
+  // SEO-01B: the December 20 recommendations stay held even if an old email
+  // link is used.
+  if (['ARLO-2026-12-20-01', 'ARLO-2026-12-20-02', 'ARLO-2026-12-20-03'].includes(rec.id)) {
     fail(`${rec.id} is held for SEO evidence review; no change may be queued from this recommendation.`);
+  }
+  // SEO-01C: every check runs again here, from the committed evidence file. The
+  // "checked" mark in the recommendation is not trusted, and neither is its
+  // text: the work order has to be the one the checked fields produce.
+  const evidenceIssues = recheckEvidence(rec, report);
+  if (evidenceIssues.length) {
+    fail(`${rec.id} is held for SEO evidence review; no change may be queued from this recommendation.\n` +
+      evidenceIssues.map(p => `           • ${p}`).join('\n'));
   }
 
   // ⚠️ Already approved? Refuse. Without this, running the command twice — a
@@ -220,10 +261,12 @@ function main() {
   // ⚠️ The recommendation's own flag is not trusted on its own. It is OR-ed with
   // a fresh classification of the title, action and evidence, so a model that
   // forgot to set the flag cannot open the gate by omission.
-  const legalByRule = requiresLegalReview(rec.title, rec.what, rec.why);
+  // `request` holds the model's own wording for a change; it is classified too.
+  const asked = [rec.idea, rec.request?.title, rec.request?.what, rec.request?.why];
+  const legalByRule = requiresLegalReview(rec.title, rec.what, rec.why, ...asked);
   const legalRequired = Boolean(rec.legal_review_required) || legalByRule;
   if (legalRequired && !args.legalReviewed) {
-    const reasons = legalReviewReasons(rec.title, rec.what, rec.why);
+    const reasons = legalReviewReasons(rec.title, rec.what, rec.why, ...asked);
     fail(
       `${rec.id} requires legal review and --legal-reviewed was not supplied.\n\n` +
       `         Flagged because it touches: ${reasons.join(', ') || 'a regulated subject'}\n` +
@@ -257,7 +300,7 @@ function main() {
       slug,
       title: rec.title,
       category,
-      excerpt: rec.what,
+      excerpt: newPostScope(rec.title),
       author: 'DoryAngel Team',
       featured: false,
     };
@@ -294,17 +337,11 @@ function main() {
 
     console.log(`  category: ${category}`);
     console.log(`  slug:     ${slug}`);
-  } else if (rec.targetSlug) {
-    // improve-existing / site-change: the target has to exist to be improved.
-    const exists = posts.some(p => p.slug === rec.targetSlug);
-    if (rec.action === 'improve-existing' && !exists) {
-      fail(`${rec.id} proposes improving "${rec.targetSlug}", which is not in ${POSTS_INDEX_FILE}.`);
-    }
   }
 
   // 5. PII — a backstop. Nothing in a recommendation should carry personal data,
   //    and this file is committed to a public repository.
-  const pii = findPII([rec.title, rec.what, rec.why, rec.expectedResult].join(' '));
+  const pii = findPII([rec.title, rec.what, rec.why, rec.idea, rec.expectedResult, JSON.stringify(rec.request ?? '')].join(' '));
   if (pii.length) {
     fail(`${rec.id} contains what looks like personal data (${pii.map(p => p.kind).join(', ')}) and will not be committed. Report this — Arlo redacts on write, so a hit here means the redaction was bypassed.`);
   }
@@ -334,8 +371,11 @@ function main() {
     legalReviewed: legalRequired ? true : undefined,
     action: rec.action,
     status: 'pending',
+    operation: rec.operation || undefined,
     targetSlug: rec.targetSlug || null,
-    note: rec.what,
+    targetUrl: rec.targetUrl || undefined,
+    // For a new post, never the stored text: only this scope was approved.
+    note: brief ? newPostScope(rec.title) : rec.what,
     brief: brief || undefined,
   };
   queue.push(queueEntry);
@@ -350,6 +390,8 @@ function main() {
     title: rec.title,
     action: rec.action,
     targetSlug: (brief?.slug) || rec.targetSlug || null,
+    operation: rec.operation || undefined,
+    targetUrl: rec.targetUrl || undefined,
     recommendedOn: rec.reportDate,
     approvedOn,
     approvedBy,
@@ -357,6 +399,8 @@ function main() {
     metric: rec.metric,
     expectedResult: rec.expectedResult,
     baseline: rec.baseline,
+    success: rec.success || undefined,
+    acceptance: rec.acceptance || undefined,
     status: 'queued',
     implementedOn: null,
     measureAfter: null,
@@ -421,15 +465,15 @@ function buildPrBody(rec, { approvedOn, approvedBy, legalRequired, legalByRule, 
 
 **${rec.title}** — \`${rec.action}\`${rec.targetSlug ? ` on \`${rec.targetSlug}\`` : ''}
 
-- **What:** ${rec.what}
-- **Why:** ${rec.why}
-- **Expected result:** ${rec.expectedResult}
+- **What:** ${brief ? newPostScope(rec.title) : rec.what}
+${brief ? `- **Arlo's idea (his words, not verified, not part of the approval):** ${rec.idea || rec.what}` : `- **Why:** ${rec.why}`}
+- **Expected result:** ${rec.expectedResult}${brief ? ' (a guess, not measured)' : ''}
 - **Baseline:** ${rec.baseline
-    ? `${rec.baseline.clicks} clicks / ${rec.baseline.impressions} impressions${rec.baseline.position != null ? ` at position ${Number(rec.baseline.position).toFixed(1)}` : ''} — 28 days to ${rec.baseline.capturedOn}`
+    ? `${rec.baseline.clicks} clicks / ${rec.baseline.impressions} impressions${rec.baseline.position != null ? ` at position ${Number(rec.baseline.position).toFixed(1)}` : ''} — 28 days to ${rec.baseline.to ?? rec.baseline.capturedOn}`
     : '_no measured baseline_'}
 - **Metric to watch:** ${rec.metric}
 - **Measurement window:** ${rec.measurementWindow}
-- **Priority:** ${rec.priority} (impact ${rec.impact} × confidence ${rec.confidence} / effort ${rec.effort})
+${rec.acceptance ? `- **Done when:** ${rec.acceptance.join('; ')}\n` : ''}- **Priority:** ${rec.priority} (impact ${rec.impact} × confidence ${rec.confidence} / effort ${rec.effort})
 
 ## What this PR changes
 

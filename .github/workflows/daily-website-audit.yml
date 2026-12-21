@@ -81,6 +81,7 @@ jobs:
                    project/seo/annotations.json \
                    project/seo/improvement-state.json \
                    project/seo/recommendations.json \
+                   project/seo/evidence.json \
                    project/seo/experiments.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done

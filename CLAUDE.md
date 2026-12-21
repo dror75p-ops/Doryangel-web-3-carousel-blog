@@ -8,7 +8,16 @@
 - Owner GitHub account: dror75p-ops
 - Owner email: office@doryangel.com (notification emails go to dror75p@gmail.com via Resend)
 
-### Last changes (as of 2026-11-25)
+### Last changes (as of 2026-12-21)
+
+- **SEO-01C: Arlo may recommend a change only when measured data supports that change on that exact page** (TEST branch `claude/project-thread-huiy4x`, stacked on PR #371, not merged). Rules in `scripts/lib/recommendation-evidence.js` (pure), tested by `verify-recommendation-evidence.js`.
+  - **How:** the model picks from a closed list of 4 operations (`rewrite-snippet`, `expand-content`, `refresh-content`, `add-internal-links`), an exact www page, and a query. Code looks them up in the measured page × query rows, compares every quoted number, and applies that operation's own evidence rule. Anything else is listed in the email as "🔎 Needs checking" with the reason and never gets an approval id.
+  - **⚠️ The approved work order is written by CODE (title, what, why, expected, done-when), never by the model.** That is what stops an infrastructure change travelling under a harmless label; word filters are only a second layer. New posts work the same way: the order is "write one post titled X", and the model's text is shown as "Arlo's idea (not verified)". Do not put model text back into `what`.
+  - **⚠️ `project/seo/evidence.json` must stay in the `git add` line of `daily-website-audit.yml`.** `queue-approved-post.js` recomputes everything from it at approval time and refuses if a field differs, the file is from another cycle, or the data is over 21 days old. Without it no change can be approved.
+  - Redirect/canonical and Google Business Profile changes are refused by design: no source connected here can prove a fault. The three ARLO-2026-12-20 items (01-03) stay refused by id.
+  - **Not proven yet:** the live Search Console page × query contract (no key in the sandbox). Check the first real cycle for a non-empty `evidence.json`.
+
+### Earlier changes (as of 2026-11-25)
 
 - **GA4 lead actions by channel and site** (branch `claude/project-thread-sc1zmz`, owner approved the plan 2026-11-25 and asked to count every phone/WhatsApp tap). Tested by `verify-lead-channels.js` (30 checks).
   - **Events:** `generate_lead` (forms), `phone_click` (any `tel:` link), `whatsapp_click` (any wa.me / api.whatsapp.com link; the site has none yet, so it stays 0 until one is added). **Phone and WhatsApp taps are sent by `/lead-source.js` on every page**, not by `index.html` any more, so do not re-add the `tel:` branch to the DAWEB-24 tracker (it would count each tap twice). Plain HTML lead forms that post away fire `generate_lead` from `lead-source.js` when they carry `data-lead-label` (flat-fee calculator, compliance guide). The broker form fires `generate_lead` with `lead_type: broker` on success. The homepage and blog forms keep their own events.

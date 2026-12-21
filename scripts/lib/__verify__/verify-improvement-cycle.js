@@ -53,6 +53,9 @@ execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-q'
 // often it was called so the cost claims in the report can be checked rather
 // than trusted.
 
+const targetPage = `https://www.doryangel.com/blog/${realPosts[3].slug}/`;
+const TARGET_QUERY = 'example owner question bronx';
+
 const calls = { googleToken: 0, gsc: 0, anthropic: 0, webSearches: 0 };
 
 const gscPageRow = (url, clicks, impressions, position) => ({
@@ -106,9 +109,14 @@ function anthropicStubResponse(body) {
       type: 'text', text: JSON.stringify([
         {
           action: 'improve-existing', target_slug: realPosts[3].slug,
-          title: 'Tighten the title and meta description on the flat-fee comparison',
-          what: 'Rewrite the title tag to lead with the price.',
-          why: 'It earns 420 impressions at position 9.4 with a 0.7% CTR.',
+          operation: 'rewrite-snippet', target_url: targetPage, query: TARGET_QUERY,
+          baseline: { clicks: 0, impressions: 420, position: 9.4 },
+          query_baseline: { clicks: 0, impressions: 130, position: 8.2 },
+          evidence_link: `The page shows for "${TARGET_QUERY}" on page one, 130 impressions and 0 clicks, so the snippet is the weak part.`,
+          success_metric: 'clicks', success_target: 6,
+          title: `Tighten the title and meta description for "${TARGET_QUERY}"`,
+          what: 'Rewrite the title tag to lead with the answer.',
+          why: 'It earns 420 impressions at position 9.4 with 0 clicks.',
           expected_result: 'CTR from 0.7% toward 2%', metric: 'CTR',
           category: null, impact: 4, confidence: 4, effort: 1,
           legal_review_required: false,
@@ -204,6 +212,7 @@ process.env.RESEND_API_KEY = 're_stub_not_a_real_key';
 
 process.chdir(sandbox);
 const audit = await import(join(repoRoot, 'scripts/daily-audit.js'));
+const { buildEvidence } = await import(join(repoRoot, 'scripts/lib/recommendation-evidence.js'));
 
 // Synthetic Search Console snapshot in the shape getSearchConsoleStats() returns.
 const gsc = {
@@ -227,6 +236,12 @@ const gsc = {
     hosts: [],
   },
 };
+
+gsc.evidence = buildEvidence({
+  window: { startDate: '2026-07-17', endDate: '2026-08-13' }, capturedOn: '2026-08-16',
+  pageRows: gsc.snapshot.topPagesByImpressions.map(p => gscPageRow(p.key, p.clicks, p.impressions, p.position)),
+  pageQueryRows: [{ keys: [targetPage, TARGET_QUERY], clicks: 0, impressions: 130, position: 8.2 }],
+});
 
 // ─── 1. First run: the cycle is due and does its work ────────────────────────
 
@@ -253,7 +268,9 @@ section('2. Recommendation post-processing');
 
 const recs = run1.recommendations;
 console.log(`   ${recs.length} recommendations: ${recs.map(r => `${r.id}(${r.action},${r.priority})`).join(' ')}`);
-check('between 3 and 5 recommendations are returned', recs.length >= 3 && recs.length <= 5);
+const held = run1.screenedOut;
+check('the supported change and the genuine new post are both offered',
+  recs.length === 2 && recs.some(r => r.action === 'improve-existing') && recs.some(r => r.action === 'new-content'));
 check('every recommendation has a stable ID', recs.every(r => /^ARLO-2026-08-16-\d{2}$/.test(r.id)));
 check('IDs are unique', new Set(recs.map(r => r.id)).size === recs.length);
 check('they are sorted by score, highest first',
@@ -265,19 +282,18 @@ const hpd = recs.find(r => /HPD/i.test(r.title));
 check('⚠️ the HPD recommendation is dropped, not surfaced', !hpd);
 check('no surfaced recommendation is legal-flagged', recs.every(r => !r.legal_review_required));
 
-const dupRec = recs.find(r => r.duplicateOf);
+// SEO-01C: a "new" post that repeats a published one is not turned into a change
+// on that post any more. Nothing measured that change, so it goes to checking.
+const dupRec = held.find(r => r.duplicateOf);
 check('an exact-duplicate "new post" was detected', Boolean(dupRec));
-check('...and re-framed as improve-existing rather than dropped', dupRec?.action === 'improve-existing');
-check('...pointing at the post it duplicates', dupRec?.targetSlug === realPosts[0].slug);
+check('...and held for checking rather than offered', dupRec?.status === 'needs-verification' && !recs.some(r => r.title === dupRec.title));
+check('...naming the post it duplicates', dupRec?.targetSlug === realPosts[0].slug);
 
-// ⚠️ The hallucinated-target case, from the first live run.
-const broker = recs.find(r => /broker self-management/i.test(r.title));
-check('a recommendation naming a non-existent slug survives', Boolean(broker));
-check('...and its invented target was recorded', broker?.targetResolvedFrom?.length > 60);
-check('...and was resolved to a slug that actually exists',
-  broker?.targetSlug === null || realPosts.some(p => p.slug === broker.targetSlug));
-check('...resolving to the real broker post rather than an unrelated one',
-  broker?.targetSlug === null || /broker/.test(broker.targetSlug));
+// ⚠️ The hallucinated-target case, from the first live run. The page is never
+// guessed from a similar title any more.
+const broker = held.find(r => /broker self-management/i.test(r.title));
+check('a recommendation naming a non-existent slug is held, with a reason', broker?.status === 'needs-verification' && broker.reason.length > 0);
+check('...and is not offered under another page', !recs.some(r => /broker/i.test(r.title)));
 check('no improve-existing recommendation points at a slug that does not exist',
   recs.filter(r => r.action === 'improve-existing' && r.targetSlug)
       .every(r => realPosts.some(p => p.slug === r.targetSlug)));
@@ -287,7 +303,7 @@ check('an unapproved category is nulled rather than invented', badCat ? badCat.c
 check('no recommendation carries a category outside the allowlist',
   recs.every(r => r.category === null || ['diy-property-management', 'property-management', 'investments'].includes(r.category)));
 
-const improve = recs.find(r => r.targetSlug === realPosts[3].slug && !r.duplicateOf);
+const improve = recs.find(r => r.targetSlug === realPosts[3].slug);
 check('a baseline was attached from real measured data', Boolean(improve?.baseline));
 check('the baseline came from Search Console, not the model', improve?.baseline?.impressions === 420);
 
@@ -299,6 +315,8 @@ check('the blog index is byte-identical after the cycle',
   readFileSync('./content/blog/posts-index.json', 'utf8') === indexBefore);
 check('the cadence state file was written', existsSync('./project/seo/improvement-state.json'));
 check('the recommendations file was written', existsSync('./project/seo/recommendations.json'));
+check('the evidence file was written for the approval gate',
+  JSON.parse(readFileSync('./project/seo/evidence.json', 'utf8')).pages[targetPage]?.impressions === 420);
 
 const stateOnDisk = JSON.parse(readFileSync('./project/seo/improvement-state.json', 'utf8'));
 check('the state file holds exactly one key', Object.keys(stateOnDisk).length === 1);
