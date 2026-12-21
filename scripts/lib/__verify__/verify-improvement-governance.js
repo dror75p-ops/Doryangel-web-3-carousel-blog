@@ -422,7 +422,7 @@ check('the report states how many searches were used', /External Scout searches/
 section('15. Cycle output is committed by the workflow');
 
 const auditWorkflow = readFileSync('.github/workflows/daily-website-audit.yml', 'utf8');
-for (const f of ['improvement-state.json', 'recommendations.json', 'experiments.json']) {
+for (const f of ['improvement-state.json', 'recommendations.json', 'experiments.json', 'evidence.json']) {
   check(`daily-website-audit.yml commits project/seo/${f}`, auditWorkflow.includes(`project/seo/${f}`));
 }
 const publishWorkflow = readFileSync('.github/workflows/blog-autopublish.yml', 'utf8');
@@ -445,6 +445,7 @@ mkdirSync(join(gate, 'scripts/lib'), { recursive: true });
 writeFileSync(join(gate, 'content/blog/posts-index.json'), JSON.stringify(posts, null, 2));
 cpSync('./scripts/queue-approved-post.js', join(gate, 'scripts/queue-approved-post.js'));
 cpSync('./scripts/lib/improvement-governance.js', join(gate, 'scripts/lib/improvement-governance.js'));
+cpSync('./scripts/lib/recommendation-evidence.js', join(gate, 'scripts/lib/recommendation-evidence.js'));
 
 // A recommendation set covering every refusal path plus one clean approval.
 const cleanTitle = 'How Do You Vet a Bronx Elevator Modernization Quote Before Signing?';

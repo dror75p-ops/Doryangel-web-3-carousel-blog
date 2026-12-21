@@ -60,9 +60,12 @@ const rows = recommendations.map((r, i) => {
     <div style="font-size:11px;color:#738196;font-family:monospace;">${esc(r.id)} · ${priority} priority${score}</div>
     <div style="font-size:15px;font-weight:700;color:#0F2847;margin:5px 0 6px;">${i + 1}. ${esc(r.title)}</div>
     ${baselineLine(r)}
+    <div style="font-size:13px;color:#0F2847;margin-bottom:5px;"><strong>You approve only this:</strong> ${esc(r.what)}</div>
     <div style="font-size:13px;color:#4B596A;margin-bottom:5px;"><strong>Why now:</strong> ${esc(r.why)}</div>
     <div style="font-size:13px;color:#0F2847;margin-bottom:5px;"><strong>Expected:</strong> ${esc(r.expectedResult)}</div>
     ${metric}
+    ${r.evidence?.status === 'measured' ? `<div style="font-size:12px;color:#4B596A;margin-top:5px;"><strong>Why this fix:</strong> ${esc(r.evidence.link)}<br><strong>Source:</strong> ${esc(r.evidence.source)}, ${esc(r.evidence.window?.from)} to ${esc(r.evidence.window?.to)}<br><strong>Done when:</strong> ${esc((r.acceptance || []).join('; '))}</div>` : ''}
+    ${r.idea ? `<div style="font-size:12px;color:#738196;margin-top:5px;"><strong>Arlo's idea (not verified):</strong> ${esc(r.idea)}</div>` : ''}
     <div style="font-size:12px;margin-top:9px;">${legal}</div>
     ${action}
   </div>`;

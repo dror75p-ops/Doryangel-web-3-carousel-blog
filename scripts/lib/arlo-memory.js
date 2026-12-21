@@ -26,13 +26,22 @@ export const RECENT_CHANGE_DAYS = 28;
 // measured) and expensive to keep (it costs the owner another decision).
 export const HANDLED_TITLE_THRESHOLD = 0.5;
 
+const HOME_URL = 'https://www.doryangel.com/';
+
+/** The exact page a record is about. Older records name only a post slug. */
+export const pageUrlOf = r => r?.targetUrl || (r?.targetSlug ? `${HOME_URL}blog/${r.targetSlug}/` : null);
+
 /**
  * A coarse topic for the two families of idea that kept repeating. Titles that
  * share a topic are the same work even when no word overlaps, which is exactly
  * what token similarity misses ("link the 6 orphaned posts" vs "add inbound
  * links to older posts").
  */
-export function topicKeyOf({ title = '', what = '', action = null, targetSlug = null } = {}) {
+export function topicKeyOf({ title = '', what = '', action = null, targetSlug = null, targetUrl = null, operation = null } = {}) {
+  // A checked operation says what the work is; its wording must not be guessed at.
+  if (operation === 'add-internal-links') return 'internal-links';
+  if (operation === 'rewrite-snippet') return targetUrl === HOME_URL ? 'homepage-title' : null;
+  if (operation === 'expand-content' || operation === 'refresh-content') return null;
   const t = `${title} ${what}`.toLowerCase();
   // Internal links: the TITLE has to be about links, or the body about orphans.
   // A content recommendation that merely adds "internal links to and from the
@@ -42,6 +51,8 @@ export function topicKeyOf({ title = '', what = '', action = null, targetSlug = 
       || /orphan|no inbound link/.test(String(what).toLowerCase())) {
     return 'internal-links';
   }
+  // An exact address settles it: a snippet change on another page is not the homepage.
+  if (targetUrl && !/^https:\/\/www\.doryangel\.com\/$/.test(targetUrl)) return null;
   const seoFields = /title tag|title\/meta|meta description|\btitle\b.*\bmeta\b|\bmeta\b.*\btitle\b|<title>|\btitle\b/;
   const homepage = /home ?page|homepage|\bhome page\b|service page|front page/;
   if (homepage.test(t) && seoFields.test(t)) return 'homepage-title';
@@ -86,7 +97,7 @@ export function buildHandledList({ experiments = [], openApprovalPrs = [], commi
     experiments.find(e => e.id === id)?.title || recommendations.find(r => r.id === id)?.title || null;
   const metaFor = (id) => {
     const e = experiments.find(x => x.id === id) || recommendations.find(x => x.id === id);
-    return e ? { action: e.action || null, targetSlug: e.targetSlug || null, what: e.what || '' } : {};
+    return e ? { action: e.action || null, targetSlug: e.targetSlug || null, targetUrl: e.targetUrl || null, operation: e.operation || null, what: e.what || '' } : {};
   };
   const put = (id, fields) => {
     const prev = byId.get(id) || { id, sources: [] };
@@ -97,7 +108,7 @@ export function buildHandledList({ experiments = [], openApprovalPrs = [], commi
     if (!e?.id) continue;
     const inFlight = e.status === 'queued' || e.status === 'implemented';
     put(e.id, {
-      title: e.title || null, action: e.action || null, targetSlug: e.targetSlug || null,
+      title: e.title || null, action: e.action || null, targetSlug: e.targetSlug || null, targetUrl: e.targetUrl || null, operation: e.operation || null,
       what: e.what || '', status: e.status, inFlight, source: 'experiment',
     });
   }
@@ -142,13 +153,20 @@ export function buildHandledList({ experiments = [], openApprovalPrs = [], commi
  */
 export function screenRecommendation(rec, { handled = [], recentChanges = {} } = {}) {
   const topic = topicKeyOf(rec);
-  const slug = rec.targetSlug || null;
+  const page = pageUrlOf(rec);
+  const home = page === HOME_URL;
+  const slug = page?.match(/\/blog\/([^/]+)\/$/)?.[1] ?? null;
 
   for (const h of handled) {
     if (!h.inFlight) continue;
-    if (slug && h.targetSlug && slug === h.targetSlug) {
+    // Results are measured per page, so any second change to a page that is
+    // still being measured would make both unreadable. An older homepage title
+    // record names no page, only its topic.
+    if ((page && page === pageUrlOf(h)) || (home && h.topic === 'homepage-title')) {
       return `same page as ${h.id} (${h.sources.join(', ')}), which is not measured yet`;
     }
+    // Two exact addresses decide it; code-written titles are alike by design.
+    if (rec.targetUrl && h.targetUrl) continue;
     if (topic && h.topic === topic) {
       return `same work as ${h.id} (${h.sources.join(', ')}), which is not measured yet`;
     }
@@ -161,7 +179,7 @@ export function screenRecommendation(rec, { handled = [], recentChanges = {} } =
   if (slug && changedSlugs.has(slug) && rec.action !== 'new-content') {
     return `that post changed in the last ${RECENT_CHANGE_DAYS} days; wait for data first`;
   }
-  if (topic === 'homepage-title' && recentChanges.homepageSeoChangedOn) {
+  if ((home || topic === 'homepage-title') && recentChanges.homepageSeoChangedOn) {
     return `the homepage title/description changed on ${recentChanges.homepageSeoChangedOn}; wait ${RECENT_CHANGE_DAYS} days for data first`;
   }
   return null;

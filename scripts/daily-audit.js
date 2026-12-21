@@ -16,11 +16,12 @@ import {
   sanitizeCycleState, isCycleDue, daysBetween, withBlogIndexFrozen,
   APPROVED_CATEGORIES, resolveCategory,
   requiresLegalReview, legalReviewReasons,
-  findDuplicate, titleSimilarity,
+  findDuplicate,
   scoreRecommendation, makeRecommendationId,
   redactPII, findPII,
 } from './lib/improvement-governance.js';
 import {
+  pageUrlOf,
   RECENT_CHANGE_DAYS, buildHandledList, screenRecommendation, describeHandledForPrompt,
   parseArloIds, QUEUE_COMMIT, extractHeadSeo,
 } from './lib/arlo-memory.js';
@@ -29,6 +30,11 @@ import { summariseBronxRank, summariseFixedBronxRank, reliablePositionMove, FIXE
 import { labelOpportunityHosts, LEVERS, LEVER_LABEL } from './lib/opportunity-host.js';
 import { splitClarityPages, runScheduleLine } from './lib/report-hygiene.js';
 import { stripRelatedReading } from './lib/back-links.js';
+import {
+  EVIDENCE_FILE, buildEvidence, readRequest, validateChange, newPostProblems,
+  supportedChanges, successMet, sitemapPages, unsupportedTopic, mentionsFaq, FAQ_REASON, OPERATIONS,
+  newPostScope, NEW_POST_WHY, fmtMetric,
+} from './lib/recommendation-evidence.js';
 import { leadChannelsRequest, summariseLeadChannels, leadChannelsLine, leadChannelsTable, isWeeklyDay } from './lib/lead-channels.js';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 3 });
@@ -714,7 +720,7 @@ async function fetchHostQueries(token, window) {
       }])),
     }));
 
-  return { split: shaped, pairs: rows.length };
+  return { split: shaped, pairs: rows.length, rows };
 }
 
 // ─── Bronx basket ────────────────────────────────────────────────────────────
@@ -973,7 +979,13 @@ async function getSearchConsoleStats() {
     console.log(`GSC query mix (${queryRows.length} rows): ${queryMix.map(b => `${b.key} ${b.impressions} impr / ${b.clicks} clk`).join(' · ')}`);
     console.log(`GSC page×query: ${hostQueries ? `${hostQueries.pairs} pairs, ${hostQueries.split.length} queries served by >1 host` : 'unavailable'}`);
 
-    return { snapshot, previous, trend, watchSeries };
+    // What change recommendations are checked against. Kept out of the snapshot:
+    // that one is appended to rank-history.json every day.
+    const evidence = hostQueries
+      ? buildEvidence({ window, capturedOn: today(), pageRows, pageQueryRows: hostQueries.rows })
+      : null;
+
+    return { snapshot, previous, trend, watchSeries, evidence };
   } catch (e) {
     // ⚠️ A 403 here has TWO very different causes and they need different fixes.
     // Before 2026-08-03 every 401/403/404 was reported as "not connected yet —
@@ -1340,10 +1352,11 @@ function baselinePostFor(exp) {
 // every host it is served under.
 const HOMEPAGE_ANY_HOST = '^https?://((www|beta)\\.)?doryangel\\.com/?$';
 
-async function fetchPageWindow(token, pageUrl, startDate, endDate) {
+async function fetchPageWindow(token, pageUrl, startDate, endDate, exact = false) {
   // pageUrl null = the whole site (a change with no single page, e.g. links
   // added across many posts). Association only, like every verdict here.
-  const isHome = pageUrl && /^https?:\/\/(www\.)?doryangel\.com\/?$/.test(pageUrl);
+  // exact: the baseline was taken on this one address, so compare the same one.
+  const isHome = !exact && pageUrl && /^https?:\/\/(www\.)?doryangel\.com\/?$/.test(pageUrl);
   const filter = !pageUrl ? null
     : isHome ? { dimension: 'page', operator: 'includingRegex', expression: HOMEPAGE_ANY_HOST }
     : { dimension: 'page', operator: 'equals', expression: pageUrl };
@@ -1451,11 +1464,12 @@ async function reviewExperiments(posts, todayISO) {
           }
           const end = dayOffset(3);
           const start = isoDay(new Date(Date.parse(`${end}T00:00:00Z`) - (days - 1) * 864e5));
-          const after = await fetchPageWindow(token, url, start, end);
+          const after = await fetchPageWindow(token, url, start, end, exp.baseline?.scope === 'exact-page');
           gscCalls++;
           const { verdict, reason } = classifyExperiment(exp.baseline, after);
           exp.status = 'measured';
           exp.result = { verdict, reason, after, measuredOn: todayISO };
+          if (exp.success) exp.result.targetMet = successMet(exp.success, after);
           changed = true;
         } catch (e) {
           console.log(`::warning title=${AGENT_NAME}::Could not measure ${exp.id}: ${e.message}`);
@@ -1738,7 +1752,15 @@ async function gatherHistory(posts, experiments) {
 const RECOMMENDATION_SCHEMA_HINT = `Reply with ONLY a JSON array (no prose, no code fence) of 3 to 5 objects:
 [{
   "action": "improve-existing" | "new-content" | "site-change",
-  "target_slug": "existing post slug, or a proposed new slug (lowercase-hyphenated, max 60 chars), or null for site-change",
+  "operation": ${Object.keys(OPERATIONS).map(o => `"${o}"`).join(' | ')} | "create-post",
+  "target_slug": "copied from the chosen row, or for new-content a proposed new slug (lowercase-hyphenated, max 60 chars)",
+  "target_url": "copied from the chosen row; null for new-content",
+  "query": "copied from the chosen row; null for new-content",
+  "baseline": copied from the chosen row; null for new-content,
+  "query_baseline": copied from the chosen row; null for new-content,
+  "evidence_link": "one or two sentences: why these numbers call for this operation on this page; null for new-content",
+  "success_metric": one key of the row's success_metrics; null for new-content,
+  "success_target": a number for the WHOLE PAGE after 28 days, inside the [min, max] the row gives for that metric; null for new-content,
   "title": "short name for the change (for new-content, the proposed post title)",
   "what": "one or two sentences: what should change",
   "why": "the evidence that led here — cite the actual numbers you were given",
@@ -1749,7 +1771,8 @@ const RECOMMENDATION_SCHEMA_HINT = `Reply with ONLY a JSON array (no prose, no c
   "legal_review_required": true | false
 }]`;
 
-async function draftRecommendations({ opportunities, scout, gsc, ga4, clarity, posts, experiments, todayISO, history = null }) {
+async function draftRecommendations({ opportunities, scout, gsc, ga4, clarity, posts, experiments, todayISO, history = null, sources = {} }) {
+  const supported = supportedChanges({ ...sources, posts, asOf: todayISO });
   const measured = experiments.filter(e => e.result?.verdict);
   const pending = experiments.filter(e => e.status === 'queued' || e.status === 'implemented');
 
@@ -1767,6 +1790,9 @@ Your job is to pick the 3-5 highest-value improvements to recommend to the owner
 MEASURED OPPORTUNITIES (from our own Search Console data — this is the strongest evidence you have):
 ${opportunities.slice(0, 12).map((o, i) => `${i + 1}. [${o.kind}${o.lever ? ` · ${o.lever}` : ''}] ${o.evidence}`).join('\n') || 'None surfaced this cycle.'}
 
+CHANGES THE DATA SUPPORTS (the ONLY changes to existing pages you may recommend; copy action, operation, target_slug, target_url, query, baseline and query_baseline exactly from ONE row):
+${supported.map(r => JSON.stringify(r)).join('\n') || 'None this cycle. Do not recommend a change to an existing page.'}
+
 ${scout.notes ? `EXTERNAL RESEARCH (${scout.used} searches):\n${scout.notes}` : 'EXTERNAL RESEARCH: none available this cycle.'}
 
 SITE CONTEXT:
@@ -1781,11 +1807,12 @@ ${pending.length ? `\nStill awaiting results (do not recommend these again yet):
 ${history ? describeHandledForPrompt(history.handled, history.recentChanges) : ''}
 
 RULES:
-- Prefer "improve-existing" over "new-content" whenever a published post already covers the subject. A slightly different wording is NOT a new topic.
+- Prefer a supported change over "new-content" whenever a published post already covers the subject. A slightly different wording is NOT a new topic.
 - Only these categories may be proposed for new content: ${APPROVED_CATEGORIES.join(', ')}.
 - Every "why" must cite a number you were actually given above. Do not invent metrics.
 - Owner direction (2026-10-11): do NOT recommend anything on legal or regulatory topics (HPD, DOB, evictions, housing court, tenant rights, rent regulation, Local Laws, compliance deadlines, fines, taxes). Prefer practical building problems that need a response at any hour: no heat or hot water, leaks and floods, boiler or electrical failures, pests, locked-out or emergency repairs, vendor response. Still set legal_review_required=true if a recommendation touches those topics anyway.
-- Site-change proposals are held until a structured verified technical evidence source exists; do not recommend them for approval. Improve-existing must name a real published blog post.
+- Every change to an existing page is checked by code against the measured data. A page, query or number that is not in the chosen row, or a description about something other than that page, is held for checking and never reaches the owner for approval. Returning fewer than 3 recommendations is better than forcing one.
+- In "title", quote the chosen row's query word for word (or, with no query, the subject of the post). In "why" and "evidence_link", quote only impressions and clicks from the chosen row.
 - GBP and local rank changes require independent verified profile/local metrics. Redirect or canonical changes require a documented technical fault; 301 and 308 are both permanent, so never propose replacing 308 with 301 for ranking reasons. FAQ page-level totals alone do not establish query intent; no FAQ metadata change until exact FAQ query data is reviewed.
 - GSC host data does not identify Maps results. Do not infer a Maps ranking, profile problem, or lost authority from a legacy URL. For a query marked unknown with a legacy-heavy split, recommend verification of canonical and independent local metrics before any profile or site change. Treat www position as GSC web-search data, not a verified organic-only SERP rank.
 - Never include any person's name, email address or phone number.
@@ -1814,15 +1841,11 @@ ${RECOMMENDATION_SCHEMA_HINT}`;
  * the STRICTER of the two wins. A model that forgets the flag must not be able
  * to open the legal gate.
  */
-// "new-content" proposes a slug that must NOT exist yet; the other two act on
-// something already published, so their target has to be real.
-const needsExistingTarget = (action) => action === 'improve-existing' || action === 'site-change';
-
-function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunities, history = null, screenedOut = [] }) {
+function finaliseRecommendations(raw, { posts, experiments, todayISO, history = null, screenedOut = [], sources = {} }) {
   const out = [];
   let n = 0;
 
-  for (const r of raw.slice(0, 5)) {
+  for (const r of raw.filter(x => x && typeof x === 'object').slice(0, 5)) {
     const title = redactPII(String(r.title || '').trim()).slice(0, 160);
     if (!title) continue;
 
@@ -1831,83 +1854,62 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
     const category = resolveCategory(r.category);
     const what = redactPII(String(r.what || '').trim()).slice(0, 600);
     const why  = redactPII(String(r.why || '').trim()).slice(0, 600);
+    const request = { ...readRequest(r), action, title, what, why };
+    if (request.evidenceLink) request.evidenceLink = redactPII(request.evidenceLink);
+    const hold = (reason, extra = {}) => screenedOut.push({
+      title, action, targetSlug: null, reason, status: 'needs-verification', ...extra,
+    });
 
-    // Evidence boundary for SEO-01B. This cycle has no verified GBP/local
-    // source, live redirect/canonical inspection, or exact FAQ query-intent
-    // review. Keep these topics diagnostic-only rather than offering an
-    // approvable change (even if the model ignores the prompt or mislabels it).
+    // ⚠️ THE EVIDENCE BOUNDARY (SEO-01C). See lib/recommendation-evidence.js.
+    // A change passes only when the measured data supports that operation on that
+    // exact page, and what goes forward is the scope written by code, not the
+    // model's wording. Everything else is held for checking, with the reason.
     const claim = [r.title, r.what, r.why, r.target_slug, r.expected_result, r.metric].join(' ');
-    const unverifiedQuery = action !== 'new-content' && opportunities.some(o =>
-      o.lever === LEVERS.UNKNOWN && ['weak-ctr', 'striking-distance'].includes(o.kind)
-      && o.subject && claim.toLowerCase().includes(o.subject.toLowerCase()));
-    const reason = /\b(?:google\s+(?:business\s+profile|my\s+business|maps|profile)|gbp|local\s+(?:map\s+)?pack|map\s+(?:listing|pack|rank|ranking))\b/i.test(claim)
-      ? 'Unverified independent GBP / local metrics'
-      : /\b(?:301s?|308s?|redirects?|canonical(?:s|ization|isation)?|domain\s+(?:migration|consolidation)|consolidat\w*\s+(?:the\s+)?(?:old|legacy|apex|domain|host))\b/i.test(claim)
-        ? 'No verified redirect or canonical fault; 301 and 308 are both permanent'
-        : /\b(?:faqs?|frequently\s+asked\s+questions)\b/i.test(claim)
-          ? 'FAQ exact page/query intent review required'
-          : unverifiedQuery ? 'Unverified query host attribution; verify the exact page and query first'
-            : action === 'site-change' ? 'Site-change held pending structured verified technical evidence' : null;
-    if (reason) {
-      screenedOut.push({ title, action, targetSlug: null, reason });
-      continue;
-    }
-
-    let targetSlug = String(r.target_slug || '').trim().toLowerCase() || null;
+    let targetSlug = request.targetSlug?.toLowerCase() ?? null;
     if (targetSlug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(targetSlug)) targetSlug = null;
+    let change = null;
 
-    // ⚠️ A WELL-FORMED SLUG IS NOT A REAL SLUG. On the first live run the model
-    // returned a 92-character slug derived from a post's TITLE for an
-    // improve-existing recommendation; published slugs are truncated to 60, so
-    // it matched nothing. The approval gate refuses an improve-existing whose
-    // target is not in the index — correct, but it means Dori hits a wall on an
-    // otherwise good recommendation and has to go find the real slug by hand.
-    //
-    // So resolve it here instead: keep a slug that exists, otherwise fall back
-    // to the closest published title. Only a confident match is accepted; below
-    // that the slug is dropped and the email says the target was unresolved,
-    // which is honest rather than a guess.
-    let targetResolvedFrom = null;
-    if (targetSlug && needsExistingTarget(action) && !posts.some(p => p.slug === targetSlug)) {
-      const best = posts
-        .map(p => ({ slug: p.slug, score: Math.max(titleSimilarity(title, p.title), titleSimilarity(targetSlug.replace(/-/g, ' '), p.title)) }))
-        .sort((a, b) => b.score - a.score)[0];
-      if (best && best.score >= 0.5) {
-        targetResolvedFrom = targetSlug;
-        targetSlug = best.slug;
-      } else {
-        targetResolvedFrom = targetSlug;
-        targetSlug = null;
-      }
-    }
-
-    // Duplicate detection against the real catalogue — the model is told about
-    // it, but told is not checked. A "new" post that matches a published one is
-    // converted into an improve-existing recommendation rather than dropped:
-    // the underlying opportunity is usually real, only the framing is wrong.
-    let duplicateOf = null;
     if (action === 'new-content') {
+      const problems = newPostProblems(request, sources);
+      if (problems.length) { hold(problems.join('; ')); continue; }
+      // Duplicate detection against the real catalogue — the model is told about
+      // it, but told is not checked. The published post may well be worth
+      // improving, but nothing here measured that, so it goes to checking.
       const dup = findDuplicate(posts, { slug: targetSlug, title });
       if (dup) {
-        duplicateOf = dup;
-        targetSlug = dup.slug;
+        hold(`already covered by the published post "${dup.title}"; improving that post needs its own measured evidence`, {
+          targetSlug: dup.slug, duplicateOf: { kind: dup.kind, slug: dup.slug, title: dup.title, score: dup.score },
+        });
+        continue;
       }
-    }
-    const finalAction = duplicateOf ? 'improve-existing' : action;
-    if (finalAction === 'improve-existing' && (!targetSlug || !posts.some(p => p.slug === targetSlug))) {
-      screenedOut.push({ title, action: finalAction, targetSlug, reason: 'No resolved published blog target; verify the exact page and query first' });
-      continue;
+    } else {
+      const checked = validateChange(request, { ...sources, posts, asOf: todayISO });
+      if (!checked.ok) {
+        const faq = mentionsFaq(claim) ? [FAQ_REASON] : [];
+        const topic = unsupportedTopic(claim);
+        hold([...new Set([...(topic ? [topic] : []), ...faq, ...checked.problems])].join('; '));
+        continue;
+      }
+      change = checked.change;
+      targetSlug = change.targetSlug;
+      // Two changes to one page in the same month could not be told apart.
+      if (out.some(o => o.targetUrl === change.targetUrl)) {
+        hold('another recommendation in this cycle already changes this page');
+        continue;
+      }
     }
 
     // Has this exact target been tried before?
-    const prior = experiments.filter(e => e.targetSlug && e.targetSlug === targetSlug);
+    const pageUrl = change?.targetUrl ?? null;
+    const prior = experiments.filter(e => (e.targetSlug && e.targetSlug === targetSlug)
+      || (pageUrl && pageUrlOf(e) === pageUrl));
     const priorSummary = prior.length
       ? prior.map(e => `${e.id} (${e.status}${e.result ? ` → ${e.result.verdict}` : ''})`).join(', ')
       : null;
     // Drop only exact repeats that are still in flight — re-recommending a page
     // whose first experiment has not been judged yet just spends Dori's attention
     // on a question already asked.
-    if (prior.some(e => (e.status === 'queued' || e.status === 'implemented') && e.action === finalAction)) {
+    if (prior.some(e => (e.status === 'queued' || e.status === 'implemented') && e.action === action)) {
       continue;
     }
 
@@ -1916,16 +1918,16 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
     // and legal gates above and below.
     if (history) {
       const reason = screenRecommendation(
-        { title, what, action: finalAction, targetSlug },
+        { title, what, action, targetSlug, targetUrl: pageUrl, operation: change?.operation ?? null },
         { handled: history.handled, recentChanges: history.recentChanges }
       );
       if (reason) {
-        screenedOut.push({ title, action: finalAction, targetSlug, reason });
+        screenedOut.push({ title, action, targetSlug, reason, status: 'already-handled' });
         continue;
       }
     }
 
-    const legalByRule = requiresLegalReview(title, what, why);
+    const legalByRule = requiresLegalReview(title, what, why, change?.title, change?.scope, change?.why);
     const legalRequired = Boolean(r.legal_review_required) || legalByRule;
     // Owner direction (2026-10-11): the owner is not interested in legal-topic
     // content, so Arlo does not surface it at all. The legal gate in
@@ -1935,37 +1937,42 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
     const scored = scoreRecommendation(r);
     n += 1;
 
-    // The baseline the result will eventually be judged against. Taken from the
-    // measured opportunity that matches, so it is a real number from GSC rather
-    // than something the model wrote.
-    const opp = opportunities.find(o =>
-      (targetSlug && o.targetSlug === targetSlug) ||
-      o.subject.toLowerCase() === title.toLowerCase()
-    );
-    const baseline = opp?.baseline
-      ? { days: 28, ...opp.baseline, capturedOn: todayISO, source: 'Search Console 28-day window' }
-      : null;
-
     out.push({
       id: makeRecommendationId(todayISO, n),
       reportDate: todayISO,
-      action: finalAction,
+      action,
       targetSlug,
-      title,
-      what,
-      why,
-      expectedResult: redactPII(String(r.expected_result || '').trim()).slice(0, 300),
-      metric: redactPII(String(r.metric || '').trim()).slice(0, 160) || 'clicks',
+      // For a change: written by code from the checked fields. The model's own
+      // wording stays in `request`, which the approval gate checks again.
+      ...(change ? {
+        title: change.title,
+        what: change.scope,
+        why: change.why,
+        expectedResult: change.expectedResult,
+        metric: change.metric,
+        operation: change.operation,
+        targetUrl: change.targetUrl,
+        query: change.query,
+        evidence: change.evidence,
+        success: change.success,
+        acceptance: change.acceptance,
+        request,
+      } : {
+        title,
+        what: newPostScope(title),
+        why: NEW_POST_WHY,
+        idea: [what, why].filter(Boolean).join(' '),
+        expectedResult: redactPII(String(r.expected_result || '').trim()).slice(0, 300),
+        metric: redactPII(String(r.metric || '').trim()).slice(0, 160) || 'clicks',
+        operation: 'create-post',
+        evidence: { status: 'idea' },
+      }),
       measurementWindow: `${EXPERIMENT_MEASURE_DAYS} days after the change ships`,
       category,
-      baseline,
+      baseline: change?.baseline ?? null,
       ...scored,
       legal_review_required: legalRequired,
       legalReasons: legalRequired ? legalReviewReasons(title, what, why) : [],
-      targetResolvedFrom,
-      duplicateOf: duplicateOf
-        ? { kind: duplicateOf.kind, slug: duplicateOf.slug, title: duplicateOf.title, score: duplicateOf.score }
-        : null,
       previouslyTried: priorSummary,
     });
   }
@@ -1974,6 +1981,10 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
 }
 
 // ─── The cycle ────────────────────────────────────────────────────────────────
+
+function readSitePages() {
+  try { return sitemapPages(readFileSync('./sitemap.xml', 'utf8')); } catch { return []; }
+}
 
 async function runImprovementCycle({ posts, gsc, ga4, clarity, todayISO }) {
   const state = readCycleState();
@@ -2005,6 +2016,12 @@ async function runImprovementCycle({ posts, gsc, ga4, clarity, todayISO }) {
   const opportunities = labelOpportunityHosts(findOpportunities({ gsc, posts }), gsc?.snapshot?.hostQueries);
   console.log(`[improvement-cycle] ${opportunities.length} opportunities from Search Console data`);
 
+  // The evidence this cycle's recommendations are checked against. Committed, so
+  // the approval gate can repeat every check later without a Search Console key.
+  const evidence = gsc?.evidence ?? null;
+  const sources = { evidence, sitePages: readSitePages() };
+  writeJsonFile(EVIDENCE_FILE, evidence ?? {});
+
   // PLAN, part 2 — the capped external look
   const scout = await scoutExternal(opportunities);
 
@@ -2013,8 +2030,8 @@ async function runImprovementCycle({ posts, gsc, ga4, clarity, todayISO }) {
   const screenedOut = [];
   let error = null;
   try {
-    const raw = await draftRecommendations({ opportunities, scout, gsc, ga4, clarity, posts, experiments, todayISO, history });
-    recommendations = finaliseRecommendations(raw, { posts, experiments, todayISO, opportunities, history, screenedOut });
+    const raw = await draftRecommendations({ opportunities, scout, gsc, ga4, clarity, posts, experiments, todayISO, history, sources });
+    recommendations = finaliseRecommendations(raw, { posts, experiments, todayISO, history, screenedOut, sources });
     console.log(`[improvement-cycle] ${recommendations.length} recommendations: ${recommendations.map(r => r.id).join(', ')}`);
     for (const x of screenedOut) console.log(`[improvement-cycle] dropped "${x.title}" — ${x.reason}`);
   } catch (e) {
@@ -2326,6 +2343,7 @@ function renderImprovementSections(improvement) {
       <p style="margin:0;color:${s.text};font-size:12px;font-weight:700;">${s.icon} — ${esc(e.id)}</p>
       <p style="margin:4px 0 0;color:${s.text};font-size:12px;">${esc(e.title || e.targetSlug || '')}</p>
       <p style="margin:4px 0 0;color:${s.text};font-size:11px;">${esc(e.result.reason)}</p>
+      ${e.success && e.result.targetMet != null ? `<p style="margin:4px 0 0;color:${s.text};font-size:11px;">28-day target (${esc(e.success.metric)} ${esc(fmtMetric(e.success.metric, e.success.target))}): ${e.result.targetMet ? 'reached' : 'not reached'}</p>` : ''}
     </div>`;
     }).join('') : '<p style="font-size:12px;color:#8B9BAE;margin:0 0 8px;">No approved change has been running long enough to judge yet.</p>'}
     ${pendingExp.length ? `<p style="font-size:11px;color:#8B9BAE;margin:0 0 20px;">Awaiting results: ${pendingExp.map(e => `${esc(e.id)} (${esc(e.status)})`).join(' · ')}</p>` : '<div style="margin-bottom:20px;"></div>'}
@@ -2342,13 +2360,16 @@ function renderImprovementSections(improvement) {
       <p style="margin:0 0 6px;color:#0F2847;font-size:13px;font-weight:700;">${esc(r.title)}</p>
       <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>What:</strong> ${esc(r.what)}</p>
       <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Why:</strong> ${esc(r.why)}</p>
+      ${r.idea ? `<p style="margin:0 0 4px;color:#8B9BAE;font-size:12px;"><strong>Arlo's idea (not verified):</strong> ${esc(r.idea)}</p>` : ''}
       <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Expected:</strong> ${esc(r.expectedResult)}</p>
       <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Baseline:</strong> ${r.baseline
-        ? `${r.baseline.clicks} clicks / ${r.baseline.impressions} impressions${r.baseline.position != null ? ` at position ${Number(r.baseline.position).toFixed(1)}` : ''} (28 days to ${esc(r.baseline.capturedOn)})`
+        ? `${r.baseline.clicks} clicks / ${r.baseline.impressions} impressions${r.baseline.position != null ? ` at position ${Number(r.baseline.position).toFixed(1)}` : ''} (28 days to ${esc(r.baseline.to ?? r.baseline.capturedOn)})`
         : 'no measured baseline — this one cannot be scored against a before/after'}</p>
+      ${r.success ? `<p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Why this fix:</strong> ${esc(r.evidence.link)}</p>
+      <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Source:</strong> ${esc(r.evidence.source)}, ${esc(r.evidence.window.from)} to ${esc(r.evidence.window.to)}</p>
+      <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Done when:</strong> ${esc(r.acceptance.join('; '))}</p>
+      <p style="margin:0 0 4px;color:#0D7B4E;font-size:12px;">✓ Checked against the measured data for this exact page</p>` : ''}
       <p style="margin:0 0 4px;color:#556070;font-size:12px;"><strong>Watch:</strong> ${esc(r.metric)} · <strong>Measure:</strong> ${esc(r.measurementWindow)}</p>
-      ${r.targetResolvedFrom ? `<p style="margin:0 0 4px;color:#92400E;font-size:12px;">↩︎ ${r.targetSlug ? `Target corrected to an existing post — the recommendation named <code>${esc(r.targetResolvedFrom)}</code>, which is not a published slug.` : `⚠️ Target unresolved — the recommendation named <code>${esc(r.targetResolvedFrom)}</code>, which is not a published slug and matched nothing closely enough. Identify the page yourself before approving.`}</p>` : ''}
-      ${r.duplicateOf ? `<p style="margin:0 0 4px;color:#92400E;font-size:12px;">↩︎ Re-framed as an improvement: this overlaps the published post "${esc(r.duplicateOf.title)}" (${esc(r.duplicateOf.kind)}${r.duplicateOf.score ? `, ${r.duplicateOf.score}` : ''}).</p>` : ''}
       ${r.previouslyTried ? `<p style="margin:0 0 4px;color:#92400E;font-size:12px;">⚠️ Already tried on this target: ${esc(r.previouslyTried)}.</p>` : ''}
       <p style="margin:6px 0 0;font-size:12px;color:${r.legal_review_required ? '#B91C1C' : '#0D7B4E'};font-weight:700;">
         ${r.legal_review_required
@@ -2356,7 +2377,7 @@ function renderImprovementSections(improvement) {
           : '✓ No legal review flagged'}
       </p>
     </div>`).join('') : '<p style="font-size:12px;color:#8B9BAE;margin:0 0 12px;">No recommendations this cycle.</p>'}
-    ${(improvement.screenedOut || []).length ? `<p style="font-size:11px;color:#8B9BAE;margin:0 0 12px;">Screened out (not offered for approval): ${improvement.screenedOut.map(x => `${esc(x.title)} (${esc(x.reason)})`).join(' · ')}</p>` : ''}
+    ${(improvement.screenedOut || []).length ? `<p style="font-size:11px;color:#8B9BAE;margin:0 0 12px;">Screened out (not offered for approval): ${improvement.screenedOut.map(x => `<br>${x.status === 'needs-verification' ? '🔎 Needs checking' : '↩︎ Already handled'}: ${esc(x.title)} (${esc(x.reason)})`).join('')}</p>` : ''}
 
     <div style="background:#EBF3FD;border:1px solid #8FBCEB;border-radius:8px;padding:12px 14px;margin:4px 0 20px;">
       <p style="margin:0 0 6px;color:#1B4F8A;font-size:12px;font-weight:700;">These are recommendations, not changes. Nothing has been queued.</p>
