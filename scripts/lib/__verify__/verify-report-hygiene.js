@@ -18,7 +18,7 @@ function check(label, cond) {
 
 // ── 1. Opportunities by address ──────────────────────────────────────────────
 // The 2026-10-25 shape: one blended "weak CTR at ~3-4" that was really the
-// Google profile at ~1.5 and www at ~17.
+// legacy apex attribution at ~1.5 and www at ~17; Maps unknown.
 const hostQueries = [
   { query: 'bronx property management companies', hosts: {
     apex: { clicks: 2, impressions: 140, position: 1.5 },
@@ -48,7 +48,7 @@ check('website evidence does not call the profile the lever', !/Google Business 
 
 const apexOnly = labelOpportunityHost({ kind: 'weak-ctr', subject: 'apex only query', evidence: 'E.' }, hostQueries);
 check('apex-only query is unverified', apexOnly.lever === LEVERS.UNKNOWN);
-check('apex-only evidence says www does not appear', /does not appear for it/.test(apexOnly.evidence));
+check('apex-only evidence says www does not appear', /no recorded www observation for it/.test(apexOnly.evidence));
 
 const unknown = labelOpportunityHost({ kind: 'weak-ctr', subject: 'not in the split', evidence: 'E.' }, hostQueries);
 check('query missing from the split is unknown', unknown.lever === LEVERS.UNKNOWN);
@@ -64,6 +64,7 @@ check('labelOpportunityHosts tolerates null', labelOpportunityHosts(null, hostQu
 check('hostShare: exactly half on apex requires verification',
   labelOpportunityHost({ kind: 'weak-ctr', subject: 'q', evidence: 'E.' },
     [{ query: 'q', hosts: { apex: { impressions: 50, clicks: 0, position: 2 }, www: { impressions: 50, clicks: 0, position: 20 } } }]).lever === LEVERS.UNKNOWN);
+check('beta-only is unverified, never website or maps',labelOpportunityHost({kind:'weak-ctr',subject:'q',evidence:'E.'},[{query:'q',hosts:{beta:{impressions:60,position:1}}}]).lever===LEVERS.UNKNOWN);
 check('hostShare counts beta in the total', Math.round(hostShare({ hosts: { apex: { impressions: 40 }, www: { impressions: 40 }, beta: { impressions: 20 } } }).apexShare * 100) === 40);
 
 // ── 2. Clarity without Vercel previews ───────────────────────────────────────
@@ -234,6 +235,58 @@ await m.sendDigest({...base,resultType:'deduped',gsc:{snapshot:{...rankSnapshot,
 check('digest reports unavailable fixed data without a fabricated result',sent.at(-1).html.includes('Fixed commercial query data unavailable'));
 await m.sendDigest({...base,resultType:'deduped',gsc:{snapshot:{...rankSnapshot,bronx:undefined}}});
 check('older snapshot safely renders explicit missing measurements',sent.at(-1).html.includes('Fixed commercial query data unavailable') && sent.at(-1).html.includes('Google Maps / Local Pack: not measured.'));
+// ── 7. Frozen 20-Dec recommendation replay; model output must not bypass evidence gates ──
+const archivedRecommendations = [
+  {
+    "action": "site-change",
+    "target_slug": null,
+    "title": "Fix Google Business Profile for 'property management in the Bronx'",
+    "what": "Work the Google Business Profile directly: refresh primary/secondary categories to include Property Management Company, add fresh exterior/interior photos, publish weekly GBP posts, and actively request reviews. Do NOT change the website title/meta for this query — the map listing is the lever.",
+    "why": "Query 'property management in the bronx' shows 63 impressions at position 14.4 with 0 clicks; 53% of impressions are on the old doryangel.com at position 1.9 which is the map listing where people call instead of click. The website arm sits at 28.7 and is not winnable with a copy change.",
+    "expected_result": "GBP calls/direction requests rise; the map-listing impressions convert via calls rather than clicks",
+    "metric": "GBP calls + direction requests (28d)",
+    "impact": 3,
+    "confidence": 3,
+    "effort": 2
+  },
+  {
+    "action": "site-change",
+    "target_slug": null,
+    "title": "Consolidate old doryangel.com → www.doryangel.com with 301s for Bronx PM queries",
+    "what": "Audit and 301-redirect all old-domain URLs that still rank for Bronx property management queries to the canonical www equivalents; update internal links, sitemap, and GSC property. This reclaims split authority between the two hostnames.",
+    "why": "Across 'bronx property management companies' (35 imp, pos 12.3), 'property management bronx ny' (50 imp, pos 15.9), 'property management companies bronx' (39 imp, pos 13.9), 'property management companies bronx ny' (37 imp, pos 14.4), and 'bronx property management' (55 imp, pos 19.6), 5–31% of impressions are splitting to the old doryangel.com address. Consolidation can move the www pages from the high teens toward page one.",
+    "expected_result": "www positions on these 5 queries improve 3–6 spots; first clicks within 28 days",
+    "metric": "average position for the 5 Bronx PM queries (www only)",
+    "impact": 3,
+    "confidence": 3,
+    "effort": 2
+  },
+  {
+    "action": "improve-existing",
+    "target_slug": null,
+    "title": "Rewrite /faq title and meta description",
+    "what": "Rewrite the FAQ page title tag and meta description to lead with the specific questions Bronx owners ask (flat fee, response times, emergency coverage, what's included) rather than a generic 'FAQ' label. Add anchor-linked question headings so Google can surface a jump-to result.",
+    "why": "/faq has 101 impressions at position 7.4 with 0 clicks. At that position it is being seen and skipped — the snippet is the problem, not rank.",
+    "expected_result": "CTR moves from 0% to 2–4%; 2–4 clicks within 28 days",
+    "metric": "clicks on /faq",
+    "impact": 3,
+    "confidence": 3,
+    "effort": 2
+  }
+];
+const faqUrl='https://www.doryangel.com/faq/';
+const replaySnapshot={topPagesByImpressions:[{key:faqUrl,impressions:101,clicks:0,position:7.4,ctr:0},{key:'https://www.doryangel.com/faq-old/',impressions:102,clicks:0,position:null,ctr:0}],topQueries:[{key:'missing position',impressions:100,clicks:0,position:null,ctr:0}]};
+const replayOpp=labelOpportunityHosts(m.findOpportunities({gsc:{snapshot:replaySnapshot},posts:[]}),hostQueries);
+check('FAQ opportunity is exact page, not site or query; only page baseline',replayOpp.length===1 && replayOpp[0].targetUrl===faqUrl && replayOpp[0].baseline.impressions===101 && replayOpp[0].evidence.includes('FAQ intent and query-to-page fit are unverified'));
+const blocked=[];
+const replay=m.finaliseRecommendations([...archivedRecommendations,{action:'new-content',target_slug:'bronx-winter-heating-checklist',title:'Winter heating checklist for Bronx owners',what:'Prepare a practical checklist',why:'Existing page has 101 impressions',metric:'Clicks',expected_result:'More clicks',impact:3,confidence:3,effort:2}],{posts:[],experiments:[],todayISO:'2026-12-21',opportunities:replayOpp,screenedOut:blocked});
+check('actual GBP, 301 and FAQ proposals rejected independently of model instructions',blocked.length===3 && /GBP/.test(blocked[0].reason) && /301 and 308/.test(blocked[1].reason) && /FAQ exact/.test(blocked[2].reason));
+check('unrelated non-SEO recommendation preserved, no fabricated baseline',replay.length===1 && replay[0].targetSlug==='bronx-winter-heating-checklist' && replay[0].baseline===null);
+const missingBlocked=[];
+const missingRec=m.finaliseRecommendations([{action:'site-change',title:'Rewrite homepage title',what:'Improve title',why:'Bronx Property Management Companies shows weak CTR',metric:'Clicks'}],{posts:[],experiments:[],todayISO:'2026-12-21',opportunities:[profile],screenedOut:missingBlocked});
+check('legacy-heavy query cannot become a snippet action via different title',missingRec.length===0 && missingBlocked.length===1);
+const blockedHtml=m.renderImprovementSections({ran:true,reportDate:'2026-12-21',recommendations:[],screenedOut:blocked,opportunities:replayOpp,experiments:[],scout:{used:0},gscCalls:0});
+check('blocked proposals explicitly diagnostic and not offered for approval',blockedHtml.includes('Screened out (not offered for approval)') && blockedHtml.includes('No recommendations this cycle.'));
 globalThis.fetch = realFetch;
 console.log(`Report hygiene: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

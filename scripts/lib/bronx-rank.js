@@ -7,7 +7,7 @@
 // ⚠️ WHY THIS EXISTS. Measured 2026-11-10: Arlo's email showed the site-wide
 // "Avg position" sliding from ~10 to ~12 over a week, and the owner read it as
 // a ranking drop. It was not one. The Bronx property-management searches held
-// still the whole time: the Google profile listing at position 1 every day from
+// still the whole time: the legacy apex homepage at position 1 every day from
 // 10-27 to 11-10, the www homepage at ~15-26. What moved the average was
 // unrelated searches such as "luxury property management new york" appearing at
 // position 80-90. A site-wide average moves whenever Google shows the site for
@@ -47,14 +47,14 @@ export function hostPart(page) {
 }
 
 function empty() {
-  return { clicks: 0, impressions: 0, weighted: 0 };
+  return { clicks: 0, impressions: 0, weighted: 0, positionImpressions: 0 };
 }
 
 function finish(b) {
   return {
     clicks: b.clicks,
     impressions: b.impressions,
-    position: b.impressions ? Number((b.weighted / b.impressions).toFixed(2)) : null,
+    position: b.impressions > 0 && b.impressions === b.positionImpressions ? Number((b.weighted / b.impressions).toFixed(2)) : null,
   };
 }
 
@@ -72,7 +72,7 @@ export function summariseBronxRank(rows, windows) {
 
   for (const r of rows || []) {
     const [date, page, query] = r.keys || [];
-    if (!isBronxTarget(query)) continue;
+    if (!isBronxTarget(query) || !date || !Number.isFinite(r.impressions) || r.impressions <= 0) continue;
     const part = hostPart(page);
     let used = false;
     for (const [name, w] of Object.entries(windows)) {
@@ -80,7 +80,10 @@ export function summariseBronxRank(rows, windows) {
       const b = acc[name][part];
       b.clicks += r.clicks || 0;
       b.impressions += r.impressions || 0;
-      b.weighted += (r.position || 0) * (r.impressions || 0);
+      if (Number.isFinite(r.position) && r.position > 0) {
+        b.weighted += r.position * r.impressions;
+        b.positionImpressions += r.impressions;
+      }
       used = true;
     }
     if (used) queries.add(String(query).toLowerCase());
@@ -95,7 +98,7 @@ export function summariseBronxRank(rows, windows) {
 
 /** Positive = moved up the results. null when either side has no data. */
 export function positionMove(now, before) {
-  if (now == null || before == null) return null;
+  if (!Number.isFinite(now) || !Number.isFinite(before) || now <= 0 || before <= 0) return null;
   return Number((before - now).toFixed(2));
 }
 
@@ -120,11 +123,15 @@ export function summariseFixedBronxRank(rows, windows) {
   for (const r of rows || []) {
     const [date, query] = r.keys || [];
     const term = String(query || '').toLowerCase();
-    if (!Object.hasOwn(acc, term) || !Number.isFinite(r.position) || r.position <= 0 || !(r.impressions > 0)) continue;
+    if (!Object.hasOwn(acc, term) || !date || !Number.isFinite(r.impressions) || r.impressions <= 0) continue;
     for (const [k,w] of Object.entries(windows)) {
       if (date < w.from || date > w.to) continue;
       const b = acc[term][k];
-      b.impressions += r.impressions; b.clicks += r.clicks || 0; b.weighted += r.position * r.impressions;
+      b.impressions += r.impressions; b.clicks += r.clicks || 0;
+      if (Number.isFinite(r.position) && r.position > 0) {
+        b.weighted += r.position * r.impressions;
+        b.positionImpressions += r.impressions;
+      }
     }
   }
   return FIXED_BRONX_TERMS.map(query => ({query, ...Object.fromEntries(

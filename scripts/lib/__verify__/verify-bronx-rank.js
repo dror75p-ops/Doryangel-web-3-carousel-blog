@@ -28,11 +28,11 @@ for (const q of [
 ]) check(`"${q}" is not a Bronx target`, !isBronxTarget(q));
 
 // ── Which half of the result a page belongs to ──
-check('apex homepage (http) is the profile listing', hostPart('http://doryangel.com/') === 'profile');
-check('apex homepage (https) is the profile listing', hostPart('https://doryangel.com/') === 'profile');
+check('apex homepage (http) is the legacy apex bucket', hostPart('http://doryangel.com/') === 'profile');
+check('apex homepage (https) is the legacy apex bucket', hostPart('https://doryangel.com/') === 'profile');
 check('www homepage is the website', hostPart('https://www.doryangel.com/') === 'site');
 check('www blog post is the website', hostPart('https://www.doryangel.com/blog/x/') === 'site');
-check('old apex path is "other", not the profile', hostPart('http://doryangel.com/home') === 'other');
+check('old apex path is "other", not the apex homepage', hostPart('http://doryangel.com/home') === 'other');
 check('beta is "other"', hostPart('https://beta.doryangel.com/blog/x/') === 'other');
 
 // ── The 2026-11-10 shape ──
@@ -57,7 +57,7 @@ const windows = {
   prevWeek: { from: '2026-10-27', to: '2026-11-02' },
 };
 const b = summariseBronxRank(rows, windows);
-check('profile position is 1 in both weeks', b.week.profile.position === 1 && b.prevWeek.profile.position === 1);
+check('legacy apex position is 1 in both weeks', b.week.profile.position === 1 && b.prevWeek.profile.position === 1);
 check('website position is impression-weighted (6@18 + 4@22 = 19.6)', b.week.site.position === 19.6);
 check('the luxury NY query does not move the website number', b.week.site.position === b.prevWeek.site.position);
 check('no move in either half', positionMove(b.week.profile.position, b.prevWeek.profile.position) === 0
@@ -113,5 +113,13 @@ check('zero impressions stay null', f[2].week.position === null && f[2].week.imp
 check('unrelated query never enters fixed basket', !f.some(q=>q.query.includes('luxury')));
 check('fixed fetch is property-level, without page dimension', /dimensions:\s*\['date',\s*'query'\],\s*aggregationType:\s*'byProperty'/.test(fetchSrc));
 check('Maps is explicitly not measured', audit.includes('Google Maps / Local Pack: not measured.'));
+const malformed = summariseFixedBronxRank([
+  {keys:['2026-11-03',FIXED_BRONX_TERMS[0]], impressions:30,position:null,clicks:2},
+  {keys:['2026-11-04',FIXED_BRONX_TERMS[0]], impressions:20,position:8,clicks:1},
+],windows);
+check('missing fixed position remains null without hiding impressions or clicks',malformed[0].week.position === null && malformed[0].week.impressions === 50 && malformed[0].week.clicks === 3);
+const malformedHost = summariseBronxRank([row('2026-11-03', W, FIXED_BRONX_TERMS[0], 30, null, 2)],windows);
+check('missing host position is null, not zero',malformedHost.week.site.position === null && malformedHost.week.site.impressions === 30);
+check('nonfinite or zero movement is suppressed',positionMove(0,10)===null && positionMove(NaN,10)===null);
 console.log(`verify-bronx-rank: ${checks - failures}/${checks} checks passed`);
 if (failures) process.exit(1);

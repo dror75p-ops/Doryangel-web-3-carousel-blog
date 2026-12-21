@@ -1494,7 +1494,7 @@ function findOpportunities({ gsc, posts }) {
 
   // 1. Striking distance — ranked, but on page 2-3 where clicks are ~0.
   for (const q of uniqueQueries) {
-    if (q.position >= STRIKING_MIN && q.position <= STRIKING_MAX && q.impressions >= 20) {
+    if (Number.isFinite(q.position) && q.position >= STRIKING_MIN && q.position <= STRIKING_MAX && q.impressions >= 20) {
       out.push({
         kind: 'striking-distance',
         subject: q.key,
@@ -1509,11 +1509,11 @@ function findOpportunities({ gsc, posts }) {
   // 2. Ranking well but nobody clicks — a title/description problem, not a
   //    ranking problem. Cheap to fix, and the fix is measurable.
   for (const q of uniqueQueries) {
-    if (q.position <= 10 && q.impressions >= 30 && q.ctr < 0.02) {
+    if (Number.isFinite(q.position) && q.position > 0 && q.position <= 10 && q.impressions >= 30 && q.ctr < 0.02) {
       out.push({
         kind: 'weak-ctr',
         subject: q.key,
-        evidence: `"${q.key}" ranks ${q.position.toFixed(1)} with ${q.impressions} impressions but only ${q.clicks} clicks (${(q.ctr * 100).toFixed(2)}% CTR). At that position the listing is being seen and skipped — usually the title or meta description.`,
+        evidence: `"${q.key}" ranks ${q.position.toFixed(1)} with ${q.impressions} impressions but only ${q.clicks} clicks (${(q.ctr * 100).toFixed(2)}% CTR). Low CTR is a diagnostic, not proof of a snippet problem or a search surface.`,
         metric: 'CTR for this query',
         baseline: { clicks: q.clicks, impressions: q.impressions, ctr: q.ctr, position: q.position },
         weight: q.impressions,
@@ -1524,13 +1524,15 @@ function findOpportunities({ gsc, posts }) {
   // 3. Pages that Google shows and nobody clicks.
   const pages = [...(snap.topPagesByImpressions || [])];
   for (const p of pages) {
-    if (p.impressions >= 100 && p.clicks === 0) {
+    if (Number.isFinite(p.position) && p.position > 0 && p.impressions >= 100 && p.clicks === 0) {
       const slug = blogUrlToSlug(p.key);
+      const faq = p.key === `${CANONICAL_HOST}/faq/`;
       out.push({
         kind: 'impressions-no-clicks',
         subject: p.key,
         targetSlug: slug,
-        evidence: `${p.key} — ${p.impressions} impressions, 0 clicks, average position ${p.position.toFixed(1)}. It is being served and skipped.`,
+        targetUrl: p.key,
+        evidence: `${p.key} — ${p.impressions} impressions, 0 clicks, average position ${p.position.toFixed(1)}. Page-level evidence only.${faq ? " FAQ intent and query-to-page fit are unverified; inspect exact FAQ query data before a title or description experiment." : ""}`,
         metric: 'clicks for this page',
         baseline: { clicks: p.clicks, impressions: p.impressions, ctr: p.ctr, position: p.position },
         weight: p.impressions,
@@ -1779,6 +1781,7 @@ RULES:
 - Only these categories may be proposed for new content: ${APPROVED_CATEGORIES.join(', ')}.
 - Every "why" must cite a number you were actually given above. Do not invent metrics.
 - Owner direction (2026-10-11): do NOT recommend anything on legal or regulatory topics (HPD, DOB, evictions, housing court, tenant rights, rent regulation, Local Laws, compliance deadlines, fines, taxes). Prefer practical building problems that need a response at any hour: no heat or hot water, leaks and floods, boiler or electrical failures, pests, locked-out or emergency repairs, vendor response. Still set legal_review_required=true if a recommendation touches those topics anyway.
+- GBP and local rank changes require independent verified profile/local metrics. Redirect or canonical changes require a documented technical fault; 301 and 308 are both permanent, so never propose replacing 308 with 301 for ranking reasons. FAQ page-level totals alone do not establish query intent; no FAQ metadata change until exact FAQ query data is reviewed.
 - GSC host data does not identify Maps results. Do not infer a Maps ranking, profile problem, or lost authority from a legacy URL. For a query marked unknown with a legacy-heavy split, recommend verification of canonical and independent local metrics before any profile or site change. Treat www position as GSC web-search data, not a verified organic-only SERP rank.
 - Never include any person's name, email address or phone number.
 - Bronx must be the primary geography of any new post title.
@@ -1823,6 +1826,26 @@ function finaliseRecommendations(raw, { posts, experiments, todayISO, opportunit
     const category = resolveCategory(r.category);
     const what = redactPII(String(r.what || '').trim()).slice(0, 600);
     const why  = redactPII(String(r.why || '').trim()).slice(0, 600);
+
+    // Evidence boundary for SEO-01B. This cycle has no verified GBP/local
+    // source, live redirect/canonical inspection, or exact FAQ query-intent
+    // review. Keep these topics diagnostic-only rather than offering an
+    // approvable change (even if the model ignores the prompt or mislabels it).
+    const claim = [r.title, r.what, r.why, r.target_slug, r.expected_result, r.metric].join(' ');
+    const unverifiedQuery = action !== 'new-content' && opportunities.some(o =>
+      o.lever === LEVERS.UNKNOWN && ['weak-ctr', 'striking-distance'].includes(o.kind)
+      && o.subject && claim.toLowerCase().includes(o.subject.toLowerCase()));
+    const reason = /\b(?:google\s+(?:business\s+profile|my\s+business|maps|profile)|gbp|local\s+(?:map\s+)?pack|map\s+(?:listing|pack|rank|ranking))\b/i.test(claim)
+      ? 'Unverified independent GBP / local metrics'
+      : /\b(?:301s?|308s?|redirects?|canonical(?:s|ization|isation)?|domain\s+(?:migration|consolidation)|consolidat\w*\s+(?:the\s+)?(?:old|legacy|apex|domain|host))\b/i.test(claim)
+        ? 'No verified redirect or canonical fault; 301 and 308 are both permanent'
+        : /\b(?:faqs?|frequently\s+asked\s+questions)\b/i.test(claim)
+          ? 'FAQ exact page/query intent review required'
+          : unverifiedQuery ? 'Unverified query host attribution; verify the exact page and query first' : null;
+    if (reason) {
+      screenedOut.push({ title, action, targetSlug: null, reason });
+      continue;
+    }
 
     let targetSlug = String(r.target_slug || '').trim().toLowerCase() || null;
     if (targetSlug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(targetSlug)) targetSlug = null;
@@ -1968,8 +1991,7 @@ async function runImprovementCycle({ posts, gsc, ga4, clarity, todayISO }) {
   const history = await gatherHistory(posts, experiments);
 
   // PLAN, part 1 — what does our own data say?
-  // Each query opportunity is labelled with the listing it is really about
-  // (Google profile vs website) — see scripts/lib/opportunity-host.js.
+  // Host attribution is diagnostic, never an identified Maps listing.
   const opportunities = labelOpportunityHosts(findOpportunities({ gsc, posts }), gsc?.snapshot?.hostQueries);
   console.log(`[improvement-cycle] ${opportunities.length} opportunities from Search Console data`);
 
@@ -2324,7 +2346,7 @@ function renderImprovementSections(improvement) {
           : '✓ No legal review flagged'}
       </p>
     </div>`).join('') : '<p style="font-size:12px;color:#8B9BAE;margin:0 0 12px;">No recommendations this cycle.</p>'}
-    ${(improvement.screenedOut || []).length ? `<p style="font-size:11px;color:#8B9BAE;margin:0 0 12px;">Dropped as already handled or too recent to judge: ${improvement.screenedOut.map(x => `${esc(x.title)} (${esc(x.reason)})`).join(' · ')}</p>` : ''}
+    ${(improvement.screenedOut || []).length ? `<p style="font-size:11px;color:#8B9BAE;margin:0 0 12px;">Screened out (not offered for approval): ${improvement.screenedOut.map(x => `${esc(x.title)} (${esc(x.reason)})`).join(' · ')}</p>` : ''}
 
     <div style="background:#EBF3FD;border:1px solid #8FBCEB;border-radius:8px;padding:12px 14px;margin:4px 0 20px;">
       <p style="margin:0 0 6px;color:#1B4F8A;font-size:12px;font-weight:700;">These are recommendations, not changes. Nothing has been queued.</p>
@@ -2524,7 +2546,7 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
 
     const money = snapshot.watch.find(w => w.query === 'bronx property management');
     const moneyPos = money?.position ?? null;
-    const onPage1 = moneyPos != null && moneyPos <= 10;
+
 
     // ⚠️ The site-wide "avg position" USED to sit here and has been removed on
     // purpose. It averages three hosts that rank 6, 12 and 48, over a query set
@@ -2711,10 +2733,10 @@ async function sendDigest({ taskLabel, taskWhy, resultType, resultLink, state, g
       </tr></table>
       <p style="margin:0 12px 8px;font-size:11px;color:#8B9BAE;">${bronx.queries.length} observed Bronx queries in host diagnostics. Position weighted by impressions. Lower is better. Changes suppressed below ${MIN_RANK_IMPRESSIONS} impressions in either week.</p>
     </div>`
-      : `<div style="background:${onPage1 ? '#ECFDF5' : '#EBF3FD'};border:1px solid ${onPage1 ? '#6EE7B7' : '#BFDBFE'};border-radius:8px;padding:14px 16px;margin-bottom:12px;">
+      : `<div style="background:#EBF3FD;border:1px solid #BFDBFE;border-radius:8px;padding:14px 16px;margin-bottom:12px;">
       <p style="margin:0;font-size:12px;color:#556070;">"bronx property management"</p>
-      <p style="margin:2px 0 0;font-size:28px;font-weight:700;color:#0F2847;">${fmtPos(moneyPos)} ${delta(moneyPos, prevPos('bronx property management'))}</p>
-      <p style="margin:4px 0 0;font-size:12px;color:#556070;">${onPage1 ? 'On page 1.' : 'Page 1 starts at position 10.'} ${commercialLine}</p>
+      <p style="margin:2px 0 0;font-size:28px;font-weight:700;color:#0F2847;">${fmtPos(moneyPos)}</p>
+      <p style="margin:4px 0 0;font-size:12px;color:#556070;">Fallback GSC average only, insufficient for an organic or Maps rank conclusion. ${commercialLine}</p>
     </div>`;
 
     const fixedTable = bronx?.fixed ? `<p style="font-size:12px;color:#556070;margin:8px 0;">Fixed 10 commercial Bronx queries · GSC property-level web search · ${bronx.windows.week.from} – ${bronx.windows.week.to} vs ${bronx.windows.prevWeek.from} – ${bronx.windows.prevWeek.to}</p>
