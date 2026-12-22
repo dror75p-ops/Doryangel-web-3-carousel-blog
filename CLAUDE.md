@@ -16,6 +16,12 @@
   - Tested by `verify-post-utils.js`. Judge the effect from mid-January 2027 (a Google core update was still running on 12-21).
 
 
+- **Two posts corrected after the "seen but not clicked" review** (2026-12-22, branch `claude/project-thread-oqy53k`; titles NOT changed). Data: Search Console 2026-11-21 to 12-18.
+  - **⚠️ Yonkers IS covered by rent stabilization (ETPA), 6+ units built before 1974**, per Westchester County's own list. The Yonkers vs Bronx post said "Yonkers has no equivalent" and sent evictions to Westchester County Court (it is Yonkers City Court). Never write that Yonkers is free-market. The post now carries sourced 2026 cap rates, because about 40% of its impressions match "yonkers ... cap rates" searches at position 12-15 and it had no such figure (query-to-page link is inferred, not measured).
+  - **The flat-fee vs percentage post used the old $99 price.** It now follows the 2026-11-08 rule ($99 for 6 months, then $125 for 10+; $150 for 1-9). 11 other post bodies still carry the old $99 and are NOT fixed here.
+  - **FAQ left alone on purpose:** 102 impressions, position slid 3.7 to 7.9, only 2 impressions with a known query, title already rewritten 10-25. No basis for another change.
+  - Judge from late January 2027, 28 days after the merge.
+
 - **SEO-01C: Arlo may recommend a change only when measured data supports that change on that exact page** (TEST branch `claude/project-thread-huiy4x`, stacked on PR #371, not merged). Rules in `scripts/lib/recommendation-evidence.js` (pure), tested by `verify-recommendation-evidence.js`.
   - **How:** the model picks from a closed list of 4 operations (`rewrite-snippet`, `expand-content`, `refresh-content`, `add-internal-links`), an exact www page, and a query. Code looks them up in the measured page × query rows, compares every quoted number, and applies that operation's own evidence rule. Anything else is listed in the email as "🔎 Needs checking" with the reason and never gets an approval id.
   - **⚠️ The approved work order is written by CODE (title, what, why, expected, done-when), never by the model.** That is what stops an infrastructure change travelling under a harmless label; word filters are only a second layer. New posts work the same way: the order is "write one post titled X", and the model's text is shown as "Arlo's idea (not verified)". Do not put model text back into `what`.
