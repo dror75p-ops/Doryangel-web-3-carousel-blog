@@ -18,7 +18,7 @@
 
 - **Two posts corrected after the "seen but not clicked" review** (2026-12-22, branch `claude/project-thread-oqy53k`; titles NOT changed). Data: Search Console 2026-11-21 to 12-18.
   - **⚠️ Yonkers IS covered by rent stabilization (ETPA), 6+ units built before 1974**, per Westchester County's own list. The Yonkers vs Bronx post said "Yonkers has no equivalent" and sent evictions to Westchester County Court (it is Yonkers City Court). Never write that Yonkers is free-market. The post now carries sourced 2026 cap rates, because about 40% of its impressions match "yonkers ... cap rates" searches at position 12-15 and it had no such figure (query-to-page link is inferred, not measured).
-  - **The flat-fee vs percentage post used the old $99 price.** It now follows the 2026-11-08 rule ($99 for 6 months, then $125 for 10+; $150 for 1-9). 11 other post bodies still carry the old $99 and are NOT fixed here.
+  - **The flat-fee vs percentage post used the old $99 price.** It now follows the 2026-11-08 rule ($99 for 6 months, then $125 for 10+; $150 for 1-9). The 11 other posts that carried the old $99 were fixed in a follow-up PR (owner approved 2026-12-22); any post that states our price must state all three figures.
   - **FAQ left alone on purpose:** 102 impressions, position slid 3.7 to 7.9, only 2 impressions with a known query, title already rewritten 10-25. No basis for another change.
   - Judge from late January 2027, 28 days after the merge.
 
