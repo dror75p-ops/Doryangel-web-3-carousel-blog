@@ -10,8 +10,14 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Homepage UX pass 2** (2026-12-22, branch `claude/project-thread-jmnoqa`, owner approved the three items):
+  - **Floating buttons step aside for the form.** The call button and back-to-top button hide while `.contact-form` is on screen (`body.contact-form-on-screen`, set in `initStickyCall()`). They come back once it scrolls off.
+  - **Online Enrollment is now one sentence, three steps and a button**, meant as the base for online payment. The steps describe the planned flow (property details, price in writing, initiation fee and online signature). Still an interest test: no payment, no signature. The full price terms stay in the pricing questions below it.
+  - **The top bar is one short centred line** that must fit at 320px. Homepage only; other pages keep their own bars.
+  - **Initiation fee amount stays off the site** (owner, 2026-12-22): it is usually one month, and is explained when going over the management contract.
+
 - **Homepage conversion pass** (2026-12-22, branch `claude/project-thread-jmnoqa`, owner approved the list): visible phone number in the hero, homepage blog capped at 6 posts (`HOME_POSTS` in `blog-loader.js`; the archive is `/blog/`), address field out of the collapsed block (still optional), cal.com link under the form, and review dates as years instead of frozen "6 days ago" text.
-  - **Initiation fee (owner, 2026-12-22):** every new client pays a one-time initiation fee as a condition for signing. The homepage says so WITHOUT an amount; do not add one until the owner confirms it.
+  - **Initiation fee (owner, 2026-12-22):** every new client pays a one-time initiation fee as a condition for signing. The homepage says so WITHOUT an amount, by the owner's decision; do not add one.
   - **Keep the Online Enrollment block.** The owner plans to turn it into online payment.
 
 - **Nave publishes one post a week, Mondays 14:00 UTC, instead of every 2 days** (owner approved 2026-12-22; all existing posts stay). Why: the 17 posts from 11-21 to 12-21 earned 1 Google click together, and 14 of them opened "Bronx vs. <city>".

@@ -794,8 +794,14 @@ picture { display: contents; }
 .enroll-preview-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); background: var(--blue-dim); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
 .enroll-preview h3 { font-family: 'DM Serif Display', serif; color: var(--navy); font-size: clamp(20px, 3.4vw, 26px); line-height: 1.25; margin: 0 0 10px; }
 .enroll-preview p { margin: 0 auto 14px; max-width: 620px; line-height: 1.6; color: var(--text-muted); }
-.enroll-preview-steps { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; list-style: none; padding: 0; margin: 0 0 18px; }
-.enroll-preview-steps li { font-size: 13px; font-weight: 600; color: var(--navy); background: var(--blue-dim); padding: 6px 12px; border-radius: 8px; }
+.enroll-preview-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; counter-reset: enroll; padding: 0; margin: 0 0 20px; }
+.enroll-preview-steps li { counter-increment: enroll; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--navy); background: var(--blue-dim); padding: 16px 12px; border-radius: 10px; }
+.enroll-preview-steps li::before { content: counter(enroll); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; line-height: 28px; text-align: center; }
+@media (max-width: 640px) {
+  .enroll-preview-steps { grid-template-columns: 1fr; gap: 8px; }
+  .enroll-preview-steps li { flex-direction: row; text-align: left; gap: 12px; padding: 10px 14px; }
+}
+.enroll-preview h3, .enroll-preview p, .enroll-preview-steps li { text-wrap: balance; }
 .enroll-preview .btn-secondary { min-height: 48px; }
 .enroll-preview-note { font-size: 13px; font-weight: 700; color: var(--navy); margin: 14px auto 0 !important; }
 .ep-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1873,11 +1879,11 @@ footer {
   opacity: 0;
   pointer-events: none;
 }
-.announce-bar strong { font-weight: 700; }
-.announce-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.announce-bar a { display: block; color: #fff; font-weight: 600; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 3px; }
 .announce-bar a:hover { opacity: 0.85; }
+/* One short centred line: it must fit at 320px with equal side padding. */
 @media (max-width: 540px) {
-  .announce-bar { font-size: 11px; padding-right: 32px; }
+  .announce-bar { font-size: 12px; padding-left: 12px; padding-right: 12px; }
 }
 
 /* ── TOOLS NAV DROPDOWN ── */
@@ -2357,6 +2363,9 @@ footer {
 }
 /* Always on top — above any third-party widget */
 .sticky-ai-call { z-index: 999999; }
+/* The contact form is on screen: both floating buttons would cover its fields. */
+body.contact-form-on-screen .sticky-ai-call,
+body.contact-form-on-screen #scroll-top-btn { opacity: 0; visibility: hidden; pointer-events: none; }
 /* While the cookie banner is up, ride above it too — it is ~152px tall at 16px from
    the bottom, so it reaches past the button's resting position. */
 body:has(#cookie-banner.visible) .sticky-ai-call { bottom: 192px; }
@@ -2646,9 +2655,7 @@ retell-chat-web-component {
 <!-- ANNOUNCE BAR -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <div class="announce-bar">
-  <strong>NYC Landlords:</strong>
-  Full transparency, proactive care, and real peace of mind.
-  <a href="#contact">Get your free rental analysis &rarr;</a>
+  <a href="#contact">Free rental analysis for Bronx property owners</a>
 </div>
 
 <!-- NAV -->
@@ -3291,12 +3298,12 @@ retell-chat-web-component {
 
     <div class="enroll-preview" id="enroll-preview">
       <span class="enroll-preview-tag">Coming soon</span>
-      <h3>Online Enrollment Preview &mdash; $99/occupied unit/month for your first 6 months</h3>
-      <p>Interested in signing up online? Be among the first to know when enrollment opens. Owners of any size, including buildings with 10 or more units, who sign up through the website within 48 hours pay $99 per occupied unit per month for the first 6 months, so you can test our capabilities. After 6 months the price is $150 per occupied unit per month, our regular price, or $125 for buildings with 10 or more units. Vacant units are not billed. We talk through expectations with you first, and the price is shown and confirmed in writing before you enroll.</p>
-      <ol class="enroll-preview-steps" aria-label="How the preview offer is planned to work">
-        <li>1. First 6 months: $99/occupied unit/mo, when you sign up within 48 hours</li>
-        <li>2. Then: $150/occupied unit/mo, our regular price ($125 for 10+ units)</li>
-        <li>3. Shown and confirmed in writing before you enroll</li>
+      <h3>Online Enrollment: $99 per occupied unit for your first 6 months</h3>
+      <p>Owners of any size who sign up through the website within 48 hours pay $99 per occupied unit per month for the first 6 months, then $150, or $125 for buildings with 10 or more units.</p>
+      <ol class="enroll-preview-steps" aria-label="How online enrollment is planned to work">
+        <li>Tell us about your property</li>
+        <li>We talk, and you get your price in writing</li>
+        <li>Pay the initiation fee and sign online</li>
       </ol>
       <button type="button" class="btn-secondary" id="enroll-interest-open" aria-haspopup="dialog">I&rsquo;m Interested &mdash; Notify Me</button>
       <p class="enroll-preview-note">Coming soon. No payment or agreement is processed here yet.</p>
@@ -5482,6 +5489,13 @@ async function handleFormSubmit(e) {
       }, { threshold: 0 }).observe(heroWrap);
     } else {
       stickyCall.classList.add('is-revealed');
+    }
+    /* Step aside while the contact form is on screen (also hides the back-to-top button). */
+    var contactForm = document.querySelector('.contact-form');
+    if (contactForm && hasIO) {
+      new IntersectionObserver(function (entries) {
+        document.body.classList.toggle('contact-form-on-screen', entries[0].isIntersecting);
+      }, { threshold: 0 }).observe(contactForm);
     }
   }
   if (document.readyState === 'loading') {
