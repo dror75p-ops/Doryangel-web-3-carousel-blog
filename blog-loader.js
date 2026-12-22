@@ -32,6 +32,8 @@
   };
   var TABS = ['all', 'property-management', 'diy-property-management', 'investments', 'property-automation', 'broker-partnerships'];
   var activeCategory = 'all';
+  // The home page is a teaser: featured + 5. The full archive is at /blog/.
+  var HOME_POSTS = 6;
 
   var BASE = './blog/';
 
@@ -48,7 +50,7 @@
       : posts.filter(function (p) { return p.category === activeCategory; });
 
     var featured = filtered.find(function (p) { return p.featured; }) || filtered[0];
-    var listPosts = filtered.filter(function (p) { return p !== featured; });
+    var listPosts = filtered.filter(function (p) { return p !== featured; }).slice(0, HOME_POSTS - 1);
 
     var tabsEl = document.createElement('div');
     tabsEl.className = 'blog-tabs';
@@ -109,7 +111,8 @@
     var footEl = document.createElement('div');
     footEl.className = 'blog-footer-row';
     footEl.innerHTML =
-      '<span class="blog-post-cadence">' + posts.length + ' articles &middot; new post every 3 days</span>';
+      '<span class="blog-post-cadence">' + posts.length + ' articles &middot; new post every week</span>' +
+      '<a class="blog-view-all" href="/blog/" style="text-decoration:none">See all ' + posts.length + ' articles &rarr;</a>';
     container.appendChild(footEl);
   }
 

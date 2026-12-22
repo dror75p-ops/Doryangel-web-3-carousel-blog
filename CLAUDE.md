@@ -10,6 +10,10 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Homepage conversion pass** (2026-12-22, branch `claude/project-thread-jmnoqa`, owner approved the list): visible phone number in the hero, homepage blog capped at 6 posts (`HOME_POSTS` in `blog-loader.js`; the archive is `/blog/`), address field out of the collapsed block (still optional), cal.com link under the form, and review dates as years instead of frozen "6 days ago" text.
+  - **Initiation fee (owner, 2026-12-22):** every new client pays a one-time initiation fee as a condition for signing. The homepage says so WITHOUT an amount; do not add one until the owner confirms it.
+  - **Keep the Online Enrollment block.** The owner plans to turn it into online payment.
+
 - **Nave publishes one post a week, Mondays 14:00 UTC, instead of every 2 days** (owner approved 2026-12-22; all existing posts stay). Why: the 17 posts from 11-21 to 12-21 earned 1 Google click together, and 14 of them opened "Bronx vs. <city>".
   - **City comparisons are capped in code:** at most one "Bronx vs. <city>" title in any 8 posts (`recentCityComparison()` in `post-utils.js`). If the picker still returns one after 2 retries, Nave uses a fallback topic. The "lean into comparisons" prompt text is gone; **this supersedes the 2026-07-15 and 2026-07-19 comparison guidance further down. Do not restore it.** Self-manage-vs-hire is not affected, and neither are owner-approved briefs.
   - Approved new-content briefs from Arlo also go out through this schedule, so they now wait up to a week each. The digest and Facebook post follow the same cadence. A manual run from the Actions tab still works.
