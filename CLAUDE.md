@@ -8,7 +8,13 @@
 - Owner GitHub account: dror75p-ops
 - Owner email: office@doryangel.com (notification emails go to dror75p@gmail.com via Resend)
 
-### Last changes (as of 2026-12-21)
+### Last changes (as of 2026-12-22)
+
+- **Nave publishes one post a week, Mondays 14:00 UTC, instead of every 2 days** (owner approved 2026-12-22; all existing posts stay). Why: the 17 posts from 11-21 to 12-21 earned 1 Google click together, and 14 of them opened "Bronx vs. <city>".
+  - **City comparisons are capped in code:** at most one "Bronx vs. <city>" title in any 8 posts (`recentCityComparison()` in `post-utils.js`). If the picker still returns one after 2 retries, Nave uses a fallback topic. The "lean into comparisons" prompt text is gone; **this supersedes the 2026-07-15 and 2026-07-19 comparison guidance further down. Do not restore it.** Self-manage-vs-hire is not affected, and neither are owner-approved briefs.
+  - Approved new-content briefs from Arlo also go out through this schedule, so they now wait up to a week each. The digest and Facebook post follow the same cadence. A manual run from the Actions tab still works.
+  - Tested by `verify-post-utils.js`. Judge the effect from mid-January 2027 (a Google core update was still running on 12-21).
+
 
 - **SEO-01C: Arlo may recommend a change only when measured data supports that change on that exact page** (TEST branch `claude/project-thread-huiy4x`, stacked on PR #371, not merged). Rules in `scripts/lib/recommendation-evidence.js` (pure), tested by `verify-recommendation-evidence.js`.
   - **How:** the model picks from a closed list of 4 operations (`rewrite-snippet`, `expand-content`, `refresh-content`, `add-internal-links`), an exact www page, and a query. Code looks them up in the measured page × query rows, compares every quoted number, and applies that operation's own evidence rule. Anything else is listed in the email as "🔎 Needs checking" with the reason and never gets an approval id.
@@ -451,7 +457,7 @@
 - Open PR via `gh` / GitHub API
 - Hand the PR URL to the user so they can review in the GitHub mobile app
 - Wait for the user to merge before changes go live
-- Exception: auto-publish workflow runs as the DoryAngel Bot and commits directly to main on its 2-day schedule
+- Exception: auto-publish workflow runs as the DoryAngel Bot and commits directly to main on its weekly schedule (Mondays)
 - Exception: trivial one-line tweaks if the user explicitly says "just push it"
 
 ## What's in this repo
@@ -469,7 +475,7 @@
 - `scripts/migrate-posts-once.js` — One-time schema migration (kept for reference)
 - `scripts/refresh-images.js` — One-shot workflow to refresh all post hero images
 - `blog/[slug]/index.html` — Auto-generated per-post pages (NEVER hand-edit; rerun build-blog.js)
-- `.github/workflows/blog-autopublish.yml` — Cron-triggered every 2 days at 14:00 UTC (odd calendar days)
+- `.github/workflows/blog-autopublish.yml` — Cron-triggered once a week, Mondays 14:00 UTC (since 2026-12-22; was every 2 days)
 - `.github/workflows/refresh-images.yml` — Manual one-shot for image refresh
 - `sitemap.xml`, `robots.txt` — SEO
 - `.gitignore` — node_modules, .env, .DS_Store, logs, /tmp/
@@ -506,7 +512,7 @@
 - **SEO per post**: `<title>`, meta description, canonical, Open Graph, Twitter Card, JSON-LD BlogPosting schema
 - **Featured post** flag on JSON for the larger card on the index
 - **Post page** has: full-width hero image, sticky CTA, markdown body, CTA block, "Continue reading" related posts (3 from same category)
-- **Auto-publish workflow** (`blog-autopublish.yml`, every 2 days): Nave (`generate-post.js`, also sends the topic-segmented digest) → `build-blog.js` → commit all to main → Vera (`social-post.js`, Facebook via Make). **Vera is deliberately LAST** (since 2026-07-28) so the post page is already committed and deploying when the Facebook link goes out; it also polls the URL before posting. Do not reorder it above the commit. The digest broadcast needs no new secret (the Make webhook is a public URL); it reads subscribers via `GOOGLE_SA_KEY` (or public CSV fallback). Note: the digest fires before the post page is committed/deployed, so a clicked link can 404 for the ~1–2 min until Vercel redeploys — pre-existing, low-impact.
+- **Auto-publish workflow** (`blog-autopublish.yml`, weekly on Mondays): Nave (`generate-post.js`, also sends the topic-segmented digest) → `build-blog.js` → commit all to main → Vera (`social-post.js`, Facebook via Make). **Vera is deliberately LAST** (since 2026-07-28) so the post page is already committed and deploying when the Facebook link goes out; it also polls the URL before posting. Do not reorder it above the commit. The digest broadcast needs no new secret (the Make webhook is a public URL); it reads subscribers via `GOOGLE_SA_KEY` (or public CSV fallback). Note: the digest fires before the post page is committed/deployed, so a clicked link can 404 for the ~1–2 min until Vercel redeploys — pre-existing, low-impact.
 
 ### Post schema (current)
 
@@ -532,7 +538,7 @@
 ### Content rules (data-validated by real traffic)
 
 - Title format: question OR numbered list. **Winning formula (validated by real doryangel.com traffic):** problem-first — lead with the OWNER'S pain/cost and address them directly ("your", "you"), e.g. "How Much Is Inefficient Management Costing Your Bronx or Queens Rental?". Owner-targeted beats broker/tenant-targeted; service-description titles ("What to Look for in a PM Company") underperform.
-- Geo anchor: Bronx is the **primary** location, but a second **adjacent** borough (Queens/Manhattan) is allowed when natural (e.g. "Bronx or Queens") — the top traffic post used exactly that. A **Bronx-vs-adjacent-area comparison** is a proven high-traffic format (e.g. **Bronx vs. Mount Vernon**); Mount Vernon (Westchester city bordering the Bronx) is allowed **only inside a Bronx-anchored comparison, never as the sole location**. Never a non-Bronx borough/city alone. (Geo rule relaxed 2026-06-28; comparison/Mount Vernon added 2026-07-15.)
+- Geo anchor: Bronx is the **primary** location, but a second **adjacent** borough (Queens/Manhattan) is allowed when natural (e.g. "Bronx or Queens") — the top traffic post used exactly that. A **Bronx-vs-adjacent-area comparison** is allowed at most once in 8 posts (capped in code since 2026-12-22; it was overused); Mount Vernon (Westchester city bordering the Bronx) is allowed **only inside a Bronx-anchored comparison, never as the sole location**. Never a non-Bronx borough/city alone. (Geo rule relaxed 2026-06-28; comparison/Mount Vernon added 2026-07-15.)
 - Word count: 800-1,200 (below 500 = zero traffic)
 - NYC-specific dollar figures or law/borough references required
 - Tone: warm, caring, and reassuring toward the homeowner (a trusted neighbor who has their back) — while still expert, trustworthy, and practical. Lead with a touch of empathy, keep it grounded in specifics (fluffy feel-good copy gets zero traffic).
@@ -658,13 +664,13 @@ Only `chat_analyzed` events trigger the pipeline (`chat_started` and `chat_ended
 
 ## Cost (per blog post)
 
-~$0.02-0.05/post (Opus 4.7), ~$2-3/month total
+~$0.02-0.05/post (Opus 4.7); at one post a week that is roughly $0.10-0.25/month
 
 ## Status (as of 2026-06-17)
 
 This repo is now the **primary active design** and will replace the Wix website in the coming days.
 - Hamburger mobile nav is live (merged PRs #11, #12, #13)
-- Auto-publish blog pipeline running every 2 days
+- Auto-publish blog pipeline running once a week (Mondays)
 - Daily website audit automation live (PR #87) — runs every 9 AM EST, auto-fixes + creates GitHub Issues (agent **Arlo**, `scripts/daily-audit.js`). Since 2026-07-31 he also reports **Google Search Console rankings** and logs them to `project/seo/rank-history.json` — four data sources now (GA4, Make/Sheets leads, Clarity, Search Console).
   - **Hard dedupe gate (2026-07-15):** after Arlo generates an idea it runs a **semantic** Haiku check (`findDuplicateOpenIssue()`) against the open `automation`-labeled issue titles and **does not file** if the idea is substantially the same work as an existing one (any pillar/hub/internal-linking idea dupes any other; any cost/ROI/savings calculator dupes any other). Fails open (files) on error. Replaces the old prompt-only "avoid duplicating these" instruction, which was unreliable — the model kept re-proposing the same cost-hub/calculator idea in different words (issues #176/#188/#199/#221 all restated #185). The digest email still sends on a deduped day, noting which issue it overlapped.
 - Microsoft Clarity live (ID `x7y1bk4fhc`, consent-gated)

@@ -4,7 +4,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { Resend } from 'resend';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { createSign } from 'crypto';
-import { generateSlug, uniqueSlug, toISODate, wordsToMinutes, searchUnsplashPhotos, pickImageQuery } from './lib/post-utils.js';
+import { generateSlug, uniqueSlug, toISODate, wordsToMinutes, searchUnsplashPhotos, pickImageQuery, isCityComparison, recentCityComparison } from './lib/post-utils.js';
 import { addBackLinks } from './lib/back-links.js';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 4 });
@@ -49,17 +49,17 @@ const FALLBACK_TOPICS = [
   { title: "What Belongs on Your Bronx Building's Fall Maintenance Walkthrough?", category: 'diy-property-management' },
   { title: 'Why Does the Same Bronx Radiator Keep Failing? A Plain-English Look at What Goes Wrong', category: 'diy-property-management' },
   { title: 'How Do You Stop a Small Bronx Leak From Becoming a $12,000 Ceiling Repair?', category: 'diy-property-management' },
-  // Comparison / self-manage-vs-hire are proven traffic winners but they are
-  // owner-economics posts, not building-care posts — they live in
-  // property-management now that this category means Maintenance & Repairs.
-  { title: 'Bronx vs. Mount Vernon: Where Do Landlords Actually Keep More of Their Rent?', category: 'property-management' },
+  // Self-manage-vs-hire is an owner-economics post, not building care, so it lives
+  // in property-management. No "Bronx vs. <city>" titles in this list: it is the
+  // last resort when the picker keeps returning them (see recentCityComparison).
+  { title: 'How Do You Know If Your Bronx Rental Is Priced Below the Market?', category: 'property-management' },
   { title: 'Should You Self-Manage Your Bronx Rental or Hire Flat-Fee Management? A Real Cost Breakdown', category: 'property-management' },
   // --- investments (occasional) ---
   { title: 'Is Buying a Rental Property in the Bronx Still a Good Investment?', category: 'investments' },
   { title: '3 Bronx Neighborhoods With the Best Rental ROI in 2026', category: 'investments' },
   { title: 'How Much Cash Flow Should a Bronx Multi-Family Actually Produce in 2026?', category: 'investments' },
-  { title: 'Bronx vs. Yonkers: Which Rental Market Actually Pays Owners More in 2026?', category: 'investments' },
-  { title: 'Bronx vs. New Rochelle: Where Does Your Rental Investment Actually Go Further?', category: 'investments' },
+  { title: 'How Much Cash Reserve Should You Keep for a Small Bronx Rental Building?', category: 'investments' },
+  { title: 'What Should You Inspect Before Buying a Bronx Multi-Family Building?', category: 'investments' },
   // --- property-automation (sparing) ---
   { title: '5 Smart Sensors Every Bronx Landlord Should Install in 2026', category: 'property-automation' },
   { title: 'How AI Security Cameras Are Reducing Vacancy Crimes in NYC Rental Buildings', category: 'property-automation' },
@@ -289,15 +289,15 @@ async function pickTopicWithAI(existingPosts, claritySignals, avoidNote = null) 
 Recent posts to avoid repeating:
 ${recentTitles}
 
-Never open the title with the same first six words as any recent post above — a new subject inside a reused opening ("Bronx vs. Mount Vernon: Which Landlords Actually …") is still a repeat, and so is the same opening with a different comparison city. A comparison is still welcome; give it a different sentence shape after the colon.
+Never open the title with the same first six words as any recent post above — a new subject inside a reused opening ("Bronx vs. Mount Vernon: Which Landlords Actually …") is still a repeat, and so is the same opening with a different comparison city.
+
+NO CITY COMPARISONS while any title listed above is one: do not compare the Bronx with Yonkers, Mount Vernon, New Rochelle, Westchester or another borough. We publish ONE post a week, so pick the single most useful question a Bronx owner is asking right now and answer that. Write a short, plain title (aim for under 90 characters) with one idea, not two joined by a dash.
 
 Rules:
-- Geography: anchor every title to the Bronx as the primary location. Two natural extensions are allowed: (a) a second adjacent NYC borough (Queens or Manhattan) when it reads naturally — e.g. "...Your Bronx or Queens Rental?"; (b) a Bronx-vs-adjacent-area COMPARISON, a proven high-traffic format — the "Bronx vs. Mount Vernon" comparison was one of the best-performing posts. Mount Vernon (the Westchester city bordering the Bronx) is allowed ONLY inside a Bronx-anchored comparison, never as the sole location. Never use a non-Bronx borough or city as the sole anchor.
-- COMPARISON FORMAT IS THE TOP PERFORMER — lean into it: the Bronx-vs-adjacent-area comparison (and self-manage-vs-hire comparisons) has been our single best-performing shape by real traffic. Aim for roughly 1 in every 3-4 posts to use a head-to-head comparison ("Bronx vs. Mount Vernon", "Bronx vs. Yonkers", "Bronx vs. New Rochelle", "Self-Managing vs. Flat-Fee Management") whenever a natural angle exists for today's category — don't save it for only rare occasions.
-- WINNING TITLE FORMULA (validated by real traffic): lead with the OWNER'S pain or cost and address the owner directly with "you"/"your". Include a concrete number, dollar figure, or NYC law. These outperform service-description titles. Head-to-head comparisons ("X vs. Y", "Is A cheaper than B?") perform especially well — especially owner-facing self-manage-vs-hire and Bronx-vs-neighboring-area angles.
+- Geography: anchor every title to the Bronx as the primary location. Two natural extensions are allowed: (a) a second adjacent NYC borough (Queens or Manhattan) when it reads naturally — e.g. "...Your Bronx or Queens Rental?"; (b) very occasionally, and only when the rule above allows it, a Bronx-vs-adjacent-area comparison. Mount Vernon (the Westchester city bordering the Bronx) is allowed ONLY inside a Bronx-anchored comparison, never as the sole location. Never use a non-Bronx borough or city as the sole anchor.
+- WINNING TITLE FORMULA (validated by real traffic): lead with the OWNER'S pain or cost and address the owner directly with "you"/"your". Include a concrete number, dollar figure, or NYC law. These outperform service-description titles. Owner-facing self-manage-vs-hire angles also work.
   Gold-standard examples to emulate the SHAPE of:
     • "How Much Is Inefficient Management Costing Your Bronx or Queens Rental?"
-    • "Bronx vs. Mount Vernon: Where Do Landlords Actually Keep More of Their Rent?"  (proven high-traffic comparison shape)
     • "Should You Self-Manage Your Bronx Rental or Hire Flat-Fee Management? A Real Cost Breakdown"
     • "How to Screen Tenants in NYC Without Getting Sued"
     • "Flat-Fee PM in the Bronx: What Does a Flat Monthly Fee Actually Cover?"
@@ -316,7 +316,7 @@ Rules:
 ${engagementLine ? `- ENGAGEMENT SIGNAL (Clarity, last ${claritySignals.windowDays}d — consent-gated + short window, so it is THIN; treat as directional and IGNORE categories with only a handful of sessions): how well each blog category held readers, by average scroll depth — ${engagementLine}. When two categories are otherwise equally good candidates for today, prefer the one that holds attention better. Do NOT override the owner-facing category preference above based on a few sessions.` : ''}
 ${forcedCategory ? `\nCATEGORY IS FIXED FOR THIS RUN — this overrides every category preference and variety rule above: you MUST return "category": "${forcedCategory}"${forcedCategory === 'diy-property-management' ? ` (our Maintenance & Repairs category). Suggest a hands-on building-care subject: heating and boilers, roofs and facades, plumbing and leaks, pests, seasonal walkthroughs, hiring and pricing contractors, what to inspect and when, what to document.
 - SUBJECT VARIETY MATTERS MORE THAN USUAL HERE. These posts run consecutively, so the recent titles listed above are themselves maintenance posts. Pick a building system or job that NONE of them covered. Returning to roofs and boilers every time is the fastest way to make a run of maintenance posts read as one repeated article. Rotate across the whole building: heating, plumbing and drains, roof and facade, electrical, windows and doors, floors and stairs, pests, water heaters, laundry and utility rooms, common areas, basements, and the trade-hiring and documentation side of the work.` : '.'} Pick the strongest title you can WITHIN that category — do not switch categories to get a better title.` : ''}
-${avoidNote ? `\nIMPORTANT: Your last suggestion covered substantially the same theme as an already-published post ("${avoidNote}"). Pick a genuinely different subject or angle this time — not just a reworded or re-seasoned version of that post.` : ''}
+${avoidNote ? `\nIMPORTANT: Your last suggestion covered substantially the same theme as an already-published post ("${avoidNote}"). Pick a genuinely different subject or angle this time — not just a reworded or re-seasoned version of that post, and not a Bronx-vs-another-city comparison.` : ''}
 
 Reply ONLY with valid JSON: {"title": "...", "category": "..."}`,
       }],
@@ -356,8 +356,8 @@ const OPENING_WORDS = 6;
 function titleOpening(title) {
   // Swapping the comparison city is not a new shape: "Bronx vs. Yonkers: Which
   // Landlords Actually…" and "Bronx vs. Mount Vernon: Which Landlords Actually…"
-  // both normalise to "bronx vs x which landlords actually". Comparisons stay
-  // welcome — they just need a different sentence after the colon.
+  // both normalise to "bronx vs x which landlords actually". City comparisons as
+  // a group are capped separately by recentCityComparison() in post-utils.js.
   return String(title).toLowerCase()
     .replace(/^\s*bronx\s+vs\.?\s+[^:?]{1,40}:/, 'bronx vs x ')
     .replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
@@ -465,7 +465,7 @@ const SYSTEM_PROMPT = `You are a content writer for DoryAngel LLC, a NYC propert
 
 CRITICAL RULES — what works for our audience (validated by real traffic data):
 
-1. Title formula (validated by real traffic): must be either a question OR start with a number ("5 Free Tools...", "Top 3 Mistakes..."). Address the owner directly with "you"/"your". Usually lead with the owner's pain or cost — problem-first beats service-description. EXCEPTION for maintenance/how-to posts: a practical "how do you actually do this" or "what should you check" title is equally valid and does NOT need to be framed as a cost ("What Should a Bronx Landlord Actually Check on the Roof Every Spring?", "How Do You Get a Bronx Boiler Through Heat Season Without an HPD Complaint?"). Do not bolt a dollar figure onto a how-to title just to satisfy the pain-first habit. Anchor to the Bronx as the primary location; a second adjacent borough (Queens or Manhattan) may be included when natural (e.g. "...Your Bronx or Queens Rental?"), but never a non-Bronx borough alone. A Bronx-vs-adjacent-area COMPARISON is a proven top-traffic format — the "Bronx vs. Mount Vernon" comparison was one of the best-performing posts; Mount Vernon (the Westchester city bordering the Bronx) is allowed ONLY inside a Bronx-anchored comparison, never as the sole location. Favor owner-facing DIY and self-manage-vs-hire angles — these convert best. Gold-standard shapes to emulate: "How Much Is Inefficient Management Costing Your Bronx or Queens Rental?", "Bronx vs. Mount Vernon: Where Do Landlords Actually Keep More of Their Rent?", "Should You Self-Manage Your Bronx Rental or Hire Flat-Fee Management? A Real Cost Breakdown", "How to Screen Tenants in NYC Without Getting Sued", "Flat-Fee PM in the Bronx: What Does a Flat Monthly Fee Actually Cover?". Never write generic, geo-less, marketing-speak titles ("Maximizing Returns with Management Investment Strategies", "The Power of Transparent Management Practices") — these got zero traffic.
+1. Title formula (validated by real traffic): must be either a question OR start with a number ("5 Free Tools...", "Top 3 Mistakes..."). Address the owner directly with "you"/"your". Usually lead with the owner's pain or cost — problem-first beats service-description. EXCEPTION for maintenance/how-to posts: a practical "how do you actually do this" or "what should you check" title is equally valid and does NOT need to be framed as a cost ("What Should a Bronx Landlord Actually Check on the Roof Every Spring?", "How Do You Get a Bronx Boiler Through Heat Season Without an HPD Complaint?"). Do not bolt a dollar figure onto a how-to title just to satisfy the pain-first habit. Anchor to the Bronx as the primary location; a second adjacent borough (Queens or Manhattan) may be included when natural (e.g. "...Your Bronx or Queens Rental?"), but never a non-Bronx borough alone. Keep the topic title you were given, or a tighter version of it; never turn it into a "Bronx vs. <another city>" comparison unless the topic already is one. Favor owner-facing DIY and self-manage-vs-hire angles — these convert best. Gold-standard shapes to emulate: "How Much Is Inefficient Management Costing Your Bronx or Queens Rental?", "Should You Self-Manage Your Bronx Rental or Hire Flat-Fee Management? A Real Cost Breakdown", "How to Screen Tenants in NYC Without Getting Sued", "Flat-Fee PM in the Bronx: What Does a Flat Monthly Fee Actually Cover?". Never write generic, geo-less, marketing-speak titles ("Maximizing Returns with Management Investment Strategies", "The Power of Transparent Management Practices") — these got zero traffic.
 
 2. Excerpts: 1-2 sentences, concrete and never abstract or marketing-speak. Usually focus on a real landlord pain point — money lost, tenant trouble, compliance fines — and match the pain in the title. For a maintenance or how-to post whose title is practical rather than pain-framed, the excerpt should instead say plainly what the reader will be able to do or check after reading, still in specific terms ("what to look at on the roof each spring, what it costs, and which parts need a licensed roofer"). Match the excerpt to the title's promise, whichever kind it is.
 
@@ -914,12 +914,24 @@ async function main() {
   }
 
   const overlapOf = async (t) =>
-    sharedTitleOpening(t.title, posts) || await findSimilarPublishedTopic(t, posts);
+    recentCityComparison(t.title, posts) || sharedTitleOpening(t.title, posts) || await findSimilarPublishedTopic(t, posts);
   let dupOf = approved ? null : await overlapOf(topic);
   for (let attempt = 0; dupOf && attempt < 2; attempt++) {
     console.log(`Topic "${topic.title}" overlaps published post "${dupOf}" — retrying (attempt ${attempt + 1}/2)`);
     topic = await pickTopicWithAI(posts, claritySignals, dupOf);
     dupOf = await overlapOf(topic);
+  }
+  // The other two checks fail open. This one does not: a city comparison that
+  // survives the retries is swapped for a plain owner topic from the fallback list.
+  if (!approved && recentCityComparison(topic.title, posts)) {
+    const forced = getForcedCategory();
+    const pool = FALLBACK_TOPICS.filter(t => (!forced || t.category === forced)
+      && !posts.some(p => p.title === t.title) && !sharedTitleOpening(t.title, posts));
+    if (pool.length) {
+      console.log(`::warning::Topic picker kept returning city comparisons ("${topic.title}") — using a fallback topic`);
+      topic = pool[posts.length % pool.length];
+      dupOf = null;
+    }
   }
   if (dupOf) console.log(`Still overlapping after retries ("${dupOf}") — proceeding anyway (fail-open)`);
   console.log(`Topic: "${topic.title}" (${topic.category})`);
@@ -936,6 +948,12 @@ async function main() {
     console.log(`Rewriting with feedback: ${review.feedback}`);
     post = await generatePost(topic, researchNotes, review.feedback, linkInfo);
     console.log(`Rewrite complete: "${post.title}"`);
+  }
+
+  // The writer may reword the title; it may not bring a city comparison back in.
+  if (!isCityComparison(topic.title) && isCityComparison(post.title)) {
+    console.log(`::warning::Writer turned the title into a city comparison ("${post.title}") — restoring "${topic.title}"`);
+    post.title = topic.title;
   }
 
   // Surface the caption size in the run log. Facebook and Instagram both hide
