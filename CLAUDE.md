@@ -10,6 +10,8 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **The Vercel project address now redirects to www** (2026-12-23, branch `claude/project-thread-09jglx`). `doryangel-web-3-carousel-blog.vercel.app` served a full 200 copy of the site and a web search returned it with an old title. `vercel.json` now 308s that exact host, path preserved, the same way as `beta.`. Preview addresses (`...-git-...vercel.app`) are a different host and still work. To check a production deploy, use www.
+
 - **Homepage UX pass 2** (2026-12-22, branch `claude/project-thread-jmnoqa`, owner approved the three items):
   - **Floating buttons step aside for the form.** The call button and back-to-top button hide while `.contact-form` is on screen (`body.contact-form-on-screen`, set in `initStickyCall()`). They come back once it scrolls off.
   - **Online Enrollment is now one sentence, three steps and a button**, meant as the base for online payment. The steps describe the planned flow (property details, price in writing, initiation fee and online signature). Still an interest test: no payment, no signature. The full price terms stay in the pricing questions below it.
