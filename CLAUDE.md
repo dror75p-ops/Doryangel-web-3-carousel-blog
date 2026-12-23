@@ -12,8 +12,13 @@
 
 - **Blog pages have the site logo and menu** (2026-12-23, branch `claude/project-thread-e0on62`, owner approved the step). One shared header for all posts and the `/blog/` archive: `scripts/lib/blog-header.js` (CSS, HTML, drawer script). Edit it there and run `node scripts/build-blog.js`; never in `blog/`. New posts get it automatically. Its links are root-relative. The button still goes to the booking page, as before. "All articles" moved from the top bar to just above the post title. Must fit at 320px.
 
+- **Two real Bronx photos on the homepage** (2026-12-24, branch `claude/project-thread-e0on62`). Owner's rule: never use photos showing the owner. No usable photos of our office or buildings were found in Drive or the old Wix library.
+  - Hero (desktop): `photo-hero-bronx-corner`, crop of "2480-2482 E 189th Street" by Joe Mabel, Wikimedia Commons, **CC BY-SA 4.0: the footer credit line is a licence condition**, remove it only together with the photo. The crop is under the same licence.
+  - Tenants card: `photo-bronx-row-houses`, crop of "East 139.jpg" by Amolina196, Wikimedia Commons, public domain.
+  - **Neither is a building we manage; never caption them as one.** Alt texts that called stock people "DoryAngel manager" / "a DoryAngel property" were corrected.
+
 - **Homepage design pass** (2026-12-23, branch `claude/project-thread-e0on62`; owner asked to scan the site's design and make it look better). Appearance only: prices, agreement text, form fields, webhooks and the Online Enrollment steps are unchanged.
-  - **Hero, 1024px and up:** a photo of a brick home (`assets/photo-hero-brick-home.*`) with the office card over its corner. Phones get a 1px placeholder, so they never download it. The six background photos at 10% opacity are gone, with their script. The hero invariants (one-line slogans, no `.reveal` on the H1) still hold.
+  - **Hero, 1024px and up:** a photo of a Bronx brick building (`assets/photo-hero-bronx-corner.*`) with the office card over its corner. Phones get a 1px placeholder, so they never download it. The six background photos at 10% opacity are gone, with their script. The hero invariants (one-line slogans, no `.reveal` on the H1) still hold.
   - **`--blue-light` is unreadable on navy** (it is the brand blue at 73%). Use `--blue-on-navy` for text and icons there. Main buttons on navy are white (`.btn-on-navy`).
   - **DM Serif Display has one weight.** Headings that inherited bold were browser-faked; `font-synthesis-weight: none` on `html` stops that. Do not set serif headings to bold.
   - **Contact is one grid:** heading, form, details. On phones the form comes right after the heading. The stock photo of a woman with our logo is gone; put a real photo there when the owner supplies one.
@@ -524,7 +529,7 @@
 - **Living Turtle**: walks in on load, breathes on a 5s loop, pops on hover
 - **Rotating headline** (rebuilt 2026-07-27): the H1's first two lines are **fixed**; only the third — the promise line — rotates, through **6 slogans every 6s** with a mask reveal plus a hand-drawn underline that redraws each swap. See the three ⚠️ invariants in the 2026-07-27 entry above before editing: slogans must fit one line at 320px, and `.reveal` must never go back on the H1.
 - **Rotating trust bar**: first chip cycles every 4s through 5 proof points (the 5th, the 24/7 emergency-maintenance line, was added 2026-07-27 when the hero stat became "2 hr")
-- **Desktop hero visual** (≥1024px, since 2026-12-23): a brick-home photo with the "Meet us in person" office card over its corner. **No photos of people or the office, on purpose; never present stock photos as DoryAngel's office or team.** Below 1024px the hero is the centred single column, with one dominant full-width CTA, the meeting CTA as a quiet link, and a 3-point trust strip (`.hero-trust`).
+- **Desktop hero visual** (≥1024px, since 2026-12-23): a Bronx brick building photo with the "Meet us in person" office card over its corner. **No photos of people or the office, on purpose; never present stock photos as DoryAngel's office or team.** Below 1024px the hero is the centred single column, with one dominant full-width CTA, the meeting CTA as a quiet link, and a 3-point trust strip (`.hero-trust`).
 - **Sticky mobile call button**: hidden until the hero scrolls past, then bottom-right at `bottom:111px` — high enough to clear the Retell chat bar. Do not move it down.
 - All animations honor `prefers-reduced-motion`
 
