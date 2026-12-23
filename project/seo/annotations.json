@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "events": [
     {
       "date": "2026-04-25",
@@ -3369,8 +3369,78 @@
     },
     {
       "date": "2026-12-22",
+      "kind": "site",
+      "subject": "Homepage UX: hide floating buttons over the form, shorter enrollment block, one-line top bar"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "site",
+      "subject": "Homepage: visible phone, 6 posts, address field, booking link, initiation fee"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "site",
+      "subject": "Replace the old $99 price in 11 blog posts (#392)"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "site",
+      "subject": "Correct Yonkers rent rules and flat-fee pricing in two low-click posts (#391)"
+    },
+    {
+      "date": "2026-12-22",
       "kind": "seo",
       "subject": "Publish one blog post a week and cap \"Bronx vs. <city>\" titles (#390)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Show the agreement term: month-to-month, 30 days notice (#402)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "seo",
+      "subject": "Keep the contact forms Make request alive across the thank-you redirect (#401)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Homepage: Compliance Check card promises only what the free check shows"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "List the one-time initiation fee in the FAQ and calculator hidden-fees answers (#399)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Use the tools current address, so the links work today"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Say on pricing, FAQ and calculator that vendor invoices carry no markup (#398)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Point every Compliance Check link to check.doryangel.com"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Add a sample Owner Statement page (#396)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "seo",
+      "subject": "Redirect the Vercel project address to www.doryangel.com (#395)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
+      "subject": "Add invite-only vendor signup page (/vendors/) (#388)"
     }
   ]
 }
