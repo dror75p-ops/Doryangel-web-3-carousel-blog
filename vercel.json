@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/tools/compliance-check",
-      "destination": "https://check.doryangel.com/tools/compliance-check",
+      "destination": "https://doryangel-nyc-compliance.vercel.app/tools/compliance-check",
       "permanent": false
     },
     {
       "source": "/tools/compliance-check/",
-      "destination": "https://check.doryangel.com/tools/compliance-check",
+      "destination": "https://doryangel-nyc-compliance.vercel.app/tools/compliance-check",
       "permanent": false
     },
     {
