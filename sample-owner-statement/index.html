@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Owner Statement for a NYC Rental | DoryAngel</title>
+<meta name="description" content="See a sample monthly owner statement for a 6-unit Bronx building: rent received by unit, every expense, open repairs, and what a manager should explain.">
+<link rel="canonical" href="https://www.doryangel.com/sample-owner-statement/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sample Owner Statement for a NYC Rental | DoryAngel">
+<meta property="og:description" content="See a sample monthly owner statement for a 6-unit Bronx building: rent received by unit, every expense, open repairs, and what a manager should explain.">
+<meta property="og:url" content="https://www.doryangel.com/sample-owner-statement/">
+<meta property="og:image" content="https://www.doryangel.com/assets/og-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.doryangel.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Sample Owner Statement", "item": "https://www.doryangel.com/sample-owner-statement/" }
+  ]
+}
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0D1E3A;
+  --blue: #1A5BB5;
+  --blue-light: #5B9FEA;
+  --blue-dim: #EBF3FD;
+  --grey: #8B9BAE;
+  --grey-light: #F4F7FA;
+  --grey-mid: #E2E8F0;
+  --text: #1A2740;
+  --text-muted: #556070;
+  --white: #FFFFFF;
+  --green: #1E9E6A;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(13,30,58,0.08);
+  --shadow-lg: 0 12px 48px rgba(13,30,58,0.14);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); }
+
+/* skip link */
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 999;
+  background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; }
+
+/* ANNOUNCE BAR */
+.announce-bar {
+  background: var(--navy); color: #fff;
+  text-align: center; padding: 9px 20px;
+  font-size: 13px; font-weight: 500;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 302;
+  line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.35s ease;
+}
+.announce-bar.bar-hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.announce-bar strong { font-weight: 700; }
+.announce-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.announce-bar a:hover { opacity: 0.85; }
+
+/* NAV */
+nav {
+  position: fixed; top: 40px; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--grey-mid);
+  padding: 10px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  transition: top 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+nav.bar-hidden { top: 0; }
+.nav-logo { display: inline-flex; align-items: center; min-height: 40px; flex-shrink: 0; }
+.nav-logo img { height: 40px; object-fit: contain; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.nav-logo:hover img { transform: scale(1.08) rotate(-3deg); }
+.nav-right { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--text-muted);
+  text-decoration: none; letter-spacing: 0.01em; transition: color 0.2s; white-space: nowrap;
+}
+.nav-links a:hover { color: var(--navy); }
+.nav-cta {
+  background: transparent; color: var(--navy);
+  padding: 9px 16px; border-radius: 7px;
+  font-size: 13px; font-weight: 700; text-decoration: none;
+  border: 1.5px solid var(--navy); letter-spacing: 0.02em;
+  transition: background 0.2s, color 0.2s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--navy); color: #fff; }
+
+/* a11y + hamburger buttons (mobile) */
+.hamburger-btn, .a11y-nav-btn {
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; background: #3A7BDD;
+  border: none; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+  transition: background 0.2s;
+}
+/* The accessibility trigger is NOT mobile-only. UserWay's own icon is parked
+   off-screen (see #userwayAccessibilityIcon above), so this button is the only
+   way into the accessibility menu. Pairing it with .hamburger-btn meant it was
+   display:none until 900px, leaving every desktop visitor with no trigger at
+   all. The hamburger stays mobile-only; this must not. */
+.a11y-nav-btn { display: flex; }
+.hamburger-btn:hover, .a11y-nav-btn:hover { background: #2e69c7; }
+.hamburger-btn svg, .a11y-nav-btn svg { display: block; pointer-events: none; }
+/* Park UserWay's own button off-screen so we trigger it via our icon */
+#userwayAccessibilityIcon { position: fixed !important; left: -9999px !important; top: -9999px !important; }
+
+/* NAV OVERLAY + DRAWER */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: rgba(13,30,58,0.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.nav-overlay.is-open { display: block; }
+.nav-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 301;
+  width: min(340px, 90vw); background: #fff;
+  transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  display: flex; flex-direction: column; padding: 24px 24px 32px; overflow-y: auto;
+  box-shadow: -4px 0 32px rgba(13,30,58,0.12);
+}
+.nav-drawer.is-open { transform: translateX(0); }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #E5E7EB; }
+.drawer-logo-wrap img { height: 32px; object-fit: contain; }
+.drawer-close-btn {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  background: #F3F4F6; border: none; border-radius: 8px; color: #232323; cursor: pointer;
+  transition: background 0.2s; flex-shrink: 0;
+}
+.drawer-close-btn:hover { background: #E5E7EB; }
+.drawer-back {
+  display: flex; align-items: center; gap: 8px; margin: 16px 0 4px;
+  font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none;
+  background: var(--blue-dim); padding: 11px 14px; border-radius: 9px;
+}
+.drawer-back:hover { background: #DCEAFB; }
+.drawer-links { list-style: none; margin: 8px 0 0; display: flex; flex-direction: column; gap: 0; }
+.drawer-links a {
+  display: block; font-size: 15px; font-weight: 600; color: #0D1E3A; text-decoration: none;
+  padding: 10px 10px; border-radius: 7px; transition: background 0.15s, color 0.15s;
+}
+.drawer-links a:active { background: #EAF4FB; color: #3E8FD4; }
+@media (hover: hover) { .drawer-links a:hover { background: #EAF4FB; color: #3E8FD4; } }
+.drawer-sep { height: 1px; background: #E5E7EB; margin: 10px 0; }
+.drawer-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.drawer-cta-book { display: block; text-align: center; background: #3E8FD4; color: #fff; padding: 14px 20px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+.drawer-cta-book:hover { background: #2B7FC4; }
+.drawer-cta-portal { display: block; text-align: center; background: transparent; color: #3E8FD4; padding: 13px 20px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid #3E8FD4; transition: background 0.2s; }
+.drawer-cta-portal:hover { background: #EAF4FB; }
+@media (prefers-reduced-motion: reduce) { .nav-drawer { transition: none !important; } }
+
+/* RESPONSIVE NAV */
+@media (max-width: 900px) {
+  nav { padding: 8px 16px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger-btn, .a11y-nav-btn { display: flex; }
+}
+
+/* HERO */
+.lp-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(58,123,221,0.10) 0%, transparent 70%),
+    linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--grey-mid);
+  padding: 150px 24px 60px;
+  text-align: center;
+}
+.lp-hero-inner { max-width: 760px; margin: 0 auto; }
+.lp-eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--blue);
+  background: var(--blue-dim); padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+}
+.lp-hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(30px, 5.5vw, 46px); color: var(--navy);
+  line-height: 1.12; margin-bottom: 18px;
+}
+.lp-hero h1 em { color: var(--blue); font-style: italic; }
+.lp-hero p { font-size: 17px; color: var(--text-muted); max-width: 620px; margin: 0 auto; }
+
+/* SECTION SHELL */
+.lp-section { max-width: 1040px; margin: 0 auto; padding: 64px 24px; }
+.lp-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(26px, 4vw, 36px); color: var(--navy);
+  line-height: 1.18; margin-bottom: 12px; text-align: center;
+}
+.lp-section .lp-sub { text-align: center; color: var(--text-muted); max-width: 620px; margin: 0 auto 40px; font-size: 16px; }
+
+
+/* SAMPLE STATEMENT */
+.lp-hero h1 { text-wrap: balance; }
+.stmt { max-width: 820px; margin: 0 auto; border: 1px solid var(--grey-mid); border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden; background: #fff; }
+.stmt-flag { background: #FFF4D6; color: #6B4A00; font-size: 14px; font-weight: 600; padding: 10px 28px; }
+.stmt-head { padding: 26px 28px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.lp-section .stmt-head h2 { text-align: left; font-size: 26px; margin: 0; }
+.stmt-head p { font-size: 15px; color: var(--text-muted); }
+.stmt-totals { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--grey-mid); border-bottom: 1px solid var(--grey-mid); background: var(--grey-light); }
+.stmt-totals div { padding: 18px 28px; }
+.stmt-totals div + div { border-left: 1px solid var(--grey-mid); }
+.stmt-totals dt { font-size: 14px; color: var(--text-muted); }
+.stmt-totals dd { margin: 0; font-size: 26px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.stmt-part { padding: 26px 28px 4px; }
+.stmt-part:last-child { padding-bottom: 28px; }
+.stmt-part h3 { font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+.stmt-part table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.stmt-part th, .stmt-part td { padding: 10px 10px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--grey-mid); font-weight: 400; }
+.stmt-part thead th { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.stmt-part tbody th { font-weight: 600; color: var(--navy); }
+.stmt-part th small, .stmt-part td small { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+.stmt-part .num { text-align: right; padding-right: 0; padding-left: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stmt-part tfoot th, .stmt-part tfoot td { font-weight: 700; color: var(--navy); border-bottom: 0; }
+.stmt-part tr.is-short th small, .stmt-part tr.is-short td.owed { color: #A32A1C; font-weight: 600; }
+.stmt-list { list-style: none; font-size: 15px; }
+.stmt-list li { padding: 10px 0; border-bottom: 1px solid var(--grey-mid); }
+.stmt-list li:last-child { border-bottom: 0; }
+.stmt-list strong { color: var(--navy); }
+.stmt-note { font-size: 15px; max-width: 65ch; }
+.read { max-width: 680px; margin: 0 auto; }
+.lp-section .read h2 { text-align: left; }
+.read h3 { font-size: 18px; color: var(--navy); margin: 24px 0 4px; }
+.read p, .read li { font-size: 17px; }
+.read ul { padding-left: 22px; margin-top: 12px; }
+.read li { margin-bottom: 10px; }
+.stmt-cta { background: var(--navy); color: #fff; text-align: center; padding: 56px 24px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+.stmt-cta h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: clamp(26px, 4vw, 34px); line-height: 1.2; margin-bottom: 10px; }
+.stmt-cta p { max-width: 540px; margin: 0 auto 24px; color: rgba(255,255,255,0.85); }
+.stmt-cta .btn { display: inline-block; background: #fff; color: var(--navy); padding: 14px 24px; border-radius: 9px; font-weight: 700; text-decoration: none; }
+.stmt-cta .btn:hover { background: var(--blue-dim); }
+.stmt-cta .tel { display: block; width: max-content; margin: 14px auto 0; padding: 10px; color: #fff; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.stmt-cta a:focus-visible, footer a:focus-visible { outline-color: #fff; }
+@media (max-width: 560px) {
+  .lp-section { padding: 40px 16px; }
+  .lp-hero { padding: 124px 20px 40px; }
+  .stmt-flag, .stmt-head, .stmt-part { padding-left: 18px; padding-right: 18px; }
+  .stmt-totals { grid-template-columns: 1fr; }
+  .stmt-totals div { padding: 12px 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .stmt-totals div + div { border-left: 0; border-top: 1px solid var(--grey-mid); }
+  .stmt-totals dd { font-size: 20px; }
+}
+/* FOOTER */
+footer { background: var(--navy); padding: 60px 32px 36px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-logo-wrap { background: #fff; display: inline-block; border-radius: 8px; padding: 6px 12px; margin-bottom: 4px; }
+.footer-logo-wrap img { height: 36px; display: block; }
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-top: 16px; max-width: 280px; }
+.footer-col h3 { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+.footer-col ul li a:hover { color: #fff; }
+.footer-bottom { padding-top: 28px; }
+.footer-copy { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
+.footer-copy a { color: rgba(255,255,255,0.5); }
+@media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ANNOUNCE BAR -->
+<div class="announce-bar">
+  <a href="../#contact">Get your free rental analysis &rarr;</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="../" class="nav-logo"><img src="../assets/logo.jpg" alt="DoryAngel"></a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="../#services">Services</a></li>
+      <li><a href="../#pricing">Pricing</a></li>
+      <li><a href="../#faq">FAQ</a></li>
+      <li><a href="../#blog">Blog</a></li>
+    </ul>
+    <a href="../#contact" class="nav-cta">Free Rental Analysis</a>
+    <button class="a11y-nav-btn" aria-label="Accessibility options" onclick="var uw=document.getElementById('userwayAccessibilityIcon');if(uw)uw.click();">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+        <circle cx="12" cy="4" r="2.2"/>
+        <path d="M15.5 8.5h-7a.5.5 0 0 0-.45.72l2.2 4.78H8a1 1 0 0 0 0 2h2.5l.5 4h-1a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2h-1l.5-4H16a1 1 0 0 0 0-2h-2.25l2.2-4.78A.5.5 0 0 0 15.5 8.5z"/>
+      </svg>
+    </button>
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+        <rect y="0" width="22" height="2.5" rx="1.25" fill="white"/>
+        <rect y="6.75" width="22" height="2.5" rx="1.25" fill="white"/>
+        <rect y="13.5" width="22" height="2.5" rx="1.25" fill="white"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- NAV OVERLAY -->
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+<!-- NAV DRAWER -->
+<div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu" aria-modal="true">
+  <div class="drawer-header">
+    <div class="drawer-logo-wrap"><img id="drawer-logo" src="../assets/logo.jpg" alt="DoryAngel" /></div>
+    <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <line x1="2" y1="2" x2="16" y2="16" stroke="#232323" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="16" y1="2" x2="2" y2="16" stroke="#232323" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <a href="../" class="drawer-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back to DoryAngel home
+  </a>
+  <ul class="drawer-links">
+    <li><a href="../#services">Services</a></li>
+    <li><a href="../#pricing">Pricing</a></li>
+    <li><a href="../#about">About</a></li>
+    <li><a href="../#testimonials">Reviews</a></li>
+    <li><a href="../#faq">FAQ</a></li>
+    <li><a href="../#blog">Blog</a></li>
+    <li><a href="../#contact">Contact</a></li>
+  </ul>
+  <div class="drawer-sep"></div>
+  <div class="drawer-ctas">
+    <a href="../#contact" class="drawer-cta-book">Free Rental Analysis</a>
+    <a href="https://doryangel.managebuilding.com" target="_blank" rel="noopener" class="drawer-cta-portal">Tenant Portal</a>
+  </div>
+</div>
+
+<main id="main">
+<header class="lp-hero">
+  <div class="lp-hero-inner">
+    <h1>What your monthly owner statement should show</h1>
+    <p>Here is a full sample for a 6-unit Bronx building: who paid, what was spent, what is still open. Use it to judge any manager&rsquo;s reports, including ours.</p>
+  </div>
+</header>
+
+<section class="lp-section" id="statement">
+  <article class="stmt" aria-labelledby="stmt-h">
+    <p class="stmt-flag">Sample only. The building, tenants and amounts are invented.</p>
+    <div class="stmt-head">
+      <h2 id="stmt-h">Owner Statement</h2>
+      <p>Sample 6-unit building, Bronx, NY<br>November 1&ndash;30, 2026</p>
+    </div>
+    <dl class="stmt-totals">
+      <div><dt>Rent received</dt><dd>$9,780</dd></div>
+      <div><dt>Expenses</dt><dd>$2,498</dd></div>
+      <div><dt>Net for the month</dt><dd>$7,282</dd></div>
+    </dl>
+    <div class="stmt-part">
+      <h3>Rent by unit</h3>
+      <table>
+        <thead><tr><th scope="col">Unit</th><th scope="col" class="num">Due</th><th scope="col" class="num">Received</th><th scope="col" class="num">Owed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1A<small>Paid Nov 2</small></th><td class="num">$2,150</td><td class="num">$2,150</td><td class="num owed">$0</td></tr>
+          <tr><th scope="row">1B<small>Paid Nov 1</small></th><td class="num">$1,980</td><td class="num">$1,980</td><td class="num owed">$0</td></tr>
+          <tr><th scope="row">2A<small>Paid Nov 3</small></th><td class="num">$2,200</td><td class="num">$2,200</td><td class="num owed">$0</td></tr>
+          <tr class="is-short"><th scope="row">2B<small>Part paid Nov 6. Balance flagged to owner Nov 7</small></th><td class="num">$1,900</td><td class="num">$1,200</td><td class="num owed">$700</td></tr>
+          <tr><th scope="row">3A<small>Paid Nov 1</small></th><td class="num">$2,250</td><td class="num">$2,250</td><td class="num owed">$0</td></tr>
+          <tr><th scope="row">3B<small>Vacant since Oct 31</small></th><td class="num">$0</td><td class="num">$0</td><td class="num owed">$0</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td class="num">$10,480</td><td class="num">$9,780</td><td class="num">$700</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="stmt-part">
+      <h3>Expenses</h3>
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Boiler service before heat season<small>Invoice, Nov 5</small></th><td class="num">$425</td></tr>
+          <tr><th scope="row">Leak repair, unit 2A bathroom<small>Invoice, Nov 12</small></th><td class="num">$285</td></tr>
+          <tr><th scope="row">Water and sewer<small>City bill, Nov 14</small></th><td class="num">$640</td></tr>
+          <tr><th scope="row">Hallway electricity<small>Utility bill, Nov 16</small></th><td class="num">$138</td></tr>
+          <tr><th scope="row">Hallway and stair cleaning<small>Invoice, Nov 30</small></th><td class="num">$260</td></tr>
+          <tr><th scope="row">DoryAngel management fee<small>5 occupied units × $150</small></th><td class="num">$750</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td class="num">$2,498</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="stmt-part">
+      <h3>Repairs and open items</h3>
+      <ul class="stmt-list">
+        <li><strong>Done:</strong> bathroom leak in 2A, repaired November 12.</li>
+        <li><strong>Scheduled:</strong> kitchen outlet in 1B, electrician booked for December 3.</li>
+        <li><strong>Needs your approval:</strong> repainting 3B before it is listed, quote $900.</li>
+      </ul>
+    </div>
+    <div class="stmt-part">
+      <h3>Note from your manager</h3>
+      <p class="stmt-note">Unit 2B paid $1,200 of $1,900 and told us the rest is coming in December. We will update you by December 5. Unit 3B is empty, so there is no management fee for it this month.</p>
+    </div>
+  </article>
+</section>
+
+<section class="lp-section" style="padding-top:0;">
+  <div class="read">
+    <h2>How to read it in five minutes</h2>
+    <h3>Start with the &ldquo;Owed&rdquo; column</h3>
+    <p>In this sample, 2B is $700 short. You should see that number the month it happens, with a date for the next update.</p>
+    <h3>Match each expense to a document</h3>
+    <p>Every line names an invoice or a bill. If a line says only &ldquo;maintenance,&rdquo; ask for the paper behind it.</p>
+    <h3>Compare rent received with your bank account</h3>
+    <p>With DoryAngel, tenants pay rent directly into your bank account and we never hold it. The rent received here should match your own deposits.</p>
+    <h3>Check what is waiting for you</h3>
+    <p>A good statement separates finished work from work that needs your decision, so nothing sits for a month because nobody asked.</p>
+  </div>
+</section>
+
+<section class="lp-section" style="padding-top:0;">
+  <div class="read">
+    <h2>Questions to ask any property manager</h2>
+    <ul>
+      <li>Can I see a sample statement before I sign?</li>
+      <li>Will I get a copy of the vendor&rsquo;s invoice for each repair?</li>
+      <li>Do you add anything on top of the vendor&rsquo;s price?</li>
+      <li>When does the statement arrive each month?</li>
+      <li>Who do I call when a number looks wrong?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stmt-cta" aria-labelledby="cta-h">
+  <h2 id="cta-h">Want to talk about your building?</h2>
+  <p>Tell us the address and number of units. We will send you a free rental analysis.</p>
+  <a class="btn" href="../#contact">Get My Free Rental Analysis</a>
+  <a class="tel" href="tel:+15168474999">Or call (516) 847-4999</a>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-wrap"><img src="../assets/logo.jpg" alt="DoryAngel"></div>
+        <p class="footer-desc">Professional property management in New York City since 2010. Enhancing asset value through technology and trusted service.</p>
+        <a href="tel:+15168474999" style="display:inline-flex;align-items:center;gap:12px;margin-top:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:12px 20px;text-decoration:none;color:#fff;font-size:14px;font-weight:600;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+          Call: (516) 847-4999
+        </a>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../#services">Property Owners</a></li>
+          <li><a href="../#services">Tenants</a></li>
+          <li><a href="../#services">Brokers</a></li>
+          <li><a href="../#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="../#blog">Blog</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li><a href="../#testimonials">Reviews</a></li>
+          <li><a href="../#contact">Free Rental Analysis</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../disclaimer.html">Disclaimer</a></li>
+          <li><a href="../sms-consent.html">SMS Consent</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="../accessibility.html">Accessibility Statement</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 DoryAngel LLC. All rights reserved. Property management, New York.</p>
+      <p class="footer-copy">Not a licensed real estate broker. See <a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a>. The statement on this page uses invented sample data.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Announce bar hide on scroll + mobile nav drawer ───────────── */
+(function () {
+  var bar = document.querySelector('.announce-bar');
+  var nav = document.querySelector('nav');
+  var hidden = false;
+  function onScroll() {
+    if (window.scrollY > 40 && !hidden) {
+      hidden = true; bar.classList.add('bar-hidden'); nav.classList.add('bar-hidden');
+    } else if (window.scrollY <= 10 && hidden) {
+      hidden = false; bar.classList.remove('bar-hidden'); nav.classList.remove('bar-hidden');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var btn = document.getElementById('hamburgerBtn');
+  var overlay = document.getElementById('navOverlay');
+  var drawer = document.getElementById('navDrawer');
+  var closeBtn = document.getElementById('drawerCloseBtn');
+  if (!btn || !overlay || !drawer || !closeBtn) return;
+
+  function openDrawer() {
+    drawer.classList.add('is-open'); overlay.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true'); overlay.removeAttribute('aria-hidden');
+    document.body.style.overflow = 'hidden'; closeBtn.focus();
+  }
+  function closeDrawer() {
+    drawer.classList.remove('is-open'); overlay.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false'); overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = ''; btn.focus();
+  }
+  btn.addEventListener('click', openDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeDrawer); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+})();
+</script>
+
+<!-- USERWAY ACCESSIBILITY WIDGET -->
+<script>
+(function(d){
+  var s = d.createElement("script");
+  s.setAttribute("data-account", "lKWv8TGXed");
+  s.setAttribute("data-position", "2");
+  s.setAttribute("data-size", "small");
+  s.setAttribute("data-color", "#3A7BDD");
+  s.setAttribute("data-mobile", true);
+  s.setAttribute("src", "https://cdn.userway.org/widget.js");
+  (d.body || d.head).appendChild(s);
+})(document)
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+
+<!-- Consent-gated GA4 + Clarity (shared loader) -->
+<script src="/analytics.js"></script>
+</body>
+</html>

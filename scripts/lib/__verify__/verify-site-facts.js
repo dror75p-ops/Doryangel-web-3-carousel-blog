@@ -30,7 +30,7 @@ const FORBIDDEN = [
   [/\$2,000[–-]\$8,000/, 'unsubstantiated savings range'],
 ];
 const PAGES = [
-  'index.html', 'faq/index.html', 'flat-fee-vs-commission/index.html',
+  'index.html', 'faq/index.html', 'flat-fee-vs-commission/index.html', 'sample-owner-statement/index.html',
   'scripts/build-blog.js',
 ];
 for (const f of PAGES) {
@@ -93,6 +93,18 @@ check('calculator has no unconditional units*99', !/units\s*\*\s*99/.test(calc))
 check('calculator gates the standard rate at 10 units', /MIN_UNITS\s*=\s*10/.test(calc) && /units\s*>=\s*MIN_UNITS/.test(calc));
 check('calculator uses $125 for 10+ (after 6 months at $99) and $150 under 10 (owner, 2026-11-08)', /LARGE_RATE = 125/.test(calc) && /SMALL_RATE = 150/.test(calc) && /INTRO_RATE = 99/.test(calc) && !/no standard rate/i.test(calc));
 check('blog CTA and Nave prompt carry the 6-month $99, then $125 rule', /then \$125; for smaller properties, \$150/.test(read('scripts/build-blog.js')) && /first 6 months, then \$125/.test(read('scripts/generate-post.js')) && !/long-term rate is \$99/.test(read('scripts/generate-post.js')));
+
+// Sample Owner Statement: invented data, and the numbers must add up.
+const stmt = read('sample-owner-statement/index.html');
+const money = (s) => Number(s.replace(/[$,]/g, ''));
+const [rentT, expT] = [...stmt.matchAll(/<tbody>([\s\S]*?)<\/tbody>[\s\S]*?<tfoot>([\s\S]*?)<\/tfoot>/g)].map((m) => ({
+  rows: [...m[1].matchAll(/<tr[\s\S]*?<\/tr>/g)].map((r) => [...r[0].matchAll(/<td[^>]*>(\$[\d,]+)/g)].map((c) => money(c[1]))),
+  total: [...m[2].matchAll(/<td[^>]*>(\$[\d,]+)/g)].map((c) => money(c[1])),
+}));
+const addsUp = (t) => t.total.every((v, i) => v === t.rows.reduce((a, r) => a + r[i], 0));
+const [received, spent, net] = [...stmt.matchAll(/<dd>(\$[\d,]+)/g)].map((m) => money(m[1]));
+check('sample statement totals add up', addsUp(rentT) && addsUp(expT) && received === rentT.total[1] && spent === expT.total[0] && net === received - spent);
+check('sample statement is labelled as invented', /Sample only\. The building, tenants and amounts are invented\./.test(stmt));
 
 if (failed) { console.error(`${failed} site-fact check(s) FAILED.`); process.exit(1); }
 console.log('All site-fact checks passed.');

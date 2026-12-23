@@ -10,6 +10,8 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Sample Owner Statement page at `/sample-owner-statement/`** (2026-12-23, branch `claude/project-thread-09jglx`, owner chose it on a decision card). Why: small-building owners on Reddit ask managers for clear reports and invoices. Linked from the homepage "Your Rent Goes Directly to You" band. All data is invented and must stay labelled so. Totals are checked by `verify-site-facts.js`; edit the rows and totals together. The page makes no claim about vendor markups, because the owner has not confirmed our policy. The sitemap entry lives in both `buildSitemap()` and `sitemap.xml`.
+
 - **The Vercel project address now redirects to www** (2026-12-23, branch `claude/project-thread-09jglx`). `doryangel-web-3-carousel-blog.vercel.app` served a full 200 copy of the site and a web search returned it with an old title. `vercel.json` now 308s that exact host, path preserved, the same way as `beta.`. Preview addresses (`...-git-...vercel.app`) are a different host and still work. To check a production deploy, use www.
 
 - **Homepage UX pass 2** (2026-12-22, branch `claude/project-thread-jmnoqa`, owner approved the three items):
