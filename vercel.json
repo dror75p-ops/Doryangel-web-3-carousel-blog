@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/tools/compliance-check",
+      "destination": "https://doryangel-nyc-compliance.vercel.app/tools/compliance-check",
+      "permanent": false
+    },
+    {
+      "source": "/tools/compliance-check/",
+      "destination": "https://doryangel-nyc-compliance.vercel.app/tools/compliance-check",
+      "permanent": false
+    },
+    {
       "source": "/blog/bronx-vs-mount-vernon-which-landlords-actually-spend-less-on-2",
       "destination": "/blog/bronx-vs-mount-vernon-which-landlords-actually-spend-less-on-fall-roof-gutter-repairs/",
       "permanent": true
