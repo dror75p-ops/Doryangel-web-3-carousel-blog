@@ -722,22 +722,23 @@ input[type=range]::-moz-range-thumb {
 .back-to-main:hover { color: var(--blue-lt); }
 .back-to-main svg { width: 14px; height: 14px; }
 
-/* ─── CALL FAB + RETELL STACK (mobile only) ─── */
-.sticky-call {
-  position: fixed; bottom: 106px; right: 38px; z-index: 999999;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: var(--navy); color: #fff;
-  display: none; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(13,30,58,0.28);
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s;
-}
-.sticky-call:hover { background: var(--blue); transform: translateY(-2px); }
-.sticky-call-label {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-}
-
+/* ─── BROKER SUPPORT — one mobile launcher ─── */
+.bp-support-launcher { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; z-index: 999999; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--navy); color: #fff; display: none; align-items: center; justify-content: center; box-shadow: 0 5px 18px rgba(13,30,58,.23); }
+.bp-support-launcher:focus-visible, .bp-support-dialog button:focus-visible, .bp-support-dialog a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.bp-support-dialog { position: fixed; inset: auto 16px max(80px, calc(env(safe-area-inset-bottom) + 64px)) auto; margin: 0; width: min(320px,calc(100% - 32px)); max-width: none; padding: 16px; border: 1px solid var(--grey-mid); border-radius: 16px; color: var(--navy); background: #fff; box-shadow: var(--shadow-lg); }
+.bp-support-dialog::backdrop { background: rgba(13,30,58,.28); }
+.bp-support-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bp-support-header h2 { font-size: 17px; }
+.bp-support-close { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background: transparent; color: var(--navy); border: 1px solid var(--grey-mid); border-radius: 9px; font-size: 24px; }
+.bp-support-options { display: grid; gap: 8px; margin-top: 10px; }
+.bp-support-option { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px; border: 1px solid var(--grey-mid); border-radius: 9px; background: #F4F7FA; color: var(--navy); font-size: 15px; font-weight: 700; text-align: left; }
+.bp-support-option svg { flex: 0 0 22px; }
+.bp-support-dialog [hidden] { display: none !important; }
+.bp-support-dialog.bp-chat-open { inset: 12px 8px; margin: auto; width: calc(100% - 16px); max-width: 480px; height: min(760px,calc(100dvh - 24px)); max-height: calc(100dvh - 24px); padding: 10px; overflow: hidden; }
+.bp-support-chat { height: calc(100% - 54px); min-height: 0; }
+.bp-support-chat iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 8px; background: #fff; }
+.bp-support-chat-note { font-size: 12px; padding: 4px 2px; line-height: 1.3; }
+.bp-support-chat iframe { height: calc(100% - 40px); }
 
 /* ─── IMAGINE STORIES (illustrations) ─── */
 .story-note { font-size: 13px; color: var(--text-muted); font-style: italic; margin-top: 10px; }
@@ -791,11 +792,12 @@ input[type=range]::-moz-range-thumb {
   .bp-nav-bottom { gap: 8px; padding: 6px 16px; flex-wrap: nowrap; align-items: center; }
   .bp-nav-cta { flex: 1; min-width: 0; font-size: 13px; padding: 10px 14px; width: auto; max-width: none; align-self: center; min-height: 44px; text-align: center; justify-content: center; }
   .bp-icon-btn { display: flex; flex-shrink: 0; }
-  .sticky-call { display: flex; }
+  .bp-support-launcher { display: flex; }
+  retell-chat-web-component { display: none !important; }
   body { padding-top: 148px; }
   html { scroll-padding-top: 148px; }
   /* Keep consent controls unobstructed; only on this page and while visible. */
-  body:has(#cookie-banner.visible) .sticky-call, body:has(#cookie-banner.visible) retell-chat-web-component { visibility: hidden !important; }
+  body:has(#cookie-banner.visible) .bp-support-launcher, body:has(#cookie-banner.visible) retell-chat-web-component { visibility: hidden !important; }
   #cookie-banner.visible { z-index: 2147483647 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1592,13 +1594,21 @@ input[type=range]::-moz-range-thumb {
   </div>
 </footer>
 
-<!-- CALL FAB — mobile only, dials office number -->
-<a href="tel:+15168474999" class="sticky-call" aria-label="Call DoryAngel">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="22" height="22" aria-hidden="true">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.24 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.55-.55a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/>
-  </svg>
-  <span class="sticky-call-label">Call us</span>
-</a>
+<!-- BROKER SUPPORT — mobile only; direct phone or on-demand Hailey chat -->
+<button type="button" class="bp-support-launcher" id="bp-support-launcher" aria-label="Contact support" aria-haspopup="dialog" aria-controls="bp-support-dialog" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="25" height="25" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v6H5a2 2 0 0 1-2-2zM21 13h-4v6h2a2 2 0 0 0 2-2zM17 19c0 2-2 2-5 2"/></svg>
+</button>
+<dialog class="bp-support-dialog" id="bp-support-dialog" aria-labelledby="bp-support-title">
+  <div class="bp-support-header"><h2 id="bp-support-title">How can we help?</h2><button type="button" id="bp-support-close" class="bp-support-close" aria-label="Close support">×</button></div>
+  <div class="bp-support-options" id="bp-support-options">
+    <button type="button" id="bp-support-chat-button" class="bp-support-option"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="22" height="22" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.8-5A9 9 0 1 1 21 11Z"/></svg>Chat with Hailey</button>
+    <a class="bp-support-option" id="bp-support-phone" href="tel:+15168474999"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.07 5.09 2 2 0 0 1 5.06 2h3a2 2 0 0 1 2 1.72l.68 2.81a2 2 0 0 1-.45 2.11L9 9.91a16 16 0 0 0 6 6l1.27-1.29a2 2 0 0 1 2.11-.45l2.81.68A2 2 0 0 1 22 16.92z"/></svg>Call our team</a>
+  </div>
+  <div class="bp-support-chat" id="bp-support-chat" hidden>
+    <p class="bp-support-chat-note">If chat does not load, <a href="tel:+15168474999" style="text-decoration:underline">call our team</a>.</p>
+    <iframe id="bp-support-frame" title="Chat with Hailey"></iframe>
+  </div>
+</dialog>
 
 <script>
 /* ─ Utilities ─ */
@@ -1840,8 +1850,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 (function () {
   var loaded = false;
+  var mobile = window.matchMedia('(max-width: 768px)');
   function loadRetell() {
-    if (loaded) return;
+    if (loaded || mobile.matches) return;
     loaded = true;
     var s = document.createElement('script');
     s.id = 'retell-widget';
@@ -1865,9 +1876,79 @@ document.addEventListener('DOMContentLoaded', function() {
   var evts = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
   function remove() { evts.forEach(function (e) { window.removeEventListener(e, loadRetell); }); }
   evts.forEach(function (e) { window.addEventListener(e, loadRetell, { once: true, passive: true }); });
-  // Fallback so fully passive visitors still get the chat bubble.
+  mobile.addEventListener('change', function(e) { if (!e.matches) loadRetell(); });
+  // Fallback so fully passive desktop visitors still get the chat bubble.
   if ('requestIdleCallback' in window) { requestIdleCallback(loadRetell, { timeout: 5000 }); }
   else { window.addEventListener('load', function () { setTimeout(loadRetell, 3500); }); }
+})();
+</script>
+<!-- On mobile, isolate the existing Retell widget inside the user-opened support dialog. -->
+<script>
+(function() {
+  var launcher = document.getElementById('bp-support-launcher');
+  var dialog = document.getElementById('bp-support-dialog');
+  var options = document.getElementById('bp-support-options');
+  var chat = document.getElementById('bp-support-chat');
+  var frame = document.getElementById('bp-support-frame');
+  var title = document.getElementById('bp-support-title');
+  var close = document.getElementById('bp-support-close');
+  var started = false;
+  var mobile = window.matchMedia('(max-width: 768px)');
+  function menu() {
+    options.hidden = false;
+    chat.hidden = true;
+    dialog.classList.remove('bp-chat-open');
+    title.textContent = 'How can we help?';
+  }
+  launcher.addEventListener('click', function() {
+    menu();
+    if (!dialog.open) dialog.showModal();
+    launcher.setAttribute('aria-expanded','true');
+    document.getElementById('bp-support-chat-button').focus();
+  });
+  close.addEventListener('click', function() {
+    if (dialog.classList.contains('bp-chat-open')) {
+      menu();
+      document.getElementById('bp-support-chat-button').focus();
+    } else dialog.close();
+  });
+  dialog.addEventListener('close', function() {
+    menu();
+    launcher.setAttribute('aria-expanded','false');
+    if (mobile.matches) launcher.focus();
+  });
+  dialog.addEventListener('click', function(e) {
+    if (e.target !== dialog) return;
+    var rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+  });
+  document.getElementById('bp-support-phone').addEventListener('click', function() { dialog.close(); });
+  mobile.addEventListener('change', function(e) { if (!e.matches && dialog.open) dialog.close(); });
+  document.getElementById('bp-support-chat-button').addEventListener('click', function() {
+    options.hidden = true;
+    chat.hidden = false;
+    dialog.classList.add('bp-chat-open');
+    title.textContent = 'Chat with Hailey';
+    close.focus();
+    if (started) return;
+    started = true;
+    var attrs = {
+      'data-public-key': 'public_key_274f92a0516ded273d147',
+      'data-agent-id': 'agent_88fd2bc14215e7210629dfafda',
+      'data-title': 'Ask anything',
+      'data-color': '#1E5AA8',
+      'data-bot-name': 'Hailey',
+      'data-popup-message': "Hi! I'm Hailey — ask me anything about DoryAngel's property management.",
+      'data-show-ai-popup': 'false',
+      'data-auto-open': 'true',
+      'data-show-ai-popup-time': '8',
+      'data-chat-bubble-position': 'left'
+    };
+
+    function escapeAttr(value) { return String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+    var attributes = Object.keys(attrs).map(function(k) { return k+'="'+escapeAttr(attrs[k])+'"'; }).join(' ');
+    frame.srcdoc = '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"></head><body style="margin:0;background:#fff"><script id="retell-widget" type="module" src="https://dashboard.retellai.com/retell-widget-v2.js" '+attributes+'><'+'/script></body></html>';
+  });
 })();
 </script>
 <!-- UserWay accessibility widget. The park rule IS used here (unlike the blog
