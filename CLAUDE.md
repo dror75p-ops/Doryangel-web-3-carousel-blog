@@ -10,6 +10,8 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Blog pages have the site logo and menu** (2026-12-23, branch `claude/project-thread-e0on62`, owner approved the step). One shared header for all posts and the `/blog/` archive: `scripts/lib/blog-header.js` (CSS, HTML, drawer script). Edit it there and run `node scripts/build-blog.js`; never in `blog/`. New posts get it automatically. Its links are root-relative. The button still goes to the booking page, as before. "All articles" moved from the top bar to just above the post title. Must fit at 320px.
+
 - **Homepage design pass** (2026-12-23, branch `claude/project-thread-e0on62`; owner asked to scan the site's design and make it look better). Appearance only: prices, agreement text, form fields, webhooks and the Online Enrollment steps are unchanged.
   - **Hero, 1024px and up:** a photo of a brick home (`assets/photo-hero-brick-home.*`) with the office card over its corner. Phones get a 1px placeholder, so they never download it. The six background photos at 10% opacity are gone, with their script. The hero invariants (one-line slogans, no `.reveal` on the H1) still hold.
   - **`--blue-light` is unreadable on navy** (it is the brand blue at 73%). Use `--blue-on-navy` for text and icons there. Main buttons on navy are white (`.btn-on-navy`).
@@ -17,7 +19,7 @@
   - **Contact is one grid:** heading, form, details. On phones the form comes right after the heading. The stock photo of a woman with our logo is gone; put a real photo there when the owner supplies one.
   - **Client testimonials moved up, right after the form.** Removed as repeats: the numbers strip, two extra call-to-action banners, and the YouTube skyline band.
   - The closed mobile menu is now `visibility: hidden`: its shadow left a grey strip down the right edge of every screen.
-  - **Not done, suggested next:** blog pages have no logo or menu (`scripts/build-blog.js`); the `/blog/` archive is 128 text rows with no search.
+  - **Not done, suggested next:** the `/blog/` archive is 128 text rows with no search.
 
 - **Sample Owner Statement page at `/sample-owner-statement/`** (2026-12-23, branch `claude/project-thread-09jglx`, owner chose it on a decision card). Why: small-building owners on Reddit ask managers for clear reports and invoices. Linked from the homepage "Your Rent Goes Directly to You" band. All data is invented and must stay labelled so. Totals are checked by `verify-site-facts.js`; edit the rows and totals together. **No vendor markup (owner, 2026-12-23):** DoryAngel adds no markup or commission to vendor invoices, and the page says so, as do the homepage pricing terms and FAQ, the FAQ page and the calculator (visible text and JSON-LD together). Do not turn this into "the price never changes" or "only one fee": the rate moves after month six, and the initiation and $100 renewal fees exist. The "hidden fees" answers on the FAQ and calculator pages list the initiation fee, without an amount. The sitemap entry lives in both `buildSitemap()` and `sitemap.xml`.
 

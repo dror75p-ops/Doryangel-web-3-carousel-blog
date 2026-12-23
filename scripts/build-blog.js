@@ -3,6 +3,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'fs';
 import { marked } from 'marked';
+import { BLOG_HEADER_CSS, BLOG_HEADER_JS, blogHeaderHtml } from './lib/blog-header.js';
 
 const SITE_URL = 'https://www.doryangel.com';
 const BOOKING_URL = 'https://cal.com/dory-angel-management-v5o0ke/30min';
@@ -324,20 +325,7 @@ body {
 }
 a { color: var(--blue); }
 
-.post-nav {
-  background: white; border-bottom: 1px solid var(--grey-mid);
-  padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between;
-  position: sticky; top: 0; z-index: 50;
-  backdrop-filter: blur(10px); background: rgba(255,255,255,0.95);
-}
-.post-nav a.back { color: var(--navy); font-weight: 600; font-size: 14px; text-decoration: none; }
-.post-nav a.cta {
-  background: var(--blue); color: white; text-decoration: none;
-  padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px;
-  transition: background 0.2s;
-}
-.post-nav a.cta:hover { background: var(--navy); }
+${BLOG_HEADER_CSS}
 
 .hero-image-wrap {
   width: 100%; height: 400px;
@@ -360,6 +348,8 @@ a { color: var(--blue); }
 article {
   max-width: 720px; margin: 0 auto; padding: 48px 24px 64px;
 }
+.all-articles { display: inline-block; padding: 6px 0; margin-bottom: 14px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.all-articles:hover { text-decoration: underline; }
 .post-meta {
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
   font-size: 13px; color: var(--text-muted); margin-bottom: 16px;
@@ -529,14 +519,12 @@ footer.post-footer a { color: white; text-decoration: none; }
 </head>
 <body>
 
-<nav class="post-nav">
-  <a href="../" class="back">← All articles</a>
-  <a href="${BOOKING_URL}" target="_blank" class="cta">Book Free Consultation</a>
-</nav>
+${blogHeaderHtml({ bookingUrl: BOOKING_URL, current: 'true' })}
 
 <div class="hero-image-wrap"><img src="${escape(post.heroImage)}"${heroSrcset ? ` srcset="${heroSrcset}" sizes="100vw"` : ''} alt="${escape(post.heroImageAlt)}" width="1600" height="400" fetchpriority="high" decoding="async"></div>
 
-<article>
+<article id="main">
+  <a href="/blog/" class="all-articles">&larr; All articles</a>
   <div class="post-meta">
     <span class="post-cat">${escape(categoryLabel)}</span>
     <span>${formatDate(post.publishedDate)}</span>
@@ -634,6 +622,8 @@ ${relatedHtml}
 
 <!-- Consent-gated GA4 + Clarity (shared loader) -->
 <script src="/analytics.js"></script>
+
+${BLOG_HEADER_JS}
 
 <script>
 document.addEventListener('submit', function (e) {
@@ -791,15 +781,7 @@ html { scroll-behavior: smooth; }
 body { font-family: 'DM Sans', sans-serif; color: var(--text); background: white; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 a { color: var(--blue); }
 
-.post-nav {
-  border-bottom: 1px solid var(--grey-mid); padding: 14px 24px;
-  display: flex; align-items: center; justify-content: space-between;
-  position: sticky; top: 0; z-index: 50;
-  backdrop-filter: blur(10px); background: rgba(255,255,255,0.95);
-}
-.post-nav a.back { color: var(--navy); font-weight: 600; font-size: 14px; text-decoration: none; }
-.post-nav a.cta { background: var(--blue); color: white; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; transition: background 0.2s; }
-.post-nav a.cta:hover { background: var(--navy); }
+${BLOG_HEADER_CSS}
 
 .hub-head { background: var(--navy); color: white; padding: 56px 24px; text-align: center; }
 .hub-head .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-light); margin-bottom: 14px; }
@@ -831,10 +813,7 @@ footer.post-footer a { color: white; text-decoration: none; }
 </head>
 <body>
 
-<nav class="post-nav">
-  <a href="/" class="back">&larr; DoryAngel home</a>
-  <a href="${BOOKING_URL}" target="_blank" class="cta">Book Free Consultation</a>
-</nav>
+${blogHeaderHtml({ bookingUrl: BOOKING_URL, current: 'page' })}
 
 <header class="hub-head">
   <div class="eyebrow">Property Insights</div>
@@ -842,7 +821,7 @@ footer.post-footer a { color: white; text-decoration: none; }
   <p>Practical, no-fluff guides for Bronx &amp; NYC landlords — property management, tenant screening, NYC law, investments and automation. ${total} articles and counting.</p>
 </header>
 
-<main class="hub">
+<main class="hub" id="main">
 ${sectionsHtml}
 </main>
 
@@ -861,6 +840,8 @@ ${sectionsHtml}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script src="/analytics.js"></script>
+
+${BLOG_HEADER_JS}
 
 <!-- UserWay accessibility widget. Deliberately WITHOUT the
      #userwayAccessibilityIcon off-screen park rule used on index.html and the
