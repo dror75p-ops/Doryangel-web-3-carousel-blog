@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "events": [
     {
       "date": "2026-04-25",
@@ -3395,6 +3395,11 @@
     {
       "date": "2026-12-23",
       "kind": "site",
+      "subject": "Homepage design pass: hero photo, clearer contact form, calmer type (#403)"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "site",
       "subject": "Show the agreement term: month-to-month, 30 days notice (#402)"
     },
     {
@@ -3441,6 +3446,16 @@
       "date": "2026-12-23",
       "kind": "site",
       "subject": "Add invite-only vendor signup page (/vendors/) (#388)"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "site",
+      "subject": "Use real Bronx street photos on the homepage, with credit (#405)"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "site",
+      "subject": "Blog pages: add the site logo and menu (#404)"
     }
   ]
 }
