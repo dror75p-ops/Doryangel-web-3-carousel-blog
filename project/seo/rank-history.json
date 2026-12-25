@@ -175789,5 +175789,1375 @@
         }
       ]
     }
+  },
+  {
+    "runDate": "2026-12-25",
+    "window": {
+      "startDate": "2026-11-25",
+      "endDate": "2026-12-22"
+    },
+    "totals": {
+      "clicks": 51,
+      "impressions": 3558,
+      "ctr": 0.01433389544688027,
+      "position": 14.342889263631253
+    },
+    "watch": [
+      {
+        "query": "bronx property management",
+        "clicks": 0,
+        "impressions": 49,
+        "ctr": 0,
+        "position": 19.918367346938776
+      },
+      {
+        "query": "property management bronx",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 11.791666666666666
+      },
+      {
+        "query": "property management bronx ny",
+        "clicks": 2,
+        "impressions": 43,
+        "ctr": 0.046511627906976744,
+        "position": 17.046511627906977
+      },
+      {
+        "query": "bronx property manager",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      {
+        "query": "property management company bronx",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      {
+        "query": "nyc property management",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      {
+        "query": "flat fee property management",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 29.5
+      },
+      {
+        "query": "flat fee property management nyc",
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      }
+    ],
+    "topQueries": [
+      {
+        "key": "property management bronx ny",
+        "clicks": 2,
+        "impressions": 43,
+        "ctr": 0.046511627906976744,
+        "position": 17.046511627906977
+      },
+      {
+        "key": "housing management companies near me",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 1,
+        "position": 1
+      },
+      {
+        "key": "real estate management",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 1,
+        "position": 1
+      },
+      {
+        "key": "yonkers vs bronx",
+        "clicks": 1,
+        "impressions": 21,
+        "ctr": 0.047619047619047616,
+        "position": 9.904761904761905
+      },
+      {
+        "key": "\"payless chimney pros &\" \"07649\"",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 44
+      },
+      {
+        "key": "1118 grand concourse",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "key": "1118 grand concourse bronx ny 10456",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 25
+      },
+      {
+        "key": "1980 unionport road",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 47
+      },
+      {
+        "key": "3425 kingsbridge ave management office",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "key": "53 west 174th st bronx ny 10453 eviction cases",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 22.933333333333334
+      },
+      {
+        "key": "6 figure landlord",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 21.125
+      },
+      {
+        "key": "ac charges",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 17
+      },
+      {
+        "key": "affordable apartment management companies nyc",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "key": "angel properties",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "key": "angel property managers",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "key": "apartment management companies",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
+        "key": "apartment management companies in the bronx",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 17.5
+      },
+      {
+        "key": "apartment management in the bronx",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 19.714285714285715
+      },
+      {
+        "key": "apartment turnover contractors smart locks -site:alibaba.com -site:amazon.com -site:ebay.com -site:aliexpress.com -site:walmart.com -site:etsy.com -site:made-in-china.com -site:dhgate.com",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 32
+      },
+      {
+        "key": "apartment website company",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 53
+      },
+      {
+        "key": "arbeni management co inc",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 38.75
+      },
+      {
+        "key": "astm e330 bronx",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 56
+      },
+      {
+        "key": "average cap rate yonkers commercial real estate",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 12.8
+      },
+      {
+        "key": "bad faith eviction",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 45
+      },
+      {
+        "key": "bajraktari management corporation",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 51
+      }
+    ],
+    "topByImpressions": [
+      {
+        "key": "yonkers multifamily cap rates",
+        "clicks": 0,
+        "impressions": 84,
+        "ctr": 0,
+        "position": 13.452380952380953
+      },
+      {
+        "key": "property management in the bronx",
+        "clicks": 0,
+        "impressions": 61,
+        "ctr": 0,
+        "position": 14.557377049180328
+      },
+      {
+        "key": "bronx property management",
+        "clicks": 0,
+        "impressions": 49,
+        "ctr": 0,
+        "position": 19.918367346938776
+      },
+      {
+        "key": "yonkers office cap rates",
+        "clicks": 0,
+        "impressions": 47,
+        "ctr": 0,
+        "position": 14.617021276595745
+      },
+      {
+        "key": "property management bronx ny",
+        "clicks": 2,
+        "impressions": 43,
+        "ctr": 0.046511627906976744,
+        "position": 17.046511627906977
+      },
+      {
+        "key": "commission-based listing vs annual subscription: which is cheaper for a home rented 12 weeks a year?",
+        "clicks": 0,
+        "impressions": 38,
+        "ctr": 0,
+        "position": 9.631578947368421
+      },
+      {
+        "key": "property management companies bronx ny",
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 16.264705882352942
+      },
+      {
+        "key": "property management companies bronx",
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 14.84375
+      },
+      {
+        "key": "bronx property management companies",
+        "clicks": 0,
+        "impressions": 29,
+        "ctr": 0,
+        "position": 12.89655172413793
+      },
+      {
+        "key": "property management in bronx",
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 20
+      },
+      {
+        "key": "property management bronx",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 11.791666666666666
+      },
+      {
+        "key": "yonkers vs bronx",
+        "clicks": 1,
+        "impressions": 21,
+        "ctr": 0.047619047619047616,
+        "position": 9.904761904761905
+      },
+      {
+        "key": "division property management",
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 52.473684210526315
+      },
+      {
+        "key": "6 figure landlord",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 21.125
+      },
+      {
+        "key": "53 west 174th st bronx ny 10453 eviction cases",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 22.933333333333334
+      },
+      {
+        "key": "good cause eviction",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 45.142857142857146
+      },
+      {
+        "key": "rudd realty nyc",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 66
+      },
+      {
+        "key": "good cause eviction nyc",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 33.9
+      },
+      {
+        "key": "bronx landlord disputes",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 29.666666666666668
+      },
+      {
+        "key": "apartment management companies in the bronx",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 17.5
+      },
+      {
+        "key": "bronx roof inspection",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 11.375
+      },
+      {
+        "key": "apartment management in the bronx",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 19.714285714285715
+      },
+      {
+        "key": "leardon boiler works",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 34.285714285714285
+      },
+      {
+        "key": "property management services bronx ny",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 20.285714285714285
+      },
+      {
+        "key": "yonkers heating",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 13.857142857142858
+      }
+    ],
+    "queryMix": [
+      {
+        "key": "address",
+        "label": "Building / address lookups",
+        "queries": 8,
+        "clicks": 0,
+        "impressions": 43,
+        "position": 24.95
+      },
+      {
+        "key": "branded",
+        "label": "Brand searches",
+        "queries": 0,
+        "clicks": 0,
+        "impressions": 0,
+        "position": null
+      },
+      {
+        "key": "commercial",
+        "label": "Property-management intent",
+        "queries": 67,
+        "clicks": 3,
+        "impressions": 417,
+        "position": 18.47
+      },
+      {
+        "key": "other",
+        "label": "Everything else",
+        "queries": 145,
+        "clicks": 2,
+        "impressions": 492,
+        "position": 24.38
+      }
+    ],
+    "topPages": [
+      {
+        "key": "http://doryangel.com/",
+        "clicks": 23,
+        "impressions": 517,
+        "ctr": 0.04448742746615087,
+        "position": 5.845261121856867
+      },
+      {
+        "key": "https://www.doryangel.com/",
+        "clicks": 8,
+        "impressions": 772,
+        "ctr": 0.010362694300518135,
+        "position": 19.686528497409327
+      },
+      {
+        "key": "https://www.doryangel.com/blog/nyc-housing-court-and-the-eviction-process-explained-for-lan/",
+        "clicks": 3,
+        "impressions": 228,
+        "ctr": 0.013157894736842105,
+        "position": 23.37719298245614
+      },
+      {
+        "key": "https://www.doryangel.com/blog/yonkers-vs-bronx-which-is-the-better-rental-investment-in-20/",
+        "clicks": 3,
+        "impressions": 326,
+        "ctr": 0.009202453987730062,
+        "position": 9.978527607361963
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-manhattan-why-your-rent-to-value-ratio-could-be-40/",
+        "clicks": 2,
+        "impressions": 79,
+        "ctr": 0.02531645569620253,
+        "position": 8.012658227848101
+      },
+      {
+        "key": "https://www.doryangel.com/blog/rent-control-tenant-screening-rules-bronx-landlords/",
+        "clicks": 2,
+        "impressions": 33,
+        "ctr": 0.06060606060606061,
+        "position": 19.03030303030303
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-rental-investment-roi-2026/",
+        "clicks": 1,
+        "impressions": 89,
+        "ctr": 0.011235955056179775,
+        "position": 6.640449438202247
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-mount-vernon-which-landlords-actually-spend-less-on/",
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 0.2,
+        "position": 10.8
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-mount-vernon-which-landlords-pay-less-for-windows-w/",
+        "clicks": 1,
+        "impressions": 7,
+        "ctr": 0.14285714285714285,
+        "position": 4.428571428571429
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-yonkers-which-landlords-actually-collect-more-rent/",
+        "clicks": 1,
+        "impressions": 30,
+        "ctr": 0.03333333333333333,
+        "position": 12.3
+      },
+      {
+        "key": "https://www.doryangel.com/blog/why-bronx-landlords-miss-building-problems-until-too-late/",
+        "clicks": 1,
+        "impressions": 5,
+        "ctr": 0.2,
+        "position": 22.4
+      },
+      {
+        "key": "https://www.doryangel.com/blog/why-your-bronx-rentals-pipes-freeze-before-january-and-what/",
+        "clicks": 1,
+        "impressions": 8,
+        "ctr": 0.125,
+        "position": 25
+      },
+      {
+        "key": "https://www.doryangel.com/blog/your-bronx-buildings-tenant-screening-vs-mount-vernon-which/",
+        "clicks": 1,
+        "impressions": 52,
+        "ctr": 0.019230769230769232,
+        "position": 10.365384615384615
+      },
+      {
+        "key": "https://www.doryangel.com/broker-partner.html",
+        "clicks": 1,
+        "impressions": 52,
+        "ctr": 0.019230769230769232,
+        "position": 7.423076923076923
+      },
+      {
+        "key": "https://www.doryangel.com/guides/bronx-landlord-compliance/",
+        "clicks": 1,
+        "impressions": 54,
+        "ctr": 0.018518518518518517,
+        "position": 23.11111111111111
+      },
+      {
+        "key": "https://www.doryangel.com/tools/compliance-calendar/",
+        "clicks": 1,
+        "impressions": 45,
+        "ctr": 0.022222222222222223,
+        "position": 7.266666666666667
+      },
+      {
+        "key": "https://doryangel.com/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "key": "https://www.doryangel.com/#about",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 5.571428571428571
+      },
+      {
+        "key": "https://www.doryangel.com/#blog",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8.75
+      },
+      {
+        "key": "https://www.doryangel.com/#enroll-preview",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 5.571428571428571
+      },
+      {
+        "key": "https://www.doryangel.com/#faq",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8.75
+      },
+      {
+        "key": "https://www.doryangel.com/#pricing",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 5.571428571428571
+      },
+      {
+        "key": "https://www.doryangel.com/#services",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 5.571428571428571
+      },
+      {
+        "key": "https://www.doryangel.com/#testimonials",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8.75
+      },
+      {
+        "key": "https://www.doryangel.com/?utm_campaign=gbp",
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 3.272727272727273
+      }
+    ],
+    "topPagesByImpressions": [
+      {
+        "key": "https://www.doryangel.com/",
+        "clicks": 8,
+        "impressions": 772,
+        "ctr": 0.010362694300518135,
+        "position": 19.686528497409327
+      },
+      {
+        "key": "http://doryangel.com/",
+        "clicks": 23,
+        "impressions": 517,
+        "ctr": 0.04448742746615087,
+        "position": 5.845261121856867
+      },
+      {
+        "key": "https://www.doryangel.com/blog/yonkers-vs-bronx-which-is-the-better-rental-investment-in-20/",
+        "clicks": 3,
+        "impressions": 326,
+        "ctr": 0.009202453987730062,
+        "position": 9.978527607361963
+      },
+      {
+        "key": "https://www.doryangel.com/blog/nyc-housing-court-and-the-eviction-process-explained-for-lan/",
+        "clicks": 3,
+        "impressions": 228,
+        "ctr": 0.013157894736842105,
+        "position": 23.37719298245614
+      },
+      {
+        "key": "https://www.doryangel.com/faq/",
+        "clicks": 0,
+        "impressions": 105,
+        "ctr": 0,
+        "position": 7.780952380952381
+      },
+      {
+        "key": "https://www.doryangel.com/blog/flat-fee-property-management-vs-percentage/",
+        "clicks": 0,
+        "impressions": 95,
+        "ctr": 0,
+        "position": 7.568421052631579
+      },
+      {
+        "key": "https://www.doryangel.com/flat-fee-vs-commission/",
+        "clicks": 0,
+        "impressions": 95,
+        "ctr": 0,
+        "position": 11.694736842105263
+      },
+      {
+        "key": "https://www.doryangel.com/blog/nyc-rent-stabilization-rules-every-landlord-must-know/",
+        "clicks": 0,
+        "impressions": 94,
+        "ctr": 0,
+        "position": 17.9468085106383
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-rental-investment-roi-2026/",
+        "clicks": 1,
+        "impressions": 89,
+        "ctr": 0.011235955056179775,
+        "position": 6.640449438202247
+      },
+      {
+        "key": "https://www.doryangel.com/blog/good-cause-eviction-nyc-landlord-guide/",
+        "clicks": 0,
+        "impressions": 82,
+        "ctr": 0,
+        "position": 36.01219512195122
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-manhattan-why-your-rent-to-value-ratio-could-be-40/",
+        "clicks": 2,
+        "impressions": 79,
+        "ctr": 0.02531645569620253,
+        "position": 8.012658227848101
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-yonkers-which-landlords-actually-keep-tenants-throu/",
+        "clicks": 0,
+        "impressions": 64,
+        "ctr": 0,
+        "position": 9.359375
+      },
+      {
+        "key": "https://www.doryangel.com/blog/tenant-screening-bronx-landlord-guide/",
+        "clicks": 0,
+        "impressions": 60,
+        "ctr": 0,
+        "position": 12.45
+      },
+      {
+        "key": "https://www.doryangel.com/guides/bronx-landlord-compliance/",
+        "clicks": 1,
+        "impressions": 54,
+        "ctr": 0.018518518518518517,
+        "position": 23.11111111111111
+      },
+      {
+        "key": "https://www.doryangel.com/blog/your-bronx-buildings-tenant-screening-vs-mount-vernon-which/",
+        "clicks": 1,
+        "impressions": 52,
+        "ctr": 0.019230769230769232,
+        "position": 10.365384615384615
+      },
+      {
+        "key": "https://www.doryangel.com/broker-partner.html",
+        "clicks": 1,
+        "impressions": 52,
+        "ctr": 0.019230769230769232,
+        "position": 7.423076923076923
+      },
+      {
+        "key": "https://www.doryangel.com/blog/why-are-brooklyn-landlords-facing-higher-insurance-costs-in-/",
+        "clicks": 0,
+        "impressions": 52,
+        "ctr": 0,
+        "position": 11.01923076923077
+      },
+      {
+        "key": "https://www.doryangel.com/tools/compliance-calendar/",
+        "clicks": 1,
+        "impressions": 45,
+        "ctr": 0.022222222222222223,
+        "position": 7.266666666666667
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-yonkers-which-landlords-actually-collect-rent-on-ti/",
+        "clicks": 0,
+        "impressions": 38,
+        "ctr": 0,
+        "position": 12.131578947368421
+      },
+      {
+        "key": "https://www.doryangel.com/blog/what-bronx-landlords-need-to-know-about-property-taxes-2026/",
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 13.470588235294118
+      },
+      {
+        "key": "https://www.doryangel.com/blog/rent-control-tenant-screening-rules-bronx-landlords/",
+        "clicks": 2,
+        "impressions": 33,
+        "ctr": 0.06060606060606061,
+        "position": 19.03030303030303
+      },
+      {
+        "key": "https://www.doryangel.com/blog/5-summer-pest-control-mistakes-costing-bronx-landlords-thous/",
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 13.030303030303031
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-yonkers-which-landlords-actually-collect-more-rent/",
+        "clicks": 1,
+        "impressions": 30,
+        "ctr": 0.03333333333333333,
+        "position": 12.3
+      },
+      {
+        "key": "https://www.doryangel.com/blog/bronx-vs-new-rochelle-what-does-fall-tenant-screening-actual/",
+        "clicks": 0,
+        "impressions": 28,
+        "ctr": 0,
+        "position": 8.285714285714285
+      },
+      {
+        "key": "https://www.doryangel.com/blog/nyc-local-law-compliance-guide-2026/",
+        "clicks": 0,
+        "impressions": 27,
+        "ctr": 0,
+        "position": 17.59259259259259
+      }
+    ],
+    "hosts": [
+      {
+        "key": "www",
+        "label": "www.doryangel.com",
+        "pages": 138,
+        "clicks": 28,
+        "impressions": 3545,
+        "position": 14.495909732016925
+      },
+      {
+        "key": "apex",
+        "label": "doryangel.com",
+        "pages": 2,
+        "clicks": 23,
+        "impressions": 518,
+        "position": 5.835907335907336
+      },
+      {
+        "key": "beta",
+        "label": "beta.doryangel.com",
+        "pages": 0,
+        "clicks": 0,
+        "impressions": 0,
+        "position": null
+      }
+    ],
+    "hostQueries": [
+      {
+        "query": "property management in the bronx",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 33,
+            "position": 2.03
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 28,
+            "position": 29.32
+          }
+        }
+      },
+      {
+        "query": "bronx property management",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 2,
+            "position": 3.5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 47,
+            "position": 20.62
+          }
+        }
+      },
+      {
+        "query": "property management bronx ny",
+        "hosts": {
+          "apex": {
+            "clicks": 2,
+            "impressions": 11,
+            "position": 4.45
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 34,
+            "position": 20.18
+          }
+        }
+      },
+      {
+        "query": "property management companies bronx ny",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 2,
+            "position": 2.5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 33,
+            "position": 16.73
+          }
+        }
+      },
+      {
+        "query": "property management companies bronx",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 4,
+            "position": 1.5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 28,
+            "position": 16.75
+          }
+        }
+      },
+      {
+        "query": "bronx property management companies",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 3.5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 21,
+            "position": 16.48
+          }
+        }
+      },
+      {
+        "query": "property management in bronx",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 24,
+            "position": 20.63
+          }
+        }
+      },
+      {
+        "query": "property management bronx",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 9,
+            "position": 2.33
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 15,
+            "position": 17.47
+          }
+        }
+      },
+      {
+        "query": "property management",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 4,
+            "position": 7.5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 12
+          }
+        }
+      },
+      {
+        "query": "management near me",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 1
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 6,
+            "position": 37.67
+          }
+        }
+      },
+      {
+        "query": "rental pro management",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 8
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 4,
+            "position": 40.75
+          }
+        }
+      },
+      {
+        "query": "yes",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 4,
+            "position": 3.5
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 2
+          }
+        }
+      },
+      {
+        "query": "3425 kingsbridge ave management office",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 1
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 2,
+            "position": 1
+          }
+        }
+      },
+      {
+        "query": "property managements near me",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 2,
+            "position": 1
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 7
+          }
+        }
+      },
+      {
+        "query": "bronx apartment management companies",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 1
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 1
+          }
+        }
+      },
+      {
+        "query": "low fee property manager",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 1
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 1
+          }
+        }
+      },
+      {
+        "query": "who offers affordable property management services in my area?",
+        "hosts": {
+          "apex": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 3
+          },
+          "www": {
+            "clicks": 0,
+            "impressions": 1,
+            "position": 8
+          }
+        }
+      },
+      {
+        "query": "flat fee property management",
+        "hosts": {
+          "www": {
+            "clicks": 0,
+            "impressions": 2,
+            "position": 29.5
+          }
+        }
+      }
+    ],
+    "bronx": {
+      "windows": {
+        "month": {
+          "from": "2026-11-25",
+          "to": "2026-12-22"
+        },
+        "week": {
+          "from": "2026-12-16",
+          "to": "2026-12-22"
+        },
+        "prevWeek": {
+          "from": "2026-12-09",
+          "to": "2026-12-15"
+        }
+      },
+      "queries": [
+        "apartment management companies in the bronx",
+        "apartment management in the bronx",
+        "bronx apartment management companies",
+        "bronx property management",
+        "bronx property management companies",
+        "property management bronx",
+        "property management bronx ny",
+        "property management companies bronx",
+        "property management companies bronx ny",
+        "property management companies in the bronx",
+        "property management in bronx",
+        "property management in the bronx",
+        "property management services bronx ny"
+      ],
+      "month": {
+        "profile": {
+          "clicks": 2,
+          "impressions": 71,
+          "position": 2.66
+        },
+        "site": {
+          "clicks": 0,
+          "impressions": 258,
+          "position": 19.73
+        },
+        "other": {
+          "clicks": 0,
+          "impressions": 0,
+          "position": null
+        }
+      },
+      "week": {
+        "profile": {
+          "clicks": 1,
+          "impressions": 25,
+          "position": 3.16
+        },
+        "site": {
+          "clicks": 0,
+          "impressions": 73,
+          "position": 17.49
+        },
+        "other": {
+          "clicks": 0,
+          "impressions": 0,
+          "position": null
+        }
+      },
+      "prevWeek": {
+        "profile": {
+          "clicks": 0,
+          "impressions": 15,
+          "position": 1.93
+        },
+        "site": {
+          "clicks": 0,
+          "impressions": 54,
+          "position": 19.2
+        },
+        "other": {
+          "clicks": 0,
+          "impressions": 0,
+          "position": null
+        }
+      },
+      "fixed": [
+        {
+          "query": "bronx property management",
+          "month": {
+            "clicks": 0,
+            "impressions": 49,
+            "position": 19.92
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 19.25
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 13,
+            "position": 17.54
+          }
+        },
+        {
+          "query": "property management bronx",
+          "month": {
+            "clicks": 0,
+            "impressions": 24,
+            "position": 11.79
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 17
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 2,
+            "position": 1
+          }
+        },
+        {
+          "query": "property management bronx ny",
+          "month": {
+            "clicks": 2,
+            "impressions": 43,
+            "position": 17.05
+          },
+          "week": {
+            "clicks": 1,
+            "impressions": 15,
+            "position": 14.53
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 9,
+            "position": 19.56
+          }
+        },
+        {
+          "query": "bronx property management companies",
+          "month": {
+            "clicks": 0,
+            "impressions": 29,
+            "position": 12.9
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 9,
+            "position": 12.33
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 12.5
+          }
+        },
+        {
+          "query": "property management companies bronx",
+          "month": {
+            "clicks": 0,
+            "impressions": 32,
+            "position": 14.84
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 5,
+            "position": 17.2
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 7,
+            "position": 17.43
+          }
+        },
+        {
+          "query": "property management in bronx",
+          "month": {
+            "clicks": 0,
+            "impressions": 25,
+            "position": 20
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 20
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 3,
+            "position": 21
+          }
+        },
+        {
+          "query": "property management in the bronx",
+          "month": {
+            "clicks": 0,
+            "impressions": 61,
+            "position": 14.56
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 17,
+            "position": 4.06
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 14,
+            "position": 12
+          }
+        },
+        {
+          "query": "property management companies bronx ny",
+          "month": {
+            "clicks": 0,
+            "impressions": 34,
+            "position": 16.26
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 14,
+            "position": 15.07
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 8,
+            "position": 13.75
+          }
+        },
+        {
+          "query": "bronx property manager",
+          "month": {
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          }
+        },
+        {
+          "query": "property management company bronx",
+          "month": {
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          },
+          "week": {
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          },
+          "prevWeek": {
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          }
+        }
+      ]
+    }
   }
 ]
