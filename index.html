@@ -1879,6 +1879,59 @@ footer {
 }
 .tool-tag-soon { color: #6B7280 !important; background: #F3F4F6 !important; }
 
+
+/* DAWEB-23A: featured compliance report preview, scoped to the homepage card. */
+#tools .compliance-feature {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+  grid-template-areas: "intro visual" "details visual" "action visual";
+  align-items: start; gap: 22px 34px; padding: 34px;
+  background: linear-gradient(135deg,#fff 50%,#F2F6FC 100%);
+  border: 1.5px solid #B7CBE8; border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(13,31,92,.09);
+}
+#tools .compliance-feature .cf-intro { grid-area: intro; min-width:0; }
+#tools .compliance-feature .cf-intro h3 { font-size: clamp(24px,2.6vw,32px); letter-spacing:-.025em; margin:10px 0 8px; }
+#tools .compliance-feature .cf-intro p { font-size:15px; line-height:1.6; }
+#tools .compliance-feature .cf-intro p strong { color:var(--navy); }
+#tools .compliance-feature .cf-details { grid-area: details; min-width:0; }
+#tools .compliance-feature .cf-sample { font-size:12px; color:#475569; font-weight:700; letter-spacing:.035em; margin-bottom:9px; }
+#tools .compliance-feature .cf-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:13px 4px; border:1px solid #D4E0F0; border-radius:10px; background:#F5F8FC; }
+#tools .compliance-feature .cf-stat { display:flex; flex-direction:column; padding:0 8px; gap:4px; min-width:0; }
+#tools .compliance-feature .cf-stat + .cf-stat { border-left:1px solid #D4E0F0; }
+#tools .compliance-feature .cf-value { font-size:clamp(22px,2.5vw,29px); line-height:1.12; color:var(--navy); font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#tools .compliance-feature .cf-stat:nth-child(2) .cf-value { color:#A12627; }
+#tools .compliance-feature .cf-unit { font-size:12px; color:#435268; line-height:1.35; overflow-wrap:anywhere; }
+#tools .compliance-feature .cf-findings { list-style:none; margin:14px 0 0; padding:0; }
+#tools .compliance-feature .cf-findings li { display:grid; grid-template-columns:8px minmax(0,1fr) auto; gap:9px; align-items:center; padding:10px 0; border-bottom:1px solid #E5EAF3; }
+#tools .compliance-feature .cf-dot { width:7px; height:7px; border-radius:50%; background:#B23435; }
+#tools .compliance-feature .cf-issue { font-size:14px; font-weight:650; color:var(--navy); line-height:1.35; }
+#tools .compliance-feature .cf-location { display:block; font-size:11px; font-weight:500; color:#526279; margin-top:3px; }
+#tools .compliance-feature .cf-priority { font-size:11px; color:#A12627; font-weight:700; white-space:nowrap; }
+#tools .compliance-feature .cf-visual { grid-area:visual; min-width:0; margin:0; align-self:stretch; display:flex; flex-direction:column; justify-content:center; gap:12px; padding:16px; border-radius:13px; background:#EFF4FB; border:1px solid #DDE6F3; }
+#tools .compliance-feature .cf-image { display:block; width:100%; height:auto; border-radius:9px; }
+#tools .compliance-feature .cf-visual figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px 14px; font-size:11px; color:#526279; line-height:1.4; }
+#tools .compliance-feature .cf-visual figcaption strong { color:var(--navy); }
+#tools .compliance-feature .cf-action { grid-area:action; min-width:0; }
+#tools .compliance-feature .cf-action .btn-primary { width:fit-content; max-width:100%; min-height:48px; text-decoration:none; justify-content:center; }
+#tools .compliance-feature .cf-action .btn-primary:focus-visible { outline:3px solid #1A5BB5; outline-offset:4px; }
+#tools .compliance-feature .cf-action p { margin-top:9px; font-size:12px; color:#475569; }
+@media (max-width:820px) {
+  #tools .compliance-feature { grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "visual" "details" "action"; gap:18px; padding:24px; }
+  #tools .compliance-feature .cf-visual { width:100%; max-width:560px; justify-self:center; }
+}
+@media (max-width:480px) {
+  #tools .compliance-feature { padding:16px; gap:16px; }
+  #tools .compliance-feature .cf-visual { padding:9px; }
+  #tools .compliance-feature .cf-value { font-size:22px; }
+  #tools .compliance-feature .cf-stat { padding:0 5px; }
+  #tools .compliance-feature .cf-action .btn-primary { width:100%; white-space:normal; text-align:center; }
+}
+@media (max-width:360px) {
+  #tools .compliance-feature .cf-value { font-size:18px; }
+  #tools .compliance-feature .cf-stat { padding:0 3px; }
+}
+
 /* coming-soon card variant */
 .tool-card-soon {
   background: #F8FAFC;
@@ -3953,25 +4006,35 @@ the Google-reviews block, and the toolkit moved below it. Data: 3-4 inquiries/mo
     <!-- FREE TOOLS ROW -->
     <div class="tools-grid">
 
-      <!-- Featured: NYC Compliance Check -->
-      <div class="tool-card" style="border-color:#F0B37A;background:linear-gradient(145deg,#FFFFFF 0%,#FFF8F1 100%);">
-        <div class="tool-card-icon" style="background:#FFF0E2;color:#C6652E;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <!-- Featured: NYC Compliance Check (DAWEB-23A; original sample illustration and report fixture from doryangel-ai-tools d7f74a4) -->
+      <article class="tool-card compliance-feature" id="compliance-feature-card" aria-labelledby="compliance-feature-title">
+        <div class="cf-intro">
+          <span class="tool-tag">Property owner tool</span>
+          <h3 id="compliance-feature-title">NYC Property Compliance Check</h3>
+          <p><strong>See what needs attention — with a 3D view when available.</strong> Search a NYC address to review open HPD, DOB, OATH/ECB, FDNY and sanitation records, identify what needs attention first, and review available balance or tax information.</p>
         </div>
-        <span class="tool-tag" style="background:#FFF0E2;color:#A94E22;">Free · New</span>
-        <h3>NYC Property Compliance Check</h3>
-        <p>Check any NYC property by address. See how many HPD, DOB, OATH/ECB, FDNY and sanitation records are open, and how many need attention first.</p>
-        <div class="pm-chips" style="margin-top:-2px;">
-          <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Open records by agency</span>
-          <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Balance or tax owed</span>
-          <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No sign-up</span>
+        <figure class="cf-visual">
+          <img class="cf-image" src="/assets/compliance-building-3d.webp" width="960" height="800" loading="lazy" decoding="async" alt="Illustrated sample apartment building with a red highlighted third floor and building dimensions.">
+          <figcaption><strong>Fictional building · 3D illustration</strong><span>50 × 82 ft · 54 ft high</span></figcaption>
+        </figure>
+        <div class="cf-details">
+          <div class="cf-sample">Sample report · Fictional data</div>
+          <div class="cf-stats" aria-label="Sample report summary">
+            <div class="cf-stat"><span class="cf-value">6</span><span class="cf-unit">Open records</span></div>
+            <div class="cf-stat"><span class="cf-value">4</span><span class="cf-unit">Need attention first</span></div>
+            <div class="cf-stat"><span class="cf-value">$1,250</span><span class="cf-unit">OATH/ECB balance</span></div>
+          </div>
+          <ul class="cf-findings" aria-label="Selected sample report findings">
+            <li><span class="cf-dot" aria-hidden="true"></span><div class="cf-issue">No hot water<span class="cf-location">HPD · Floor 3</span></div><span class="cf-priority">Act now</span></li>
+            <li><span class="cf-dot" aria-hidden="true"></span><div class="cf-issue">Missing CO detector<span class="cf-location">HPD · Floor 4</span></div><span class="cf-priority">Act now</span></li>
+            <li><span class="cf-dot" aria-hidden="true"></span><div class="cf-issue">Loose facade brick<span class="cf-location">DOB NOW · Facade</span></div><span class="cf-priority">Act now</span></li>
+          </ul>
         </div>
-        <a class="btn-primary" href="https://doryangel-nyc-compliance.vercel.app/tools/compliance-check" style="margin-top:auto;width:fit-content;background:#C6652E;color:#fff;text-decoration:none;">Check my property &rarr;</a>
-        <div class="tool-trust-meta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          DoryAngel · Serving New York property owners since 2010
+        <div class="cf-action">
+          <a class="btn-primary" id="compliance-feature-cta" href="https://doryangel-nyc-compliance.vercel.app/tools/compliance-check">Check my property for free &rarr;</a>
+          <p>Free overview · No sign-up required.</p>
         </div>
-      </div>
+      </article>
 
       <!-- Card 1: Compliance Calendar -->
       <div class="tool-card">
@@ -5928,6 +5991,7 @@ document.addEventListener('click', function (e) {
   var href = a.getAttribute('href') || '', name = null, label = '';
   /* phone_click (and whatsapp_click) are sent by /lead-source.js on every page. */
   if (href.indexOf('cal.com/') !== -1) { name = 'booking_click'; label = 'cal_com'; }
+  else if (a.id === 'compliance-feature-cta') { name = 'tool_outbound'; label = 'compliance_check_feature'; }
   else if (a.id === 'pmPaypalLink') { name = 'pl_checkout_click'; label = 'paypal'; }
   else if (a.id === 'pmConfirmBtn') { name = 'pl_payment_confirm_click'; label = 'i_have_paid'; }
   else if (href.indexOf('property-dashboard.xlsx') !== -1) { name = 'pl_download'; label = 'xlsx'; }
