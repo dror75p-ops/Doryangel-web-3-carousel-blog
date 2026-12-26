@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "events": [
     {
       "date": "2026-04-25",
@@ -3456,6 +3456,11 @@
       "date": "2026-12-24",
       "kind": "site",
       "subject": "Blog pages: add the site logo and menu (#404)"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "site",
+      "subject": "DAWEB-20: 2027 compliance calendar annual notices and boiler applicability (#407)"
     }
   ]
 }
