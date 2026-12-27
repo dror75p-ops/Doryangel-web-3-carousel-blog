@@ -10,6 +10,11 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **FAQ page: new search title and description, and a link to every question** (2026-12-27, branch `claude/faq-title-meta-anchors-7skfuv`, ARLO-2026-12-20-03, owner approved the build). Supersedes "FAQ left alone on purpose" in the 2026-12-22 entry below.
+  - Each `.faq-item` has a fixed `id` (`/faq/#hidden-fees`). **Do not rename these ids once they are shared.** Arriving with a hash opens that answer. Answer text, prices and the FAQPage JSON-LD did not change.
+  - **A cheap test, not a proven fix.** Search Console 2026-11-27 to 12-24: 102 impressions, position 7.2, 0 clicks, and only 1 impression with a visible query. Since July most visible queries were "trackmybuilding.nyc", another site's name.
+  - **Arlo does not measure this one by itself:** it did not go through `queue-approved-post.js` (that id is refused there), so it is not in `experiments.json`. Compare clicks by hand 28 days after the merge.
+
 - **Blog pages have the site logo and menu** (2026-12-23, branch `claude/project-thread-e0on62`, owner approved the step). One shared header for all posts and the `/blog/` archive: `scripts/lib/blog-header.js` (CSS, HTML, drawer script). Edit it there and run `node scripts/build-blog.js`; never in `blog/`. New posts get it automatically. Its links are root-relative. The button still goes to the booking page, as before. "All articles" moved from the top bar to just above the post title. Must fit at 320px.
 
 - **Two real Bronx photos on the homepage** (2026-12-24, branch `claude/project-thread-e0on62`). Owner's rule: never use photos showing the owner. No usable photos of our office or buildings were found in Drive or the old Wix library.
