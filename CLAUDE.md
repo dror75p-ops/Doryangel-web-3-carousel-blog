@@ -10,6 +10,8 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Compliance Check card shows a zoning picture** (2026-12-27, branch `claude/project-thread-9uc3zd`; owner approved publishing the same day, after seeing the preview). Package from `doryangel-ai-tools` commit `fcbd507`. The picture is the tool's own drawing of a real building: **never show its address**, and keep "not a right to build" and "Not available for every lot" under it. The free check does show zoning (live tool commit `ea2c0bb`).
+
 - **FAQ page: new search title and description, and a link to every question** (2026-12-27, branch `claude/faq-title-meta-anchors-7skfuv`, ARLO-2026-12-20-03, owner approved the build). Supersedes "FAQ left alone on purpose" in the 2026-12-22 entry below.
   - Each `.faq-item` has a fixed `id` (`/faq/#hidden-fees`). **Do not rename these ids once they are shared.** Arriving with a hash opens that answer. Answer text, prices and the FAQPage JSON-LD did not change.
   - **A cheap test, not a proven fix.** Search Console 2026-11-27 to 12-24: 102 impressions, position 7.2, 0 clicks, and only 1 impression with a visible query. Since July most visible queries were "trackmybuilding.nyc", another site's name.

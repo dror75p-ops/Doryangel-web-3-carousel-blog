@@ -1877,6 +1877,10 @@ footer {
   padding: 3px 10px; border-radius: 100px;
   width: fit-content;
 }
+.cc-zone { margin: 0; }
+.cc-zone img { width: 100%; height: 210px; object-fit: cover; display: block; border-radius: 10px; }
+.cc-zone figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: #5F6E80; }
+@media (max-width: 600px) { .cc-zone img { height: auto; aspect-ratio: 330 / 250; } }
 .tool-tag-soon { color: #6B7280 !important; background: #F3F4F6 !important; }
 
 /* coming-soon card variant */
@@ -3955,12 +3959,16 @@ the Google-reviews block, and the toolkit moved below it. Data: 3-4 inquiries/mo
 
       <!-- Featured: NYC Compliance Check -->
       <div class="tool-card" style="border-color:#F0B37A;background:linear-gradient(145deg,#FFFFFF 0%,#FFF8F1 100%);">
-        <div class="tool-card-icon" style="background:#FFF0E2;color:#C6652E;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </div>
+        <figure class="cc-zone">
+          <picture>
+            <source media="(max-width: 600px)" srcset="/assets/compliance-zoning-phone.webp" width="660" height="500">
+            <img src="/assets/compliance-zoning-wide.webp" width="1064" height="420" loading="lazy" decoding="async" alt="A three-story Bronx building in 3D, 38 ft high today, with a blue block above the roof: about 2,530 sq ft may fit under a 60 ft height.">
+          </picture>
+          <figcaption>Example: a 3-story Bronx building. An estimate from city records, not a right to build. Not available for every lot.</figcaption>
+        </figure>
         <span class="tool-tag" style="background:#FFF0E2;color:#A94E22;">Free · New</span>
         <h3>NYC Property Compliance Check</h3>
-        <p>Check any NYC property by address. See how many HPD, DOB, OATH/ECB, FDNY and sanitation records are open, and how many need attention first.</p>
+        <p>Check any NYC property by address. See what is open at HPD, DOB, OATH/ECB, FDNY and sanitation, and whether zoning may leave room to build.</p>
         <div class="pm-chips" style="margin-top:-2px;">
           <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Open records by agency</span>
           <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Balance or tax owed</span>
