@@ -231,7 +231,9 @@ check('a genuinely new topic is not flagged',
   findDuplicate(posts, { slug: 'bronx-elevator-inspection-costs-for-six-unit-walkups', title: 'What Does an Elevator Modernization Quote Actually Include in the Bronx?' }) === null);
 
 // Fuzzy matching catches a REWORDING of the same headline...
-const reworded = realPost.title.replace(/\bYour\b/i, 'A').replace(/\?$/, ' — the real numbers?');
+// Needs a title the two replacements really change: the newest post may have neither "Your" nor a closing "?".
+const rewordable = posts.find(p => /\bYour\b/i.test(p.title) && /\?$/.test(p.title));
+const reworded = rewordable.title.replace(/\bYour\b/i, 'A').replace(/\?$/, ' — the real numbers?');
 check('fuzzy match catches a reworded version of a published title',
   findDuplicate(posts, { slug: 'a-fresh-unused-slug-for-this-test', title: reworded })?.kind === 'fuzzy-title');
 

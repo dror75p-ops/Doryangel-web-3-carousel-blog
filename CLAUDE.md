@@ -10,6 +10,8 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Compliance Check links go to `https://compliance.doryangel.com/tools/compliance-check`** (2026-12-29, branch `claude/project-thread-ad8bzu`). Owner chose the address on 2026-12-29. Use it for every new link to the tool; the old `doryangel-nyc-compliance.vercel.app` address only redirects there. Arlo counts the new host as `ai-tools`, not `website`.
+
 - **Compliance Check card shows a zoning picture** (2026-12-27, branch `claude/project-thread-9uc3zd`; owner approved publishing the same day, after seeing the preview). Package from `doryangel-ai-tools` commit `fcbd507`. The picture is the tool's own drawing of a real building: **never show its address**, and keep "not a right to build" and "Not available for every lot" under it. The free check does show zoning (live tool commit `ea2c0bb`).
 
 - **FAQ page: new search title and description, and a link to every question** (2026-12-27, branch `claude/faq-title-meta-anchors-7skfuv`, ARLO-2026-12-20-03, owner approved the build). Supersedes "FAQ left alone on purpose" in the 2026-12-22 entry below.
