@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "events": [
     {
       "date": "2026-04-25",
@@ -3471,6 +3471,21 @@
       "date": "2026-12-27",
       "kind": "seo",
       "subject": "FAQ page: new title and description, link to every question (ARLO-2026-12-20-03) (#409)"
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "post",
+      "subject": "Auto-publish: new blog post 2026-12-28"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "site",
+      "subject": "Point Compliance Check links to compliance.doryangel.com (#412)"
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "site",
+      "subject": "DAWEB-40: replace tools animation with polished DoryAngel brand film"
     }
   ]
 }
