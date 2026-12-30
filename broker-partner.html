@@ -802,6 +802,36 @@ input[type=range]::-moz-range-thumb {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Broker proof: scoped to the new review section. */
+.bp-proof-section { background: #f5f8fb; padding: 50px 0 54px; border-top: 1px solid var(--grey-mid); }
+.bp-proof-heading { text-align: center; margin: 0 auto 28px; max-width: 720px; }
+.bp-proof-heading .section-title { margin-bottom: 6px; }
+.bp-proof-heading .section-sub { max-width: 650px; margin: 0 auto; }
+.bp-proof-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; gap: 22px; max-width: 1050px; margin: 0 auto; }
+.bp-proof-media { min-width: 0; margin: 0; padding: 0; background: #fff; border: 1px solid var(--grey-mid); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.bp-proof-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #10233e; overflow: hidden; }
+.bp-proof-player video { width: 100%; height: 100%; display: block; object-fit: contain; }
+.bp-proof-start { position: absolute; z-index: 2; inset: 0; margin: auto; width: 64px; height: 64px; min-height: 44px; border-radius: 50%; border: 2px solid white; background: rgba(13,30,58,.88); color: white; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 22px #0005; }
+.bp-proof-start[hidden] { display: none; }
+.bp-proof-start svg { width: 24px; height: 24px; fill: currentColor; margin-left: 4px; }
+.bp-proof-start:focus-visible { outline: 3px solid #8cd7ff; outline-offset: 4px; }
+.bp-proof-caption { padding: 12px 16px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.bp-proof-caption strong { color: var(--navy); }
+.bp-proof-caption a { color: #1e5aa8; text-decoration: underline; text-underline-offset: 3px; }
+.bp-proof-reviews { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; min-width: 0; }
+.bp-proof-review { background: #fff; border: 1px solid var(--grey-mid); border-radius: 14px; padding: 16px 19px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.bp-proof-source { font-size: 13px; font-weight: 700; color: var(--navy); }
+.bp-proof-review p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+.bp-proof-review a { margin-top: auto; width: fit-content; font-size: 13px; font-weight: 700; color: #1e5aa8; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.bp-proof-review a:focus-visible { outline: 2px solid #1e5aa8; outline-offset: 3px; }
+@media (max-width: 768px) {
+  .bp-proof-section { padding: 40px 0; }
+  .bp-proof-heading { margin-bottom: 22px; }
+  .bp-proof-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .bp-proof-reviews { grid-template-rows: auto; }
+  .bp-proof-start { width: 52px; height: 52px; }
+}
 </style>
 </head>
 <body>
@@ -897,6 +927,39 @@ input[type=range]::-moz-range-thumb {
         <svg class="bp-pause-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="5" y="3" width="3" height="14" rx="1"/><rect x="12" y="3" width="3" height="14" rx="1"/></svg>
         <svg class="bp-play-icon" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 3L17 10L6 17Z"/></svg>
       </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- Broker reputation preview: original owner-facing video, no changes to the clip. -->
+<section class="bp-proof-section" id="broker-reviews" aria-labelledby="bp-proof-title">
+  <div class="wrap">
+    <div class="bp-proof-heading">
+      <h2 class="section-title" id="bp-proof-title">Proof, not promises.</h2>
+      <p class="section-sub">See how DoryAngel presents its property management experience to owners, and explore what customers say about us.</p>
+    </div>
+    <div class="bp-proof-grid">
+      <figure class="bp-proof-media">
+        <div class="bp-proof-player">
+          <video id="bp-proof-video" muted playsinline preload="none" width="1920" height="1080" poster="assets/broker-proof-poster.jpg" data-src="assets/doryangel-proof-v3-landscape-web.mp4" aria-label="DoryAngel property management reputation and experience video" aria-describedby="bp-proof-caption"></video>
+          <button type="button" id="bp-proof-start" class="bp-proof-start" aria-label="Play DoryAngel reputation video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg></button>
+        </div>
+        <figcaption class="bp-proof-caption" id="bp-proof-caption"><strong>Property management in the Bronx.</strong> 37-second video with on-screen captions. Play, pause or turn on sound using the video controls.<span id="bp-proof-error" role="status" hidden> Video playback is unavailable. <a href="assets/doryangel-proof-v3-landscape-web.mp4">Open video directly</a>.</span></figcaption>
+        <noscript><p class="bp-proof-caption"><a href="assets/doryangel-proof-v3-landscape-web.mp4">Open the reputation video</a></p></noscript>
+      </figure>
+      <div class="bp-proof-reviews">
+        <article class="bp-proof-review">
+          <h3 class="bp-proof-source">IndustryOversight</h3>
+          <p>Customer feedback highlights a professional, responsive team and commitment to both owners and tenants.</p>
+          <a href="https://industryoversight.com/property-managers/bronx-bronx-ny/" target="_blank" rel="noopener noreferrer">View the listing and reviews &rarr;</a>
+        </article>
+        <article class="bp-proof-review">
+          <h3 class="bp-proof-source">Birdeye</h3>
+          <p>Read published reviews for DoryAngel LLC, including reviews collected from Google.</p>
+          <a href="https://reviews.birdeye.com/doryangel-llc-156986688082023" target="_blank" rel="noopener noreferrer">Read published reviews &rarr;</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -1934,6 +1997,64 @@ document.addEventListener('DOMContentLoaded', function() {
     visible = entries.some(function(entry){return entry.isIntersecting;}); sync();
   }, {threshold: 0}).observe(intro);
   sync();
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var video = document.getElementById('bp-proof-video');
+  var start = document.getElementById('bp-proof-start');
+  var errorMessage = document.getElementById('bp-proof-error');
+  if (!video || !start || !errorMessage) return;
+  var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var connection = navigator.connection;
+  var attempted = false, inView = false;
+  function startVideo() {
+    attempted = true;
+    errorMessage.hidden = true;
+    if (!video.getAttribute('src')) video.src = video.getAttribute('data-src');
+    else if (video.error) video.load();
+    video.controls = true;
+    start.hidden = true;
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {
+      if (!video.error) video.controls = true;
+      else { start.hidden = false; errorMessage.hidden = false; }
+    });
+  }
+  function sync() {
+    if (document.hidden || !inView) {
+      if (!video.paused) video.pause();
+      return;
+    }
+    if (!attempted && !(motion && motion.matches) && !(connection && connection.saveData)) {
+      video.muted = true;
+      startVideo();
+    }
+  }
+  video.addEventListener('error', function () { start.hidden = false; errorMessage.hidden = false; });
+  start.addEventListener('click', function () {
+    video.muted = true;
+    startVideo();
+    video.focus();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (!video.paused) video.pause(); }
+    else sync();
+  });
+  if (motion) {
+    var onMotionChange = function () {
+      if (motion.matches && !video.paused) video.pause();
+      else sync();
+    };
+    if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
+    else if (motion.addListener) motion.addListener(onMotionChange);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+    inView = entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= .35; });
+    sync();
+  }, { threshold: [0, .35] }).observe(video);
 })();
 </script>
 </body>
