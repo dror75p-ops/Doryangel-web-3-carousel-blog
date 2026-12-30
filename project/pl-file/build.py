@@ -211,7 +211,7 @@ for i, (l, cats) in enumerate(MAP):
     put(BX, f'C{r}', f'=IF(OR($B$7=0,B{r}=0),"",B{r}/$B$7/$B$8)', 10, True, bg=bg, fmt=USD, h='right', box=True)
     put(BX, f'D{r}', f'=INDEX({"BCDEFGHIJ"[i]}$47:{"BCDEFGHIJ"[i]}$52,$B$53)', bg=bg, fmt=USD, h='right', box=True)
     put(BX, f'E{r}', f'=IF(C{r}="","",C{r}-D{r})', bg=bg, fmt=DIF, h='right', box=True); put(BX, f'F{r}', f'=IF(C{r}="","",C{r}/D{r}-1)', bg=bg, fmt='+0%;-0%;0%', h='right', box=True)
-    put(BX, f'G{r}', f'=IF(C{r}="","No entries",IF(F{r}>0.15,"Higher than average",IF(F{r}<-0.15,"Lower than average","About average")))', bg=bg, h='center', box=True)
+    put(BX, f'G{r}', f'=IF(C{r}="",IF(AND(B{r}>0,$B$7=0),"Add units in Setup","No entries"),IF(F{r}>0.15,"Higher than average",IF(F{r}<-0.15,"Lower than average","About average")))', bg=bg, h='center', box=True)
 for c in 'ABCDEFG': put(BX, f'{c}21', None, 10, True, 'FFFFFFFF', NAVY, h='right', box=True)
 for c, v, f in (('A', 'Total, without the mortgage', None), ('B', '=SUM(B12:B20)', USD), ('C', '=IF($B$7=0,"",B21/$B$7/$B$8)', USD), ('D', '=INDEX(K47:K52,$B$53)', USD), ('E', '=IF(OR(C21="",COUNTIF(G12:G20,"No entries")>0),"",C21-D21)', DIF), ('F', '=IF(E21="","",C21/D21-1)', '+0%;-0%;0%'),
                 ('G', '=IF(COUNTIF(G12:G20,"No entries")>0,"Not all lines filled in",IF(F21="","",IF(F21>0.15,"Higher than average",IF(F21<-0.15,"Lower than average","About average"))))', None)):
@@ -221,7 +221,7 @@ BX['A21'].alignment = Alignment(horizontal='left', vertical='center'); BX['G21']
 hi, lo = dict(font=Font(color='FF9A3412', bold=True), fill=PatternFill(bgColor='FFFFEDD5')), dict(font=Font(color='FF166534', bold=True), fill=PatternFill(bgColor='FFDCFCE7'))
 BX.conditional_formatting.add('G12:G20', FormulaRule(formula=['LEFT($G12,6)="Higher"'], **hi)); BX.conditional_formatting.add('G12:G20', FormulaRule(formula=['LEFT($G12,5)="Lower"'], **lo))
 BX.merge_cells('A23:G23'); BX.row_dimensions[23].height = 34
-put(BX, 'A23', '=IF(SUM(B12:B20)=0,"No expenses yet for this building and year. Add them in Transactions.",IF(COUNTIF(G12:G20,"Higher*")=0,"No line is more than 15% above the Bronx average.",COUNTIF(G12:G20,"Higher*")&IF(COUNTIF(G12:G20,"Higher*")=1," line is"," lines are")&" more than 15% above the Bronx average. "&IF(OR($B$7<11,$B$8<12),"Read it as a rough guide.","The gap is about "&TEXT(SUMIF(G12:G20,"Higher*",E12:E20)*$B$7*12,"$#,##0")&" a year. That is a place to start asking, not money you will surely save.")))', 11, True, NAVY, 'FFEBF3FD', wrap=True)
+put(BX, 'A23', '=IF(SUM(B12:B20)=0,"No expenses yet for this building and year. Add them in Transactions.",IF($B$7=0,"Add the number of units in Setup to see the comparison.",IF(COUNTIF(G12:G20,"Higher*")=0,"No line is more than 15% above the Bronx average.",COUNTIF(G12:G20,"Higher*")&IF(COUNTIF(G12:G20,"Higher*")=1," line is"," lines are")&" more than 15% above the Bronx average. "&IF(OR($B$7<11,$B$8<12),"Read it as a rough guide.","The gap is about "&TEXT(SUMIF(G12:G20,"Higher*",E12:E20)*$B$7*12,"$#,##0")&" a year. That is a place to start asking, not money you will surely save."))))', 11, True, NAVY, 'FFEBF3FD', wrap=True)
 BX.merge_cells('A24:G24'); BX.row_dimensions[24].height = 24
 c = put(BX, 'A24', 'Want to go over these numbers with someone? Talk to DoryAngel: (516) 847-4999, or click here to write to us', 10, True, 'FF1A5BB5')
 c.hyperlink = 'https://www.doryangel.com/?utm_source=pl-spreadsheet&utm_medium=tool&utm_campaign=bronx-comparison#contact'; c.font = Font(name='Arial', size=10, bold=True, color='FF1A5BB5', underline='single')
