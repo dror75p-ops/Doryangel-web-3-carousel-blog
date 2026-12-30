@@ -10,7 +10,13 @@
 
 ### Last changes (as of 2026-12-22)
 
-- **P&L file version 2: fixes and a Bronx comparison sheet** (2026-12-30, branch `claude/project-thread-w56lti`; owner chose "fixes + Bronx comparison", not the Schedule E / RPIE sheets). Built by `project/pl-file/build_v2.py` + `cache_values.py` from the version 1 file; edit the script and rebuild, never the xlsx by hand.
+- **P&L page redesign and file version 3 (day-to-day management)** (2026-12-30, branch `claude/project-thread-w56lti`; owner said the page looked poor and asked for features that help manage the property, mainly income and expenses).
+  - **Page:** one-row header like the blog, hero like the Compliance Check, pictures of the real sheets. The accessibility button is in the header, so UserWay's floating icon is parked; keep both together. After sign-up `body.has-file` hides every other "Get the free file" button.
+  - **File:** four new sheets, Overview, Rent Tracker, Bills and Budget (`project/pl-file/manage.py`, run by `build.py`). **Money is typed once, in Transactions**; the new sheets only read it. Rent rows need the unit (column J); Check is now column K, and G to I are hidden helpers.
+  - **To change the file:** edit the scripts, run `build.py`, `cache_values.py`, then `shots.py` (it makes the pictures on the page), and commit all of it. Picture sizes are written in the page HTML.
+  - The page says "Excel file" only. Do not claim Numbers or Google Sheets until someone has opened it there.
+
+- **P&L file version 2: fixes and a Bronx comparison sheet** (2026-12-30, branch `claude/project-thread-w56lti`; owner chose "fixes + Bronx comparison", not the Schedule E / RPIE sheets). Built by `project/pl-file/build.py` + `cache_values.py` from the version 1 file; edit the script and rebuild, never the xlsx by hand.
   - **Bronx averages:** NYC Rent Guidelines Board, 2026 Income and Expense Study, Appendix 1 and 2 (2024 costs, owner-reported, 11+ units with a stabilized unit). Update when the 2027 study is out (usually spring). Never drop the source or the "rough guide" warning for small buildings. The dollar gap is hidden for buildings under 11 units.
   - **Mortgage principal and capital improvements are not expenses:** they have their own type, "Principal/Capital", and show only under "Cash left in your pocket". Do not fold them back into expenses.
   - **Work order costs are not added automatically** (that would count them twice); the sheet flags a cost whose WO number is not in Transactions. Sample properties are invented; never put real addresses there. IRS mileage rates are a table by date in Setup: add the new rate each January.
