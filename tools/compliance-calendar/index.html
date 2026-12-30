@@ -1049,17 +1049,11 @@ footer a:hover { text-decoration: underline; }
 
       <!-- Social proof strip -->
       <div class="social-proof">
-        <div class="sp-stat"><span class="sp-num">340+</span><span class="sp-lbl">Bronx landlords enrolled</span></div>
+        <div class="sp-stat"><span class="sp-num">12</span><span class="sp-lbl">Months covered, free</span></div>
         <div class="sp-div"></div>
         <div class="sp-stat"><span class="sp-num">2–50</span><span class="sp-lbl">Units per owner</span></div>
         <div class="sp-div"></div>
         <div class="sp-stat"><span class="sp-num">Real</span><span class="sp-lbl">HPD violation data</span></div>
-      </div>
-
-      <!-- Penalty Counter (Gamification D) -->
-      <div class="penalty-counter">
-        <div class="pc-num" id="penalty-num">$0</div>
-        <div class="pc-label"><strong>In avoidable HPD fines</strong> paid by Bronx landlords last year — most from missed deadlines.</div>
       </div>
 
       <!-- Stat chips -->
@@ -1068,10 +1062,9 @@ footer a:hover { text-decoration: underline; }
         <div class="stat-chip"><div class="sn"><span data-legal-task-count>17</span></div><div class="sl">Legal / compliance</div></div>
         <div class="stat-chip"><div class="sn">12</div><div class="sl">Months</div></div>
         <div class="stat-chip promo">
-          <div class="promo-badge">Promo</div>
-          <div class="promo-was">$49/yr</div>
-          <div class="promo-free">FREE</div>
-          <div class="promo-sl">Today Only</div>
+          <div class="promo-badge">Free</div>
+          <div class="promo-free">$0</div>
+          <div class="promo-sl">No card</div>
         </div>
       </div>
     </div>
@@ -1095,11 +1088,6 @@ footer a:hover { text-decoration: underline; }
       </div>
 
       <div id="form-state">
-        <!-- Testimonial -->
-        <div class="form-testimonial">
-          <div class="ft-quote">&ldquo;I used to get HPD violations every winter. Since using this calendar I haven&rsquo;t had a single one.&rdquo;</div>
-          <div class="ft-attr">— M. Rivera, 12-unit building, South Bronx</div>
-        </div>
         <div class="fc-title">Get My Free Calendar Now</div>
         <div class="fc-sub">Takes 20 seconds. No credit card. Cancel any time.</div>
         <div class="field">
@@ -1850,20 +1838,6 @@ if(stickyCta){
   if(formCard) stickyObs.observe(formCard);
 }
 
-// ── Penalty counter (Gamification D) ──
-function animatePenalty() {
-  const el = document.getElementById('penalty-num');
-  const target = 2300000, duration = 2200, start = performance.now();
-  (function step(now) {
-    const p = Math.min((now - start) / duration, 1);
-    el.textContent = '$' + Math.round((1 - Math.pow(1-p,3)) * target).toLocaleString('en-US');
-    if (p < 1) requestAnimationFrame(step);
-  })(start);
-}
-const penaltyObs = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) { animatePenalty(); penaltyObs.disconnect(); }
-}, { threshold: 0.3 });
-penaltyObs.observe(document.getElementById('penalty-num'));
 
 // ── Progress bar (Gamification A) ──
 let unlockedCount = 1;

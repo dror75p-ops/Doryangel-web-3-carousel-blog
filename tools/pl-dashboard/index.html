@@ -49,6 +49,7 @@
     .da-announce strong { font-weight: 700; }
     .da-announce a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .da-announce a:hover { opacity: .85; }
+    @media (max-width: 700px) { .announce-extra { display: none; } }
     @media (max-width: 540px) { .da-announce { font-size: 11px; padding: 8px 16px; } }
 
     /* ── SITE NAV (exact match to main site — 2-row, white glass) ── */
@@ -550,7 +551,7 @@
 
 <!-- ANNOUNCE BAR -->
 <div class="da-announce">
-  <strong>NYC Landlords:</strong> Save $3,000–$8,000/year vs. percentage-based managers.
+  <span class="announce-extra"><strong>NYC Landlords:</strong> Compare a percentage fee with flat-fee management.</span>
   <a href="../../index.html#contact">Get your free rental analysis &rarr;</a>
 </div>
 
@@ -986,7 +987,7 @@
     </div>
     <div class="pm-modal-body">
       <div id="pmPayState">
-        <p style="font-size:13.5px;color:#374151;line-height:1.6;margin-bottom:14px;">You'll be taken to PayPal to complete your $29.99 payment. Once paid, your download link is sent immediately.</p>
+        <p style="font-size:13.5px;color:#374151;line-height:1.6;margin-bottom:14px;">You'll be taken to PayPal to complete your $29.99 payment. Then come back to this page to download your file.</p>
         <a id="pmPaypalLink" href="https://www.paypal.com/ncp/payment/SJQMKQEPFSQMC" target="_blank" rel="noopener noreferrer" class="pm-pp-btn" onclick="setTimeout(function(){document.getElementById('pmPayState').style.display='none';document.getElementById('pmConfirmRow').style.display='block';},2000)">
           <span class="pm-pp-logo"><b>Pay</b><em>Pal</em></span>
           <span class="pm-pp-text">Pay $29.99 securely</span>
@@ -1000,7 +1001,7 @@
       <div id="pmDlState" style="display:none;text-align:center;padding:10px 0;">
         <div style="font-size:36px;margin-bottom:10px;">🎉</div>
         <p style="font-size:15px;font-weight:700;color:#0F2847;margin-bottom:6px;">You're all set!</p>
-        <p style="font-size:13px;color:#5F6B7A;margin-bottom:18px;">Your dashboard is downloading. Check your email too — a copy is on its way.</p>
+        <p style="font-size:13px;color:#5F6B7A;margin-bottom:18px;">Use the button below to download your dashboard.</p>
         <a href="../../assets/tools/property-dashboard.xlsx" class="pm-dl-btn" download="Doryangel-Property-PnL-Dashboard.xlsx">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
           Download Dashboard

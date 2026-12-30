@@ -27,10 +27,15 @@ const FORBIDDEN = [
   [/\$99[^<"]{0,40}(?:per|\/)\s*unit[^<"]{0,15}(?:\/|per)\s*month[^<"]{0,3}<\/strong>\s*—\s*no hidden fees/i, 'blog CTA must not claim a universal $99 or "no hidden fees"'],
   [/lease renewal fee<\/td><td[^>]*>[^<]*<\/td><td[^>]*>\s*Included/i, '$100 per completed renewal is an extra fee'],
   [/\bno hidden fees\b/i, 'extras exist ($100 renewal, brokerage, vendor costs); say they are disclosed up front'],
-  [/\$2,000[–-]\$8,000/, 'unsubstantiated savings range'],
+  [/\$[23],000[–-]\$8,000/, 'unsubstantiated savings range'],
+  [/340\+[^A-Za-z]*(?:<[^>]*>)*\s*Bronx landlords enrolled/i, 'no source for this enrollment count'],
+  [/avoidable HPD fines|Today Only<|M\. Rivera/i, 'unsourced fine total, fake deadline or unverified quote (removed from the calendar 2026-12-30)'],
+  [/avg\. additional deductions found/i, 'no source for an average deduction amount'],
 ];
 const PAGES = [
   'index.html', 'faq/index.html', 'flat-fee-vs-commission/index.html', 'sample-owner-statement/index.html',
+  'tax-checklist/index.html', 'tax-checklist/checklist.html', 'tools/pl-dashboard/index.html',
+  'tools/compliance-calendar/index.html', 'guides/bronx-landlord-compliance/index.html',
   'scripts/build-blog.js',
 ];
 for (const f of PAGES) {

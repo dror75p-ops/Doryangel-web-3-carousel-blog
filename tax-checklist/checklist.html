@@ -14,7 +14,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --navy: #0D1E3A;
-      --blue: #3A7BDD;
+      --blue: #1A5BB5;
       --blue-dim: #EBF3FD;
       --grey-mid: #E2E8F0;
       --text-muted: #556070;
@@ -31,6 +31,7 @@
     .announce-bar strong { font-weight: 700; }
     .announce-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .announce-bar a:hover { opacity: 0.85; }
+    @media (max-width: 700px) { .announce-extra { display: none; } }
     @media (max-width: 540px) { .announce-bar { font-size: 11px; padding-right: 32px; } }
 
     /* ── NAV ── */
@@ -49,7 +50,7 @@
     .nav-divider { width: 1px; height: 18px; background: var(--grey-mid); }
     .nav-cta { background: transparent; color: var(--navy); padding: 8px 18px; border-radius: 7px; font-size: 13px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--navy); letter-spacing: 0.02em; transition: background 0.2s, color 0.2s; white-space: nowrap; }
     .nav-cta:hover { background: var(--navy); color: white; }
-    .hamburger-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: #3A7BDD; border: none; border-radius: 8px; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+    .hamburger-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: #1A5BB5; border: none; border-radius: 8px; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
     .hamburger-btn:hover { background: #2e69c7; }
     .hamburger-btn svg { display: block; pointer-events: none; }
     .nav-has-dropdown { position: relative; }
@@ -181,8 +182,7 @@
 
 <!-- ANNOUNCE BAR -->
 <div class="announce-bar">
-  <strong>NYC Landlords:</strong>
-  Save $2,000–$8,000/year vs. percentage-based managers.
+  <span class="announce-extra"><strong>NYC Landlords:</strong> Compare a percentage fee with flat-fee management.</span>
   <a href="../#contact">Get your free rental analysis &rarr;</a>
 </div>
 

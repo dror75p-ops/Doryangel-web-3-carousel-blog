@@ -129,7 +129,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --navy: #0D1E3A;
-  --blue: #3A7BDD;
+  --blue: #1A5BB5;
   --blue-light: #5B9FEA;
   --blue-dim: #EBF3FD;
   --grey: #8B9BAE;
@@ -173,6 +173,7 @@ a { color: var(--blue); }
 .announce-bar strong { font-weight: 700; }
 .announce-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .announce-bar a:hover { opacity: 0.85; }
+@media (max-width: 700px) { .announce-extra { display: none; } }
 
 /* NAV */
 nav {
@@ -206,7 +207,7 @@ nav.bar-hidden { top: 0; }
 /* a11y + hamburger buttons (mobile) */
 .hamburger-btn, .a11y-nav-btn {
   display: none; align-items: center; justify-content: center;
-  width: 44px; height: 44px; background: #3A7BDD;
+  width: 44px; height: 44px; background: #1A5BB5;
   border: none; border-radius: 8px; cursor: pointer; flex-shrink: 0;
   transition: background 0.2s;
 }
@@ -346,8 +347,7 @@ footer { background: var(--navy); padding: 60px 32px 36px; }
 
 <!-- ANNOUNCE BAR -->
 <div class="announce-bar">
-  <strong>Bronx Landlords:</strong>
-  Flat-fee management — never a percentage of your rent.
+  <span class="announce-extra"><strong>Bronx Landlords:</strong> Flat-fee management — never a percentage of your rent.</span>
   <a href="../#contact">Get your free rental analysis &rarr;</a>
 </div>
 

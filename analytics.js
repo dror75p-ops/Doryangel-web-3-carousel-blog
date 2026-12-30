@@ -61,7 +61,7 @@
       '.cookie-btn{font-family:\'DM Sans\',sans-serif;font-size:13px;font-weight:600;' +
       'padding:10px 18px;border-radius:8px;cursor:pointer;border:none;' +
       'transition:background .2s,transform .1s;min-height:40px;}' +
-      '.cookie-btn-accept{background:#3A7BDD;color:#fff;}' +
+      '.cookie-btn-accept{background:#1A5BB5;color:#fff;}' +
       '.cookie-btn-accept:hover{background:#5B9FEA;transform:translateY(-1px);}' +
       '.cookie-btn-reject{background:transparent;color:rgba(255,255,255,0.85);' +
       'border:1px solid rgba(255,255,255,0.25);}' +

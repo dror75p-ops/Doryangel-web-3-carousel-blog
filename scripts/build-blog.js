@@ -184,6 +184,12 @@ function wrapTables(html) {
     .replace(/<\/table>/g, '</table></div>');
 }
 
+// The page template already prints the title as the one H1. A few older posts repeat it
+// as a leading "# " line in the body, which showed the title twice.
+function stripLeadingTitle(md) {
+  return md.replace(/^\s*# [^\n]*\n+/, '');
+}
+
 function renderPage(post, related) {
   const url = `${SITE_URL}/blog/${post.slug}/`;
   const categoryLabel = CATEGORY_LABEL[post.category] || post.category;
@@ -544,7 +550,7 @@ ${blogHeaderHtml({ bookingUrl: BOOKING_URL, current: 'true' })}
   </aside>
 
   <div class="post-body">
-    ${wrapTables(marked.parse(post.content))}
+    ${wrapTables(marked.parse(stripLeadingTitle(post.content)))}
   </div>
 
   <section class="cta-block" id="free-consultation" aria-labelledby="consult-title">

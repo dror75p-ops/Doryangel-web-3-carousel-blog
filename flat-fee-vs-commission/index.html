@@ -88,7 +88,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --navy: #0D1E3A;
-  --blue: #3A7BDD;
+  --blue: #1A5BB5;
   --blue-light: #5B9FEA;
   --blue-dim: #EBF3FD;
   --grey: #8B9BAE;
@@ -132,6 +132,7 @@ a { color: var(--blue); }
 .announce-bar strong { font-weight: 700; }
 .announce-bar a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .announce-bar a:hover { opacity: 0.85; }
+@media (max-width: 700px) { .announce-extra { display: none; } }
 
 /* NAV */
 nav {
@@ -165,7 +166,7 @@ nav.bar-hidden { top: 0; }
 /* a11y + hamburger buttons (mobile) */
 .hamburger-btn, .a11y-nav-btn {
   display: none; align-items: center; justify-content: center;
-  width: 44px; height: 44px; background: #3A7BDD;
+  width: 44px; height: 44px; background: #1A5BB5;
   border: none; border-radius: 8px; cursor: pointer; flex-shrink: 0;
   transition: background 0.2s;
 }
@@ -272,14 +273,14 @@ nav.bar-hidden { top: 0; }
 .calc-results { padding: 36px 34px; }
 .calc-field { margin-bottom: 26px; }
 .calc-field label { display: block; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.calc-field .calc-hint { font-size: 12px; color: var(--grey); margin-bottom: 12px; }
+.calc-field .calc-hint { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
 .calc-field input.calc-num { width: 100%; min-height: 44px; padding: 10px 12px; border: 1.5px solid var(--grey-mid); border-radius: 8px; font: inherit; }
 .calc-field input.calc-num:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .calc-field[hidden] { display: none; }
 .calc-field input[type=range] { width: 100%; accent-color: var(--blue); height: 6px; }
 .calc-readout { font-size: 22px; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
 .calc-readout span { font-size: 14px; color: var(--text-muted); font-weight: 500; }
-.calc-row-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--grey); margin-top: 4px; }
+.calc-row-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
 .calc-vs { display: grid; gap: 14px; margin-bottom: 24px; }
 .calc-card { border-radius: 12px; padding: 18px 20px; }
@@ -287,7 +288,7 @@ nav.bar-hidden { top: 0; }
 .calc-card.flat { background: #E9F6EF; border: 1px solid #C7E9D6; }
 .calc-card .calc-card-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 .calc-card.trad .calc-card-label { color: #C0392B; }
-.calc-card.flat .calc-card-label { color: var(--green); }
+.calc-card.flat .calc-card-label { color: #15703F; }
 .calc-card .calc-card-amt { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--navy); line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .calc-card .calc-card-amt small { font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text-muted); font-weight: 500; }
 .calc-savings {
@@ -299,7 +300,7 @@ nav.bar-hidden { top: 0; }
 .calc-savings .calc-savings-sub { font-size: 13px; color: rgba(255,255,255,0.7); }
 .calc-cta { display: inline-block; margin-top: 18px; width: 100%; text-align: center; background: var(--blue); color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 9px; font-weight: 700; font-size: 15px; transition: background 0.2s, transform 0.15s; }
 .calc-cta:hover { background: #2B6CC7; transform: translateY(-2px); }
-.calc-note { font-size: 12px; color: var(--grey); text-align: center; margin-top: 14px; line-height: 1.5; }
+.calc-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 14px; line-height: 1.5; }
 @media (max-width: 720px) {
   .calc-wrap { grid-template-columns: 1fr; }
   .calc-inputs { border-right: none; border-bottom: 1px solid var(--grey-mid); }
@@ -311,7 +312,7 @@ nav.bar-hidden { top: 0; }
 .cmp-table thead th { background: var(--navy); color: #fff; font-size: 14px; }
 .cmp-table thead th:first-child { background: var(--navy); }
 .cmp-table td:first-child { font-weight: 600; color: var(--navy); }
-.cmp-table .yes { color: var(--green); font-weight: 700; }
+.cmp-table .yes { color: #15703F; font-weight: 700; }
 .cmp-table .no { color: #C0392B; font-weight: 700; }
 .cmp-table tbody tr:last-child td { border-bottom: none; }
 .cmp-table-wrap { overflow-x: auto; }
@@ -320,11 +321,11 @@ nav.bar-hidden { top: 0; }
 .ex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .ex-card { background: #fff; border: 1px solid var(--grey-mid); border-radius: 14px; padding: 24px 22px; box-shadow: var(--shadow); }
 .ex-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 2px; }
-.ex-card .ex-meta { font-size: 13px; color: var(--grey); margin-bottom: 16px; }
+.ex-card .ex-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
 .ex-row { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px dashed var(--grey-mid); }
 .ex-row span:last-child { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 .ex-row.trad span:last-child { color: #C0392B; }
-.ex-row.flat span:last-child { color: var(--green); }
+.ex-row.flat span:last-child { color: #15703F; }
 .ex-save { margin-top: 14px; background: var(--blue-dim); border-radius: 9px; padding: 12px; text-align: center; }
 .ex-save .ex-save-amt { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--blue); font-variant-numeric: tabular-nums; }
 .ex-save .ex-save-label { font-size: 12px; color: var(--text-muted); }
@@ -381,8 +382,7 @@ footer { background: var(--navy); padding: 60px 32px 36px; }
 
 <!-- ANNOUNCE BAR -->
 <div class="announce-bar">
-  <strong>NYC Landlords:</strong>
-  Compare a percentage fee with flat-fee management.
+  <span class="announce-extra"><strong>NYC Landlords:</strong> Compare a percentage fee with flat-fee management.</span>
   <a href="../#contact">Get your free rental analysis &rarr;</a>
 </div>
 
@@ -513,7 +513,7 @@ footer { background: var(--navy); padding: 60px 32px 36px; }
 <section class="lp-section" style="padding-top:0;">
   <h2>What you actually get</h2>
   <p class="lp-sub">The headline percentage is rarely the whole story. Here's how the two models compare line by line.</p>
-  <div class="cmp-table-wrap">
+  <div class="cmp-table-wrap" tabindex="0" role="region" aria-label="Fee comparison table, scrollable">
     <table class="cmp-table">
       <thead>
         <tr><th>&nbsp;</th><th>Traditional % Manager</th><th>DoryAngel Flat Fee</th></tr>
