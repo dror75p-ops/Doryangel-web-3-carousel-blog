@@ -92,6 +92,7 @@ check('DAWEB-24 click tracking is wired', /'booking_click'/.test(idx) && /'pl_do
 // The P&L file is free while demand is tested (owner, 2026-12-30): no price or checkout, and only sheets the file has.
 check('P&L page has no price or checkout', !/29\.99|\$79|paypal/i.test(pl) && !/29\.99|paypal/i.test(idx));
 check('P&L page names no sheet the file lacks', !/Rent Roll|Tax Summary|Month-over-Month/i.test(pl));
+check('P&L page names the source and limits of the Bronx averages', /2026 Income and Expense Study/.test(pl) && /11 units or more/.test(pl) && /rough guide/.test(pl));
 check('P&L file is linked from the homepage', (idx.match(/href="\/tools\/pl-dashboard\/"/g) || []).length === 3);
 check('teaser GA4 events are wired', /online_enrollment_interest_open/.test(idx) && /online_enrollment_interest_submit/.test(idx));
 
