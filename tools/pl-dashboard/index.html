@@ -3,745 +3,231 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Property P&L Spreadsheet for NYC Landlords | DoryAngel</title>
-  <meta name="description" content="Free Excel spreadsheet for Bronx and NYC landlords. Track rent, expenses and net profit, and compare what your building costs with the Bronx average. Google Sheets works too.">
+  <title>Free Property P&amp;L Spreadsheet for NYC Landlords | DoryAngel</title>
+  <meta name="description" content="Free Excel file for Bronx and NYC landlords. Track rent, bills and expenses, see who owes and what is left, and compare your costs with the Bronx average.">
   <link rel="canonical" href="https://www.doryangel.com/tools/pl-dashboard/">
-  <meta property="og:title" content="Free Property P&L Spreadsheet for NYC Landlords | DoryAngel">
-  <meta property="og:description" content="Track rent, expenses and net profit, and compare what your building costs with the Bronx average. Free download.">
+  <meta property="og:title" content="Free Property P&amp;L Spreadsheet for NYC Landlords | DoryAngel">
+  <meta property="og:description" content="Track rent, bills and expenses. See who owes, what is due next and what is left. Free download.">
   <meta property="og:url" content="https://www.doryangel.com/tools/pl-dashboard/">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.doryangel.com/assets/tools/pl-share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: hidden; }
-    :root {
-      --navy:    #0F2847;
-      --blue:    #1E5AA8;
-      --blue2:   #3E8FD4;
-      --blue-dim:#EBF3FD;
-      --gold:    #C97B2F;
-      --text:    #1a1a1a;
-      --muted:   #5F6B7A;
-      --border:  #E5E9F0;
-      --grey:    #F4F7FB;
-    }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      color: var(--text);
-      background: #fff;
-      -webkit-font-smoothing: antialiased;
-      padding-top: 130px;
-      overflow-x: hidden;
-      max-width: 100vw;
-    }
+    :root { --navy:#0F2847; --blue:#1A5BB5; --dim:#EBF3FD; --text:#1F2937; --muted:#52606F; --line:#DCE4EE; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { font-synthesis-weight:none; scroll-padding-top:84px; }
+    body { font-family:'DM Sans',sans-serif; font-size:17px; line-height:1.6; color:var(--text); background:#fff; -webkit-font-smoothing:antialiased; }
+    body.menu-open { overflow:hidden; }
+    img { display:block; max-width:100%; height:auto; }
+    a { color:var(--blue); }
+    [hidden] { display:none !important; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
+    h1, h2 { font-family:'DM Serif Display',serif; font-weight:400; color:var(--navy); line-height:1.15; text-wrap:balance; }
+    h2 { font-size:clamp(29px,3.6vw,40px); }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+    .skip-link { position:absolute; left:-9999px; top:0; z-index:400; background:#fff; color:var(--navy); padding:12px 18px; font-weight:700; }
+    .skip-link:focus { left:8px; top:8px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:52px; padding:0 26px; border:0; border-radius:8px; background:var(--blue); color:#fff; font:700 17px/1.2 'DM Sans',sans-serif; text-decoration:none; cursor:pointer; transition:background .2s; }
+    .btn:hover { background:var(--navy); }
+    .btn[disabled] { opacity:.65; cursor:default; }
 
-    /* ── ANNOUNCE BAR (exact match to main site) ── */
-    .da-announce {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 302;
-      background: #0D1E3A; color: #fff;
-      text-align: center; padding: 9px 20px;
-      font-size: 13px; font-weight: 500; line-height: 1.5;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .da-announce strong { font-weight: 700; }
-    .da-announce a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-    .da-announce a:hover { opacity: .85; }
-    @media (max-width: 700px) { .announce-extra { display: none; } }
-    @media (max-width: 540px) { .da-announce { font-size: 11px; padding: 8px 16px; } }
+    /* Header: one row, same as the blog. The accessibility button sits here, so UserWay's floating icon is parked. */
+    #userwayAccessibilityIcon { position:fixed !important; left:-9999px !important; top:-9999px !important; }
+    .site-nav { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line); }
+    .site-nav-inner { max-width:1160px; margin:0 auto; padding:0 24px; height:68px; display:flex; align-items:center; gap:10px; }
+    .site-nav-logo { margin-right:auto; flex-shrink:0; }
+    .site-nav-logo img { height:38px; width:auto; }
+    .site-nav-links { list-style:none; display:flex; gap:2px; margin-right:10px; }
+    .site-nav-links a { display:block; padding:11px; font-size:15px; font-weight:500; color:var(--muted); text-decoration:none; }
+    .site-nav-links a:hover, .site-nav-links a[aria-current] { color:var(--navy); }
+    .site-nav-links a[aria-current] { font-weight:700; }
+    .site-nav .btn { min-height:44px; padding:0 18px; font-size:14px; }
+    .icon-btn { display:flex; align-items:center; justify-content:center; width:44px; height:44px; flex-shrink:0; border:0; border-radius:8px; background:var(--dim); color:var(--navy); cursor:pointer; }
+    .icon-btn:hover { background:#D6E6FA; }
+    .icon-btn svg { pointer-events:none; }
+    .site-nav .menu-btn { display:none; }
+    .site-overlay { display:none; position:fixed; inset:0; z-index:300; background:rgba(15,40,71,.55); }
+    .site-overlay.is-open { display:block; }
+    .site-drawer { position:fixed; top:0; right:0; bottom:0; z-index:301; width:min(340px,90vw); background:#fff; padding:12px 20px 28px; overflow-y:auto; display:flex; flex-direction:column; visibility:hidden; transform:translateX(100%); transition:transform .3s ease-out, visibility .3s; }
+    .site-drawer.is-open { visibility:visible; transform:none; transition:transform .3s ease-out, visibility 0s; }
+    .site-drawer .icon-btn { margin-left:auto; }
+    .site-drawer ul { list-style:none; margin:8px 0 24px; }
+    .site-drawer li a { display:block; padding:12px 10px; font-weight:600; color:var(--navy); text-decoration:none; border-bottom:1px solid var(--line); }
+    .site-drawer li a[aria-current] { color:var(--blue); }
+    .site-drawer .tel { margin-top:10px; padding:12px; text-align:center; font-weight:600; }
 
-    /* ── SITE NAV (exact match to main site — 2-row, white glass) ── */
-    .da-nav {
-      position: fixed; top: 38px; left: 0; right: 0; z-index: 100;
-      background: rgba(255,255,255,.97);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid #E0E6EF;
-      padding: 10px 40px 0;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .da-logo { display: flex; align-items: center; text-decoration: none; }
-    .da-logo img { height: 40px; object-fit: contain; display: block; }
-    .da-nav-bottom {
-      display: flex; align-items: center; gap: 20px;
-      padding: 8px 0; width: 100%; justify-content: center;
-    }
-    .da-nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
-    .da-nav-links a {
-      font-size: 14px; font-weight: 500; color: var(--muted);
-      text-decoration: none; transition: color .2s;
-    }
-    .da-nav-links a:hover { color: var(--navy); }
-    .da-divider { width: 1px; height: 18px; background: #E0E6EF; flex-shrink: 0; }
-    .da-back {
-      font-size: 13px; font-weight: 600; color: var(--muted);
-      text-decoration: none; white-space: nowrap; transition: color .15s;
-      display: flex; align-items: center; gap: 5px;
-    }
-    .da-back:hover { color: var(--navy); }
-    .da-nav-cta {
-      background: transparent; color: var(--navy);
-      padding: 8px 18px; border-radius: 7px;
-      font-size: 13px; font-weight: 700;
-      border: 1.5px solid var(--navy); white-space: nowrap;
-      transition: background .2s, color .2s;
-      font-family: 'DM Sans', sans-serif; cursor: pointer;
-      letter-spacing: .02em;
-    }
-    .da-nav-cta:hover { background: var(--navy); color: #fff; }
-    .da-hamburger {
-      display: none; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border-radius: 8px;
-      background: var(--blue); border: none; cursor: pointer; flex-shrink: 0;
-    }
-
-    /* ── MOBILE NAV OVERRIDES ── */
-    @media (max-width: 860px) {
-      body { padding-top: 148px; } /* announce ~38px + nav ~105px + 5px buffer */
-      .da-nav { padding: 8px 16px 0; top: 38px; }
-      .da-logo img { height: 36px; }
-      .da-nav-bottom { justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
-      .da-nav-links { display: none; }
-      .da-divider { display: none; }
-      .da-back { display: flex; }
-      .da-hamburger { display: flex; }
-      .da-nav-cta { flex: 1; padding: 10px 14px; min-height: 44px; font-size: 13px;
-        display: inline-flex; align-items: center; justify-content: center; }
-    }
-    @media (max-width: 400px) {
-      .da-nav-cta { font-size: 11px; padding: 10px 8px; letter-spacing: 0; }
-      .da-nav { padding: 8px 12px 0; }
-    }
-
-    /* ── MOBILE DRAWER ── */
-    .da-overlay {
-      position: fixed; inset: 0; z-index: 399;
-      background: rgba(0,0,0,.38); opacity: 0; pointer-events: none;
-      transition: opacity .3s;
-    }
-    .da-overlay.open { opacity: 1; pointer-events: auto; }
-    .da-drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; z-index: 400;
-      width: min(300px,88vw); background: #fff;
-      box-shadow: -4px 0 32px rgba(0,0,0,.18);
-      overflow-y: auto; padding: 20px;
-      transform: translateX(100%);
-      transition: transform .3s cubic-bezier(.4,0,.2,1);
-    }
-    .da-drawer.open { transform: translateX(0); }
-    .da-drawer-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #F4F7FB;
-    }
-    .da-drawer-close {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: #F4F7FB; border: none; cursor: pointer;
-      display: grid; place-items: center; font-size: 20px; color: #2A3342;
-    }
-    .da-drawer-back {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 600; color: var(--muted);
-      text-decoration: none; padding: 12px 0;
-      border-bottom: 1px solid #F4F7FB; margin-bottom: 4px;
-    }
-    .da-drawer-back:hover { color: var(--navy); }
-    .da-drawer-links { list-style: none; }
-    .da-drawer-links li { border-bottom: 1px solid #F4F7FB; }
-    .da-drawer-links a {
-      display: block; padding: 13px 4px;
-      font-size: 15px; font-weight: 600; color: var(--text);
-      text-decoration: none;
-    }
-    .da-drawer-links a:hover { color: var(--blue); }
-    .da-drawer-cta {
-      display: block; margin-top: 20px; text-align: center;
-      background: var(--navy); color: #fff; padding: 14px;
-      border-radius: 10px; font-weight: 700; font-size: 15px;
-      border: none; width: 100%; cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    /* ── HERO BANNER ── */
-    .hero-banner {
-      background: linear-gradient(135deg, var(--navy) 0%, #1a3d6e 100%);
-      padding: 48px 24px 40px; text-align: center; color: #fff;
-      overflow: hidden; width: 100%;
-    }
-    .hero-label {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; color: #F0D9BE;
-      background: rgba(201,123,47,.2); border: 1px solid rgba(201,123,47,.4);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
-    }
-    .hero-banner h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(26px, 5vw, 42px); line-height: 1.2;
-      margin-bottom: 14px; max-width: 640px; margin-inline: auto;
-    }
-    .hero-banner p {
-      font-size: 15px; color: rgba(255,255,255,.78);
-      max-width: 520px; margin-inline: auto; line-height: 1.6;
-    }
-    .hero-chips {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin-top: 20px; max-width: 100%; padding: 0 4px;
-    }
-    .hero-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12px; font-weight: 600;
-      color: rgba(255,255,255,.85);
-      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    @media (max-width: 480px) {
-      .hero-chip { font-size: 11px; padding: 4px 9px; }
-      .hero-chips { gap: 6px; }
-      .hero-banner { padding: 32px 16px 28px; }
-    }
-    /* hard stop: nothing punches through the viewport edge */
-    .hero-banner, .product-wrap, .section, .final-cta, .site-footer {
-      max-width: 100%;
-    }
-
-    /* ── MAIN PRODUCT AREA ── */
-    .product-wrap {
-      max-width: 1100px; margin: 0 auto;
-      padding: 40px 24px 0;
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 32px;
-      align-items: start;
-    }
-    @media (max-width: 820px) {
-      .product-wrap { grid-template-columns: 1fr; padding: 16px 14px 0; }
-    }
-
-    /* ── CAROUSEL COLUMN ── */
-    .carousel-col { min-width: 0; }
-
-    /* tab nav above the carousel */
-    .pm-tabs {
-      display: flex; gap: 4px; margin-bottom: 12px;
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; padding-bottom: 2px;
-    }
-    .pm-tabs::-webkit-scrollbar { display: none; }
-    .pm-tab {
-      flex: 0 0 auto; min-width: 0;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px; font-weight: 700;
-      padding: 8px 10px; border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: #fff; color: var(--muted);
-      cursor: pointer; transition: all .15s;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .pm-tab:hover { border-color: var(--blue); color: var(--blue); }
-    .pm-tab.pm-tab-on {
-      background: var(--blue); color: #fff;
-      border-color: var(--blue);
-    }
-
-    /* ── PM CARD (carousel) ── */
-    @keyframes shineMove  { 0% { left:-60%; } 60%,100% { left:130%; } }
-    @keyframes popIn      { 0% { transform:scale(.6); opacity:0; } 100% { transform:scale(1); opacity:1; } }
-    @keyframes pmSparkle  { 0%,100% { transform:scale(1) rotate(0deg); opacity:1; } 50% { transform:scale(1.4) rotate(20deg); opacity:.7; } }
-    @keyframes slideGradH { 0% { background-position:0% 0; } 100% { background-position:200% 0; } }
-    @keyframes glowPulse  { 0%,100% { box-shadow:0 8px 28px rgba(45,111,224,.28); } 50% { box-shadow:0 8px 42px rgba(45,111,224,.54); } }
-
-    .pm-card {
-      background: #fff; border: 1.5px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-      box-shadow: 0 4px 24px rgba(13,31,92,.09);
-      max-width: 100%; min-width: 0;
-    }
-    .pm-accent-band {
-      height: 5px;
-      background: linear-gradient(90deg,#1E5AA8,#3E8FD4,#C97B2F,#3E8FD4,#1E5AA8);
-      background-size: 300% 100%;
-      animation: slideGradH 5s linear infinite;
-    }
-    .pm-white-header { padding: 18px 20px 14px; }
-    .pm-header-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-    .tool-card-icon {
-      width:44px; height:44px; border-radius:10px;
-      background: var(--blue-dim); display:flex;
-      align-items:center; justify-content:center; flex-shrink:0;
-    }
-    .pm-premium-pill {
-      display:inline-flex; align-items:center; gap:5px;
-      padding:5px 11px; border-radius:100px;
-      background:#FBF1E6; border:1px solid #F0D9BE;
-    }
-    .pm-pill-star { color:#C97B2F; animation:pmSparkle 1.8s ease-in-out infinite; font-size:10px; }
-    .pm-pill-text { font-weight:700; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:#C97B2F; }
-    .pm-white-header h2 { font-size:20px; font-weight:700; color:var(--navy); line-height:1.25; margin:0 0 6px; }
-    .pm-white-header p { font-size:13.5px; color:var(--muted); line-height:1.6; margin:0 0 10px; }
-    .pm-chips { display:flex; flex-wrap:wrap; gap:6px; }
-    .pm-chip {
-      display:inline-flex; align-items:center; gap:5px;
-      font-size:10.5px; font-weight:600; color:var(--blue);
-      background:var(--blue-dim); padding:4px 9px; border-radius:100px; white-space:nowrap;
-    }
-    .pm-stat-strip { display:grid; grid-template-columns:repeat(3,1fr); background:var(--grey); border-bottom:1px solid var(--border); }
-    .pm-stat-cell { padding:12px 8px; text-align:center; border-right:1px solid var(--border); }
-    .pm-stat-cell:last-child { border-right:none; }
-    .pm-stat-val { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:26px; line-height:1; letter-spacing:-.01em; }
-    .pm-stat-lbl { font-size:9.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#6B7280; line-height:1.25; margin-top:4px; }
-    .pm-section-bar {
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      background:#EEF3F9; padding:9px 15px;
-      border-top:1px solid var(--border); border-bottom:1px solid var(--border);
-    }
-    .pm-section-bar-l { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-    .pm-section-bar-title {
-      font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
-      letter-spacing:.01em; color:#1E2A44; text-transform:uppercase;
-      line-height:1; white-space:nowrap;
-    }
-    .pm-section-bar-sub { font-size:11px; color:#6B7280; text-align:right; line-height:1.25; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:200px; }
-    .pm-slides-wrap { position:relative; min-height:310px; background:#fff; overflow:hidden; }
-    .pm-slide { position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .45s ease; padding:13px 15px 15px; }
-    .pm-slide.pm-active { position:relative; opacity:1; pointer-events:auto; }
-    .pm-watermark { position:absolute; right:10px; bottom:24px; display:flex; align-items:center; gap:5px; opacity:.13; pointer-events:none; user-select:none; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12px; color:#7A8D9B; text-transform:uppercase; line-height:.95; }
-    .pm-nav { display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 0 12px; border-top:1px solid var(--border); background:#fff; }
-    .pm-nav-row { display:flex; align-items:center; gap:13px; }
-    .pm-nav-arrow { width:34px; height:34px; border-radius:50%; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:14px; color:#2A3342; display:grid; place-items:center; line-height:1; transition:background .15s; }
-    .pm-nav-arrow:hover { background:#F4F6FA; }
-    .pm-dots { display:flex; gap:6px; align-items:center; }
-    .pm-dot { height:8px; border-radius:999px; border:none; cursor:pointer; padding:0; background:#CBD3DF; transition:all .3s ease; width:8px; }
-    .pm-dot.pm-dot-on { width:22px; background:#2D6FE0; }
-    .pm-nav-caption { font-size:12px; font-weight:700; color:#2A3342; display:flex; align-items:center; gap:5px; }
-    .pm-kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:13px; }
-    .pm-kpi-card { background:#F4F6FA; border:1px solid var(--border); border-radius:10px; padding:10px 12px; min-width:0; overflow:hidden; }
-    .pm-kpi-lbl { font-size:9.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:#6B7280; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .pm-kpi-val { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; line-height:1.05; white-space:nowrap; }
-    .pm-legend { display:flex; gap:14px; margin-bottom:7px; font-size:11.5px; color:#2A3342; }
-    .pm-legend-item { display:flex; align-items:center; gap:5px; }
-    .pm-legend-line { width:15px; height:3px; border-radius:2px; }
-    .pm-bar-track { flex:1; min-width:0; height:9px; background:#EEF1F6; border-radius:999px; overflow:hidden; }
-    .pm-bar-fill { height:100%; border-radius:999px; width:0; transition:width .9s cubic-bezier(.4,0,.2,1); }
-    @media (prefers-reduced-motion: reduce) {
-      .pm-tab, .pm-accent-band, .pm-pill-star { animation: none !important; }
-      .pm-slide, .pm-bar-fill, #pmAnnInc, #pmAnnAreaPath, #pmAnnExp,
-      #pmMonInc, #pmMonAreaPath { transition: none !important; }
-      .pm-modal-box { animation: none !important; }
-    }
-
-    /* ── SLIDE COMPACT REDESIGN ── */
-    .pm-slide { overflow: hidden; padding: 10px 12px 11px; }
-    .pm-slides-wrap { min-height: 0; }
-    .pm-slide-kpi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
-    .pm-slide-kpi2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 7px; }
-    .pm-skpi { padding: 7px 9px; border-radius: 8px; border: 1px solid transparent; min-width: 0; overflow: hidden; }
-    .pm-skpi.green { background: #E4F2EC; border-color: #B7DEC8; }
-    .pm-skpi.red   { background: #FDE8E8; border-color: #FAB5B5; }
-    .pm-skpi.blue  { background: #E8F0FC; border-color: #B9CFF2; }
-    .pm-skpi.gold  { background: #FBF3E3; border-color: #EDD69F; }
-    .pm-skpi-lbl { font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #5F6B7A; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pm-skpi-val { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; line-height: 1; white-space: nowrap; overflow: hidden; }
-    .pm-skpi.green .pm-skpi-val { color: #15806A; }
-    .pm-skpi.red   .pm-skpi-val { color: #D14343; }
-    .pm-skpi.blue  .pm-skpi-val { color: #2D6FE0; }
-    .pm-skpi.gold  .pm-skpi-val { color: #A07B1A; }
-    .pm-insight { background: linear-gradient(135deg, #0F2847, #1a3d6e); color: rgba(255,255,255,.9); border-radius: 7px; padding: 6px 10px; font-size: 10.5px; line-height: 1.4; margin-bottom: 7px; display: flex; align-items: flex-start; gap: 6px; }
-    .pm-insight-dot { width: 5px; height: 5px; border-radius: 50%; background: #5B9FEA; flex-shrink: 0; margin-top: 3px; }
-    .pm-chart-lbl { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .06em; color: #6B7280; text-transform: uppercase; margin-bottom: 4px; }
-    .pm-month-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }
-    .pm-mpill { padding: 5px 2px; font-size: 10.5px; font-weight: 700; text-align: center; border-radius: 6px; border: 1.5px solid #E5E9F0; color: #2A3342; white-space: nowrap; overflow: hidden; }
-    .pm-mpill.active { background: #2D6FE0; border-color: #2D6FE0; color: #fff; }
-
-    /* ── PRICE PANEL (right column) ── */
-    .price-col { position: sticky; top: 152px; min-width: 0; }
-    @media (max-width: 820px) { .price-col { position: static; } }
-    .price-panel {
-      background: #fff; border: 1.5px solid var(--border);
-      border-radius: 16px; overflow: hidden;
-      box-shadow: 0 4px 24px rgba(13,31,92,.09);
-    }
-    .price-panel-head {
-      background: linear-gradient(135deg,#0F2847,#1E5AA8);
-      padding: 18px 20px; color: #fff;
-    }
-    .price-panel-head h2 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-    .price-panel-head p { font-size: 12.5px; opacity: .8; }
-    .price-panel-body { padding: 18px 20px; }
-    .pm-buy-btn {
-      width: 100%; border: none; cursor: pointer; border-radius: 12px; padding: 15px;
-      background: linear-gradient(135deg,#2552B5,#2D6FE0); color: #fff;
-      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15.5px;
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      position: relative; overflow: hidden;
-      animation: glowPulse 2.8s ease-in-out infinite;
-      transition: filter .2s;
-    }
-    .pm-buy-btn:hover { filter: brightness(1.07); }
-    .pm-buy-btn:active { transform: scale(.98); }
-    .pm-buy-btn .shine {
-      position: absolute; top: 0; left: -60%; width: 50%; height: 100%;
-      background: linear-gradient(100deg,transparent,rgba(255,255,255,.44),transparent);
-      transform: skewX(-20deg); pointer-events: none;
-      animation: shineMove 3.4s ease-in-out infinite;
-    }
-    .pm-secure { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; color:#6B7280; font-size:11px; }
-    .panel-chips { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .panel-chip-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-    .panel-chip-row svg { color: #15806A; flex-shrink: 0; }
-
-    /* ── MOBILE STICKY BUY BAR ── */
-    .mobile-buy-bar {
-      display: none;
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-      background: var(--navy); padding: 12px 16px 16px;
-      box-shadow: 0 -4px 20px rgba(0,0,0,.2);
-      align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .mobile-buy-bar-info { color: #fff; }
-    .mobile-buy-bar-info strong { font-size: 15px; display: block; }
-    .mobile-buy-bar-info span { font-size: 11px; opacity: .7; }
-    .mobile-buy-bar-btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: linear-gradient(135deg,#2552B5,#2D6FE0);
-      color: #fff; font-weight: 700; font-size: 14px;
-      padding: 11px 18px; border-radius: 10px; border: none; cursor: pointer;
-      font-family: 'DM Sans', sans-serif; white-space: nowrap;
-      animation: glowPulse 2.8s ease-in-out infinite;
-    }
-    @media (max-width: 820px) { .mobile-buy-bar { display: flex; } body { padding-bottom: 72px; } }
-
-    /* ── SECTION COMMON ── */
-    .section { padding: 56px 24px; max-width: 1100px; margin: 0 auto; }
-    .section-lbl {
-      font-size: 11px; font-weight: 700; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--blue);
-      display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-    }
-    .section-lbl::before { content:''; width:18px; height:2px; background:var(--blue); border-radius:2px; }
-    .section h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(22px, 4vw, 32px); color: var(--navy);
-      line-height: 1.25; margin-bottom: 8px;
-    }
-    .section-sub { font-size: 15px; color: var(--muted); max-width: 560px; line-height: 1.6; margin-bottom: 36px; }
-
-    /* ── BRONX COMPARISON ── */
-    .bx-wrap { max-width: 720px; margin-top: 28px; }
-    .bx-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border, #DCE3EE); font-size: 14.5px; color: #2A3342; }
-    .bx-table caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 10px; }
-    .bx-table th, .bx-table td { padding: 11px 12px; text-align: right; border-bottom: 1px solid #E5E9F0; font-variant-numeric: tabular-nums; }
-    .bx-table th:first-child, .bx-table th:last-child, .bx-table td:last-child { text-align: left; }
-    .bx-table thead th { background: var(--navy); color: #fff; font-size: 13px; }
-    .bx-table tbody th { font-weight: 600; color: var(--navy); }
-    .bx-table .bx-total th, .bx-table .bx-total td { background: #EBF3FD; font-weight: 700; border-bottom: 0; }
-    .bx-hi { background: #FFEDD5; color: #9A3412; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
-    .bx-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 14px; text-align: left; }
-    .bx-note a { color: #1A5BB5; text-decoration: underline; }
-    @media (max-width: 480px) { .bx-table { font-size: 13px; } .bx-table th, .bx-table td { padding: 9px 7px; } .bx-hi { padding: 1px 4px; } }
-
-    /* ── SHEETS GRID ── */
-    .sheets-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 600px) { .sheets-grid { grid-template-columns: 1fr; } }
-    .sheet-row {
-      display: flex; gap: 14px; align-items: flex-start;
-      background: #F8FAFC; border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 16px;
-      transition: border-color .15s, box-shadow .15s;
-    }
-    .sheet-row:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(30,90,168,.08); }
-    .sheet-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
-    .sheet-info h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
-    .sheet-info p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-
-    /* ── FOR WHO ── */
-    .for-who-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-    @media (max-width: 700px) { .for-who-grid { grid-template-columns: 1fr; } }
-    .for-who-card {
-      background: var(--blue-dim); border-radius: 12px; padding: 20px;
-    }
-    .for-who-card .check { font-size: 18px; margin-bottom: 10px; }
-    .for-who-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-    .for-who-card p { font-size: 13px; color: #3D5A8A; line-height: 1.55; }
-
-    /* ── FINAL CTA SECTION ── */
-    .final-cta {
-      background: linear-gradient(135deg, var(--navy), #1a3d6e);
-      padding: 56px 24px; text-align: center; color: #fff;
-    }
-    .final-cta h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(22px, 4vw, 32px);
-      margin-bottom: 10px;
-    }
-    .final-cta p { font-size: 15px; opacity: .78; margin-bottom: 28px; }
-    .final-buy-btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      background: #fff; color: var(--navy); font-weight: 700; font-size: 16px;
-      padding: 16px 32px; border-radius: 12px; border: none; cursor: pointer;
-      font-family: 'DM Sans', sans-serif; text-decoration: none;
-      transition: transform .15s, box-shadow .15s;
-      box-shadow: 0 8px 28px rgba(0,0,0,.25);
-    }
-    .final-buy-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,.3); }
-
-    /* ── FOOTER ── */
-    .site-footer {
-      background: #0A1E38; padding: 24px;
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 12px;
-    }
-    .site-footer p { font-size: 12px; color: rgba(255,255,255,.5); }
-    .site-footer a { color: rgba(255,255,255,.5); text-decoration: none; font-size: 12px; }
-    .site-footer a:hover { color: #fff; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-
-    /* ── FREE SIGN-UP ── */
-    .pl-form label { display:block; font-size:13px; font-weight:600; color:var(--navy); margin:12px 0 5px; }
-    .pl-opt { font-weight:400; color:var(--muted); }
-    .pl-form input[type="text"], .pl-form input[type="email"], .pl-form select { width:100%; min-height:44px; padding:10px 12px; font:inherit; font-size:16px; color:var(--text); background:#fff; border:1.5px solid #8A97A8; border-radius:9px; }
-    .pl-form input:focus-visible, .pl-form select:focus-visible, .pm-buy-btn:focus-visible, .pm-dl-btn:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
-    .pl-form input[aria-invalid="true"] { border-color:#B42318; }
-    .pl-error { color:#B42318; font-size:13px; font-weight:600; margin-top:8px; }
+    /* Hero */
+    .hero { background:var(--dim); padding:56px 0 64px; }
+    .hero .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px 56px; align-items:center; }
+    .hero-text { align-self:end; }
+    .eyebrow { font-size:15px; font-weight:700; color:var(--blue); margin-bottom:12px; }
+    h1 { font-size:clamp(35px,4vw,50px); }
+    h1 .line { display:inline-block; position:relative; white-space:nowrap; }
+    h1 .line svg { position:absolute; left:0; bottom:-.16em; width:100%; height:.2em; overflow:visible; }
+    .lead { margin-top:22px; color:var(--muted); font-size:18px; }
+    .hero-pic { grid-column:2; grid-row:1 / span 2; }
+    .hero-pic picture { display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:0 18px 44px rgba(15,40,71,.14); }
+    .hero-pic img { width:100%; }
+    figcaption { margin-top:12px; font-size:14px; color:var(--muted); text-align:center; }
+    .card { align-self:start; background:#fff; border-radius:14px; padding:24px; box-shadow:0 10px 30px rgba(15,40,71,.10); }
+    .card label { display:block; font-size:15px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+    .card label span { font-weight:400; color:var(--muted); }
+    .card input[type=text], .card input[type=email], .card select { width:100%; min-height:50px; padding:10px 14px; font:inherit; color:var(--text); background:#fff; border:1px solid #7B8BA0; border-radius:8px; }
+    .card input[aria-invalid=true] { border-color:#B42318; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .card .btn { width:100%; margin-top:18px; }
+    .pl-error { color:#B42318; font-size:15px; font-weight:600; margin-top:10px; }
     .pl-error:empty { display:none; }
-    .pl-form .pm-buy-btn { margin-top:16px; min-height:48px; }
-    .pl-note { font-size:12px; line-height:1.5; color:var(--muted); margin-top:10px; }
-    .pl-note a, .pl-next a { color:var(--blue); }
+    .pl-note { margin-top:12px; font-size:14px; color:var(--muted); text-align:center; }
     .pl-google { min-height:44px; }
-    .pl-google[hidden], .pl-ready[hidden], .pl-form[hidden] { display:none; }
-    .pl-or { display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); margin:14px 0 2px; }
-    .pl-or::before, .pl-or::after { content:""; flex:1; height:1px; background:var(--border); }
-    .pl-ready { text-align:center; padding:8px 0 4px; outline:none; }
-    .pl-ready h3 { font-size:19px; color:var(--navy); margin-bottom:6px; }
-    .pl-ready p { font-size:13.5px; line-height:1.55; color:var(--muted); margin-bottom:14px; }
-    .pl-ready .pl-next { margin:18px 0 0; }
-    .pl-illustration { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
-    #get-file { scroll-margin-top:140px; }
-    .pm-dl-btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:linear-gradient(135deg,#0F2847,#1E5AA8); color:#fff; padding:13px 26px; border-radius:12px; font-weight:700; font-size:15px; box-shadow:0 8px 22px rgba(46,111,168,.35); }
+    .pl-or { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); margin:14px 0; }
+    .pl-or::before, .pl-or::after { content:""; flex:1; height:1px; background:var(--line); }
+    .pl-ready { outline:none; text-align:center; }
+    .pl-ready h2 { font-size:30px; }
+    .pl-ready > p { margin-top:8px; color:var(--muted); }
+    .pl-ready ol { list-style:none; counter-reset:n; margin-top:22px; padding-top:20px; border-top:1px solid var(--line); text-align:left; display:grid; gap:12px; }
+    .pl-ready li { counter-increment:n; display:grid; grid-template-columns:28px 1fr; gap:12px; font-size:16px; line-height:1.5; }
+    .pl-ready li::before { content:counter(n); width:28px; height:28px; border-radius:50%; background:var(--blue); color:#fff; font-size:14px; font-weight:700; display:grid; place-items:center; }
+    .has-file .bar, .has-file [data-get-file] { display:none !important; }
+    .only-after { display:none; }
+    .has-file .only-after { display:inline-flex; }
+
+    /* Sections */
+    .section { padding:80px 0; }
+    .head { max-width:680px; margin:0 auto 36px; text-align:center; }
+    .head p { margin-top:14px; color:var(--muted); font-size:18px; }
+    .steps { list-style:none; counter-reset:s; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; text-align:center; }
+    .steps li { counter-increment:s; }
+    .steps li::before { content:counter(s); display:grid; place-items:center; width:40px; height:40px; margin:0 auto 14px; border-radius:50%; background:var(--blue); color:#fff; font-weight:700; }
+    .steps h3, .groups h3 { font-size:19px; color:var(--navy); line-height:1.35; }
+    .steps p { text-wrap:balance; }
+    .steps p, .groups p { margin-top:6px; color:var(--muted); }
+    .looks { background:var(--dim); }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:900px; margin:0 auto 26px; }
+    .tabs button { min-height:50px; padding:8px 12px; border:1px solid #B9CBE2; border-radius:8px; background:#fff; color:var(--navy); font:600 16px/1.25 'DM Sans',sans-serif; cursor:pointer; }
+    .tabs button[aria-selected=true] { background:var(--navy); border-color:var(--navy); color:#fff; }
+    .view > p { max-width:640px; margin:0 auto 24px; text-align:center; text-wrap:balance; min-height:3.2em; }
+    .view figure { max-width:900px; margin:0 auto; }
+    .view img { width:100%; aspect-ratio:1500/770; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .bronx { background:var(--navy); color:#fff; }
+    .bronx .wrap { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+    .bronx h2 { color:#fff; }
+    .bronx .txt p { margin-top:16px; color:#D5E0EE; }
+    .bronx .txt a { color:#fff; }
+    .bronx .txt .src { font-size:14px; }
+    .bx { background:#fff; color:var(--text); border-radius:14px; padding:24px; }
+    .bx table { width:100%; border-collapse:collapse; font-size:16px; }
+    .bx caption { text-align:left; font-size:14px; color:var(--muted); padding-bottom:12px; line-height:1.45; }
+    .bx th, .bx td { padding:12px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+    .bx th:first-child { text-align:left; padding-left:0; color:var(--navy); }
+    .bx th:last-child, .bx td:last-child { padding-right:0; }
+    .bx thead th { font-size:14px; color:var(--muted); }
+    .bx .hi { color:#9A3412; font-weight:700; }
+    .bx .sum > * { font-weight:700; border-bottom:0; }
+    .groups { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:36px 56px; max-width:940px; margin:0 auto; }
+    .groups li { border-top:3px solid var(--blue); padding-top:18px; }
+    .groups .names { color:var(--blue); font-weight:600; }
+    .last { background:var(--dim); text-align:center; }
+    .last p { margin:14px auto 26px; color:var(--muted); font-size:18px; max-width:560px; }
+    footer { background:var(--navy); color:#D5E0EE; font-size:15px; text-align:center; padding:32px 0; }
+    footer nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; margin-top:8px; }
+    footer a { color:#fff; display:inline-block; padding:8px 0; }
+
+    .bar { display:none; }
+    @media (max-width:1000px) {
+      .site-nav-links { display:none; }
+      .site-nav .menu-btn { display:flex; }
+    }
+    @media (max-width:860px) {
+      .hero { padding:36px 0 48px; }
+      .hero .wrap { grid-template-columns:minmax(0,1fr); gap:28px; }
+      .hero-text { text-align:center; }
+      .hero-pic { grid-column:auto; grid-row:auto; }
+      .hero-text, .card, .hero-pic { width:100%; max-width:560px; margin-inline:auto; }
+      .lead { font-size:17px; }
+      .section { padding:56px 0; }
+      .steps, .groups, .bronx .wrap { grid-template-columns:minmax(0,1fr); gap:32px; }
+      .bronx .txt { text-align:center; }
+      .tabs { grid-template-columns:1fr 1fr; }
+      .site-nav .btn { display:none; }
+      .bar { display:block; position:fixed; left:0; right:0; bottom:0; z-index:40; background:#fff; border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); transform:translateY(110%); visibility:hidden; transition:transform .25s, visibility .25s; }
+      .bar.on { transform:none; visibility:visible; }
+      .bar .btn { width:100%; }
+      footer { padding-bottom:104px; }
+    }
+    @media (max-width:480px) {
+      .wrap, .site-nav-inner { padding-inline:16px; }
+      .site-nav-inner { height:62px; }
+      .site-nav-logo img { height:32px; }
+      .card, .bx { padding:20px 16px; }
+      .hero-pic picture { padding:8px; }
+      .bx table { font-size:15px; }
+      .view img { aspect-ratio:auto; padding:6px; }
+      .view > p { min-height:0; }
+    }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } }
   </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
 
-<!-- ANNOUNCE BAR -->
-<div class="da-announce">
-  <span class="announce-extra"><strong>NYC Landlords:</strong> Compare a percentage fee with flat-fee management.</span>
-  <a href="../../index.html#contact">Get your free rental analysis &rarr;</a>
-</div>
-
-<!-- NAV -->
-<nav class="da-nav" role="navigation" aria-label="Main navigation">
-  <a href="../../index.html" class="da-logo" aria-label="DoryAngel — back to home">
-    <img src="../../assets/logo.jpg" alt="DoryAngel">
-  </a>
-  <div class="da-nav-bottom">
-    <ul class="da-nav-links">
-      <li><a href="../../index.html#services">Services</a></li>
-      <li><a href="../../index.html#about">About</a></li>
-      <li><a href="../../index.html#pricing">Pricing</a></li>
-      <li><a href="../../index.html#testimonials">Reviews</a></li>
-      <li><a href="../../index.html#faq">FAQ</a></li>
-      <li><a href="../../index.html#blog">Blog</a></li>
-      <li><a href="../../index.html#tools">Tools</a></li>
-      <li><a href="../../index.html#contact">Contact</a></li>
-      <li><a href="https://share.google/FcmXTN7BpxR9m3XoZ" target="_blank" rel="noopener">Brochure</a></li>
+<nav class="site-nav" aria-label="Main">
+  <div class="site-nav-inner">
+    <a href="/" class="site-nav-logo"><img src="/assets/logo.jpg" alt="DoryAngel home" width="181" height="38"></a>
+    <ul class="site-nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#pricing">Pricing</a></li>
+      <li><a href="/#testimonials">Reviews</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/#tools" aria-current="true">Tools</a></li>
     </ul>
-    <div class="da-divider"></div>
-    <a href="../../index.html#tools" class="da-back">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-      All Tools
-    </a>
-    <button class="da-nav-cta" id="headerBuyBtn" data-get-file>Get the free file</button>
-    <button class="da-hamburger" id="daHamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="daDrawer">
-      <svg width="20" height="14" viewBox="0 0 22 16" fill="none" aria-hidden="true">
-        <rect y="0" width="22" height="2.5" rx="1.25" fill="white"/>
-        <rect y="6.75" width="22" height="2.5" rx="1.25" fill="white"/>
-        <rect y="13.5" width="22" height="2.5" rx="1.25" fill="white"/>
-      </svg>
-    </button>
+    <button type="button" class="icon-btn" aria-label="Accessibility options" onclick="var uw=document.getElementById('userwayAccessibilityIcon');if(uw)uw.click();"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M20.5 7.6c-2.7.7-5.6 1-8.5 1s-5.8-.3-8.5-1l-.5 2c1.9.5 4 .8 6 1V22h2v-6h2v6h2V10.6c2-.2 4.1-.5 6-1z"/></svg></button>
+    <button type="button" class="btn" data-get-file>Get the free file</button>
+    <a class="btn only-after" href="/#contact">Free Rental Analysis</a>
+    <button type="button" class="icon-btn menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="siteDrawer"><svg width="22" height="16" viewBox="0 0 22 16" fill="currentColor" aria-hidden="true"><rect width="22" height="2.5" rx="1.25"/><rect y="6.75" width="22" height="2.5" rx="1.25"/><rect y="13.5" width="22" height="2.5" rx="1.25"/></svg></button>
   </div>
 </nav>
-
-<!-- DRAWER OVERLAY -->
-<div class="da-overlay" id="daOverlay" aria-hidden="true"></div>
-
-<!-- MOBILE DRAWER -->
-<div class="da-drawer" id="daDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
-  <div class="da-drawer-head">
-    <img src="../../assets/logo.jpg" alt="DoryAngel" height="36">
-    <button class="da-drawer-close" id="daDrawerClose" aria-label="Close menu">&#215;</button>
-  </div>
-  <a href="../../index.html#tools" class="da-drawer-back">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-    ← All Tools
-  </a>
-  <ul class="da-drawer-links">
-    <li><a href="../../index.html#services">Services</a></li>
-    <li><a href="../../index.html#about">About</a></li>
-    <li><a href="../../index.html#pricing">Pricing</a></li>
-    <li><a href="../../index.html#testimonials">Reviews</a></li>
-    <li><a href="../../index.html#faq">FAQ</a></li>
-    <li><a href="../../index.html#blog">Blog</a></li>
-    <li><a href="../../index.html#tools">Tools</a></li>
-    <li><a href="../../index.html#contact">Contact</a></li>
+<div class="site-overlay" id="siteOverlay"></div>
+<div class="site-drawer" id="siteDrawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <button type="button" class="icon-btn" id="menuClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#testimonials">Reviews</a></li>
+    <li><a href="/faq/">FAQ</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/#tools" aria-current="true">Tools</a></li>
+    <li><a href="/#contact">Contact</a></li>
   </ul>
-  <button class="da-drawer-cta" id="drawerBuyBtn" data-get-file>Get the free file</button>
+  <button type="button" class="btn" data-get-file>Get the free file</button>
+  <a class="btn only-after" href="/#contact">Free Rental Analysis</a>
+  <a class="tel" href="tel:+15168474999">Call (516) 847-4999</a>
 </div>
 
-<!-- HERO BANNER -->
-<section class="hero-banner">
-  <div class="hero-label">
-    <span style="color:#F0D9BE;">✦</span> Free for landlords
-  </div>
-  <h1>The spreadsheet your accountant<br>wishes you had</h1>
-  <p>Type in rent and expenses once. See your net profit by month and by property, and how your building's costs compare with the Bronx average.</p>
-  <div class="hero-chips">
-    <span class="hero-chip">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-      Excel, Numbers &amp; Google Sheets
-    </span>
-    <span class="hero-chip">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-      Instant download
-    </span>
-    <span class="hero-chip">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      No payment, no card
-    </span>
-  </div>
-</section>
-
-<!-- MAIN PRODUCT AREA -->
-<div class="product-wrap">
-
-  <!-- LEFT: carousel -->
-  <div class="carousel-col">
-    <!-- tab navigation -->
-    <div class="pm-tabs" id="pmTabs">
-      <button class="pm-tab pm-tab-on" data-i="0">📊 Annual</button>
-      <button class="pm-tab" data-i="1">🥧 Expenses</button>
-      <button class="pm-tab" data-i="2">📅 Monthly</button>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Free Property P&amp;L Spreadsheet</p>
+      <h1>Know who paid, what is due and <span class="line">what is left.<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.500C50 3 150 3 198 7" fill="none" stroke="#1A5BB5" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Rent, bills and expenses for all your buildings, in one Excel file. Type each payment once and the rest fills itself in.</p>
     </div>
 
-    <!-- carousel card -->
-    <div class="pm-card" id="premiumCard">
-      <div class="pm-accent-band"></div>
-      <div class="pm-section-bar" id="pmSectionBar">
-        <div class="pm-section-bar-l">
-          <span id="pmSlideIcon" style="font-size:16px;">📊</span>
-          <span class="pm-section-bar-title" id="pmSlideTitle">Annual Dashboard</span>
-        </div>
-        <span class="pm-section-bar-sub" id="pmSlideSub">The whole year at a glance</span>
-      </div>
+    <figure class="hero-pic">
+      <picture><source media="(max-width:860px)" srcset="/assets/tools/pl-overview-phone.webp" width="900" height="505"><img src="/assets/tools/pl-overview.webp" alt="The Overview sheet: rent due and received this month, profit, who owes rent, leases ending soon and bills due next month" width="1600" height="729" fetchpriority="high"></picture>
+      <figcaption>The Overview sheet, with sample data.</figcaption>
+    </figure>
 
-      <div class="pm-slides-wrap" id="pmSlidesWrap">
-
-        <!-- SLIDE 0: Annual Dashboard -->
-        <div class="pm-slide pm-active" id="pmSlide0">
-          <div class="pm-slide-kpi3">
-            <div class="pm-skpi green"><div class="pm-skpi-lbl">Total Income</div><div class="pm-skpi-val" data-countup="98400" data-prefix="$">$0</div></div>
-            <div class="pm-skpi red"><div class="pm-skpi-lbl">Expenses</div><div class="pm-skpi-val" data-countup="56220" data-prefix="$">$0</div></div>
-            <div class="pm-skpi blue"><div class="pm-skpi-lbl">Net Profit</div><div class="pm-skpi-val" data-countup="42180" data-prefix="$">$0</div></div>
-          </div>
-          <div class="pm-insight">
-            <span class="pm-insight-dot"></span>
-            <span>Sample numbers: 43% of the income was left after expenses</span>
-          </div>
-          <div class="pm-chart-lbl">Income vs Expenses · Full Year</div>
-          <div class="pm-legend" style="margin-bottom:5px;">
-            <span class="pm-legend-item"><span class="pm-legend-line" style="background:#15806A;"></span>Income</span>
-            <span class="pm-legend-item"><span class="pm-legend-line" style="background:#E8A08F;height:0;border-top:2.5px dashed #E8A08F;width:15px;"></span>Expenses</span>
-          </div>
-          <svg width="100%" viewBox="0 0 300 78" style="display:block;" id="pmAnnualChart">
-            <defs>
-              <linearGradient id="pmAnnArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#15806A" stop-opacity=".18"/>
-                <stop offset="100%" stop-color="#15806A" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line x1="0" y1="39" x2="300" y2="39" stroke="#E5E9F0" stroke-width="1"/>
-            <path id="pmAnnAreaPath" d="M0,66 L27,63 L55,61 L82,46 L109,45 L136,45 L164,43 L191,42 L218,40 L245,36 L273,31 L300,26 L300,78 L0,78 Z" fill="url(#pmAnnArea)" opacity="0" style="transition:opacity .8s ease .5s"/>
-            <path id="pmAnnInc" d="M0,66 L27,63 L55,61 L82,46 L109,45 L136,45 L164,43 L191,42 L218,40 L245,36 L273,31 L300,26" fill="none" stroke="#15806A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="540" stroke-dashoffset="540" style="transition:stroke-dashoffset 1.4s ease .15s"/>
-            <path d="M0,74 L27,74 L55,73 L82,74 L109,73 L136,72 L164,73 L191,72 L218,73 L245,71 L273,72 L300,71" fill="none" stroke="#E8A08F" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" opacity="0" id="pmAnnExp" style="transition:opacity .6s ease .9s"/>
-          </svg>
-        </div>
-
-        <!-- SLIDE 1: Expense Breakdown -->
-        <div class="pm-slide" id="pmSlide1">
-          <div class="pm-insight">
-            <span class="pm-insight-dot"></span>
-            <span>Sample numbers: mortgage interest is 38% of all expenses</span>
-          </div>
-          <div class="pm-chart-lbl">Expense Distribution</div>
-          <div style="display:flex;flex-direction:column;gap:5px;overflow:hidden;min-width:0;">
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="width:42px;font-size:10.5px;color:#2A3342;flex-shrink:0;font-weight:500;white-space:nowrap;">Mortgage</span><div class="pm-bar-track"><div class="pm-bar-fill" style="background:#2D6FE0;" data-w="100"></div></div><span style="width:24px;text-align:right;font-weight:700;font-size:10px;color:#2A3342;flex-shrink:0;">38%</span></div>
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="width:42px;font-size:10.5px;color:#2A3342;flex-shrink:0;font-weight:500;white-space:nowrap;">Repairs</span><div class="pm-bar-track"><div class="pm-bar-fill" style="background:#E8A08F;" data-w="50"></div></div><span style="width:24px;text-align:right;font-weight:700;font-size:10px;color:#2A3342;flex-shrink:0;">19%</span></div>
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="width:42px;font-size:10.5px;color:#2A3342;flex-shrink:0;font-weight:500;white-space:nowrap;">Tax</span><div class="pm-bar-track"><div class="pm-bar-fill" style="background:#15806A;" data-w="47"></div></div><span style="width:24px;text-align:right;font-weight:700;font-size:10px;color:#2A3342;flex-shrink:0;">18%</span></div>
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="width:42px;font-size:10.5px;color:#2A3342;flex-shrink:0;font-weight:500;white-space:nowrap;">Insur.</span><div class="pm-bar-track"><div class="pm-bar-fill" style="background:#C9A227;" data-w="32"></div></div><span style="width:24px;text-align:right;font-weight:700;font-size:10px;color:#2A3342;flex-shrink:0;">12%</span></div>
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="width:42px;font-size:10.5px;color:#2A3342;flex-shrink:0;font-weight:500;white-space:nowrap;">Mgmt</span><div class="pm-bar-track"><div class="pm-bar-fill" style="background:#8A9BA8;" data-w="24"></div></div><span style="width:24px;text-align:right;font-weight:700;font-size:10px;color:#2A3342;flex-shrink:0;">9%</span></div>
-          </div>
-        </div>
-
-        <!-- SLIDE 2: Monthly Drill-down -->
-        <div class="pm-slide" id="pmSlide2">
-          <div class="pm-month-pills">
-            <span class="pm-mpill">Jan</span><span class="pm-mpill">Feb</span><span class="pm-mpill">Mar</span><span class="pm-mpill active">Apr</span>
-            <span class="pm-mpill">May</span><span class="pm-mpill">Jun</span><span class="pm-mpill">Jul</span><span class="pm-mpill">Aug</span>
-            <span class="pm-mpill">Sep</span><span class="pm-mpill">Oct</span><span class="pm-mpill">Nov</span><span class="pm-mpill">Dec</span>
-          </div>
-          <div class="pm-slide-kpi2">
-            <div class="pm-skpi green"><div class="pm-skpi-lbl">Apr Income</div><div class="pm-skpi-val" data-countup="8050" data-prefix="$">$0</div></div>
-            <div class="pm-skpi red"><div class="pm-skpi-lbl">Apr Expenses</div><div class="pm-skpi-val" data-countup="1780" data-prefix="$">$0</div></div>
-            <div class="pm-skpi blue"><div class="pm-skpi-lbl">Net Profit</div><div class="pm-skpi-val" data-countup="6270" data-prefix="$">$0</div></div>
-            <div class="pm-skpi gold"><div class="pm-skpi-lbl">Margin</div><div class="pm-skpi-val" data-countup="77.9" data-suffix="%" data-decimals="1">0%</div></div>
-          </div>
-          <div class="pm-insight">
-            <span class="pm-insight-dot"></span>
-            <span>Sample numbers: pick any month to see its own totals</span>
-          </div>
-          <div class="pm-chart-lbl">Monthly Income Trend</div>
-          <svg width="100%" viewBox="0 0 300 44" style="display:block;">
-            <defs><linearGradient id="pmMonArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#15806A" stop-opacity=".18"/><stop offset="100%" stop-color="#15806A" stop-opacity="0"/></linearGradient></defs>
-            <path id="pmMonAreaPath" d="M0,47 L27,47 L55,46 L82,37 L109,35 L136,35 L164,35 L191,34 L218,33 L245,30 L273,25 L300,20 L300,48 L0,48 Z" fill="url(#pmMonArea)" opacity="0" style="transition:opacity .8s ease .5s"/>
-            <path id="pmMonInc" d="M0,47 L27,47 L55,46 L82,37 L109,35 L136,35 L164,35 L191,34 L218,33 L245,30 L273,25 L300,20" fill="none" stroke="#15806A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="540" stroke-dashoffset="540" style="transition:stroke-dashoffset 1.4s ease .2s"/>
-          </svg>
-        </div>
-
-        <div class="pm-watermark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#7A8D9B"><path d="M12 3l3 2 4 1 1 4 2 3-2 3-1 4-4 1-3 2-3-2-4-1-1-4-2-3 2-3 1-4 4-1z"/></svg>
-          <div>DoryAngel<br><span style="font-size:10px;letter-spacing:.05em;">Property Automation</span></div>
-        </div>
-      </div><!-- /pm-slides-wrap -->
-
-      <!-- nav controls -->
-      <div class="pm-nav">
-        <div class="pm-nav-row">
-          <button class="pm-nav-arrow" id="pmPrev" aria-label="Previous sheet">←</button>
-          <div class="pm-dots" id="pmDots">
-            <button class="pm-dot pm-dot-on" data-i="0" aria-label="Sheet 1"></button>
-            <button class="pm-dot" data-i="1" aria-label="Sheet 2"></button>
-            <button class="pm-dot" data-i="2" aria-label="Sheet 3"></button>
-          </div>
-          <button class="pm-nav-arrow" id="pmNext" aria-label="Next sheet">→</button>
-        </div>
-        <div class="pm-nav-caption" id="pmCaption"><span id="pmCaptionIcon">📊</span><span id="pmCaptionText">Annual Dashboard</span></div>
-      </div>
-    </div><!-- /pm-card -->
-    <p class="pl-illustration">Illustration with sample numbers. The spreadsheet looks a little different.</p>
-  </div><!-- /carousel-col -->
-
-  <!-- RIGHT: free sign-up. The file is free while we test demand (owner, 2026-12-30). -->
-  <div class="price-col" id="get-file">
-    <div class="price-panel">
-      <div class="price-panel-head">
-        <h2>Get the free spreadsheet</h2>
-        <p>Property P&amp;L Dashboard, Excel file</p>
-      </div>
-      <div class="price-panel-body">
-        <form id="plForm" class="pl-form" novalidate>
+    <!-- Free sign-up. The file is free while we test demand (owner, 2026-12-30). -->
+    <div class="card" id="get-file">
+        <form id="plForm" novalidate>
           <input type="hidden" name="access_key" value="6991fa6b-8f6c-4c24-9167-b7ee52026a98">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <input type="hidden" name="from_name" value="DoryAngel Website">
@@ -750,304 +236,125 @@
             <div id="plGoogleBtn"></div>
             <p class="pl-or"><span>or use your email</span></p>
           </div>
-          <label for="plName">First name <span class="pl-opt">(optional)</span></label>
-          <input type="text" id="plName" name="name" autocomplete="given-name" maxlength="80">
-          <label for="plEmail">Email</label>
+          <label for="plEmail">Your email</label>
           <input type="email" id="plEmail" name="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="plError">
-          <label for="plUnits">Units you own <span class="pl-opt">(optional)</span></label>
-          <select id="plUnits" name="units_owned">
-            <option value="">Choose</option><option>1</option><option>2-4</option><option>5-9</option><option>10 or more</option>
-          </select>
+          <div class="pair">
+            <div><label for="plName">First name</label><input type="text" id="plName" name="name" autocomplete="given-name" maxlength="80"></div>
+            <div><label for="plUnits">Units you own</label><select id="plUnits" name="units_owned"><option value="">Choose</option><option>1</option><option>2-4</option><option>5-9</option><option>10 or more</option></select></div>
+          </div>
           <p class="pl-error" id="plError" role="alert"></p>
-          <button type="submit" class="pm-buy-btn" id="plSubmit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Get the free file</button>
-          <p class="pl-note">Downloads on this page. We may write to you about the file. See our <a href="../../privacy.html">Privacy Policy</a>.</p>
+          <button type="submit" class="btn" id="plSubmit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Get the free file</button>
+          <p class="pl-note">Only the email is required. No payment. We may write to you about the file. <a href="/privacy.html">Privacy Policy</a></p>
         </form>
         <div id="plReady" class="pl-ready" tabindex="-1" hidden>
-          <h3>Your file is ready</h3>
-          <p>If the download did not start, use this button.</p>
-          <a href="../../assets/tools/property-dashboard.xlsx" class="pm-dl-btn" id="plDownload" download="Doryangel-Property-PnL-Dashboard.xlsx"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Download the file</a>
-          <p class="pl-next">Rather have someone else handle the building? <a href="../../index.html#contact">Get a free rental analysis</a>.</p>
+          <h2>Your file is ready</h2>
+          <p>It should be in your downloads. If not:</p>
+          <a href="/assets/tools/property-dashboard.xlsx" class="btn" id="plDownload" download="Doryangel-Property-PnL-Dashboard.xlsx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Download the file</a>
+          <ol>
+            <li>Open it on a computer and look around the sample data.</li>
+            <li>Read How To Use, then add your properties in Setup.</li>
+            <li>Fill in Rent Tracker and Bills once. After that, only log payments.</li>
+          </ol>
         </div>
-        <div class="panel-chips">
-          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Works in Excel, Numbers &amp; Google Sheets</div>
-          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Up to 50 properties</div>
-          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Comes with sample data you can clear</div>
-        </div>
-      </div>
     </div>
-  </div><!-- /price-col -->
+  </div>
+</section>
 
-</div><!-- /product-wrap -->
+<section class="section">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Set it up once</h3><p>Your properties, tenants, rents and regular bills. The sample data shows you how.</p></li>
+      <li><h3>Log each payment</h3><p>Rent in, bills out, all in one list. A check column tells you when something does not fit.</p></li>
+      <li><h3>Open the Overview</h3><p>Pick a month. See who owes, which bill is missing and how much is left.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section looks" id="inside">
+  <div class="wrap">
+    <div class="head"><h2>The questions it answers</h2></div>
+    <div class="tabs" role="tablist" aria-label="Sheets in the file">
+      <button type="button" role="tab" id="tab-rent" aria-controls="panel-rent" aria-selected="true">Who owes rent</button>
+      <button type="button" role="tab" id="tab-bills" aria-controls="panel-bills" aria-selected="false" tabindex="-1">Which bill is missing</button>
+      <button type="button" role="tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1">Am I over budget</button>
+      <button type="button" role="tab" id="tab-bronx" aria-controls="panel-bronx" aria-selected="false" tabindex="-1">How I compare</button>
+    </div>
+    <div class="view" role="tabpanel" id="panel-rent" aria-labelledby="tab-rent">
+      <p>Log a payment once. Each apartment turns green when it is paid and orange when it is short, and you see how much every tenant still owes.</p>
+      <figure><picture><source media="(max-width:480px)" srcset="/assets/tools/pl-rent-phone.webp" width="900" height="557"><img src="/assets/tools/pl-rent.webp" alt="Rent Tracker sheet: apartments with rent due, paid, still owed and a green or orange cell for each month" width="1500" height="650" loading="lazy"></picture><figcaption>Rent Tracker sheet, sample data. Part of the sheet.</figcaption></figure>
+    </div>
+    <div class="view" role="tabpanel" id="panel-bills" aria-labelledby="tab-bills" hidden>
+      <p>List your regular bills once. The calendar shows what is due each month, and marks in orange a bill you did not enter yet.</p>
+      <figure><picture><source media="(max-width:480px)" srcset="/assets/tools/pl-bills-phone.webp" width="900" height="496"><img src="/assets/tools/pl-bills.webp" alt="Bills sheet: a calendar of mortgage, tax, insurance and water bills with a missing water bill marked in orange" width="1500" height="600" loading="lazy"></picture><figcaption>Bills sheet, sample data. Part of the sheet.</figcaption></figure>
+    </div>
+    <div class="view" role="tabpanel" id="panel-budget" aria-labelledby="tab-budget" hidden>
+      <p>Set a plan for the year. See what you spent on each category, what is left, and where you went over.</p>
+      <figure><picture><source media="(max-width:480px)" srcset="/assets/tools/pl-budget-phone.webp" width="900" height="554"><img src="/assets/tools/pl-budget.webp" alt="Budget sheet: plan, spent and left for each expense category, with three categories marked over the plan" width="1500" height="654" loading="lazy"></picture><figcaption>Budget sheet, sample data.</figcaption></figure>
+    </div>
+    <div class="view" role="tabpanel" id="panel-bronx" aria-labelledby="tab-bronx" hidden>
+      <p>See what your building costs per unit, next to the average Bronx owners reported to the city.</p>
+      <figure><picture><source media="(max-width:480px)" srcset="/assets/tools/pl-bronx-phone.webp" width="900" height="306"><img src="/assets/tools/pl-bronx.webp" alt="Bronx Comparison sheet: cost per unit a month for a sample building next to the Bronx average" width="1500" height="771" loading="lazy"></picture><figcaption>Bronx Comparison sheet, sample data.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <!-- BRONX COMPARISON: figures from the file's sample building and the NYC RGB 2026 I&E Study (keep in step with the xlsx) -->
-<section class="section" id="bronx-comparison">
-  <div class="section-lbl">What makes it different</div>
-  <h2>Is your building expensive to run?</h2>
-  <p class="section-sub">A regular spreadsheet only adds up your own numbers. This one puts them next to the Bronx average.</p>
-  <div class="bx-wrap">
-    <table class="bx-table">
-      <caption>Sample building: 12 units, built before 1974. Dollars per unit, per month.</caption>
-      <thead><tr><th scope="col">Cost</th><th scope="col">You</th><th scope="col">Bronx</th><th scope="col">What it means</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Heating fuel</th><td>$155</td><td>$139</td><td>About average</td></tr>
-        <tr><th scope="row">Repairs, cleaning</th><td>$250</td><td>$224</td><td>About average</td></tr>
-        <tr><th scope="row">Insurance</th><td>$167</td><td>$122</td><td><span class="bx-hi">Higher than average</span></td></tr>
-        <tr class="bx-total"><th scope="row">Total, no mortgage</th><td>$1,129</td><td>$1,061</td><td>About average</td></tr>
-      </tbody>
-    </table>
-    <p class="bx-note">Bronx figures: <a href="https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/03/2026-IE-Study-Final.pdf" target="_blank" rel="noopener">NYC Rent Guidelines Board, 2026 Income and Expense Study</a>. They are 2024 costs, reported by owners of buildings with 11 units or more and at least one rent stabilized apartment. For smaller buildings, use them as a rough guide.</p>
+<section class="section bronx" id="bronx-comparison">
+  <div class="wrap">
+    <div class="txt">
+      <h2>Is your building expensive to run?</h2>
+      <p>A regular spreadsheet only adds up your own numbers. This one puts them next to the Bronx average.</p>
+      <p class="src">Bronx figures: <a href="https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/03/2026-IE-Study-Final.pdf" target="_blank" rel="noopener">NYC Rent Guidelines Board, 2026 Income and Expense Study</a>. They are 2024 costs, reported by owners of buildings with 11 units or more and at least one rent stabilized apartment. For smaller buildings, use them as a rough guide.</p>
+    </div>
+    <div class="bx">
+      <table>
+        <caption>Sample building: 12 units, built before 1974. Dollars per unit, per month.</caption>
+        <thead><tr><th scope="col">Cost</th><th scope="col">You</th><th scope="col">Bronx</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Heating fuel</th><td>$155</td><td>$139</td></tr>
+          <tr><th scope="row">Repairs, cleaning</th><td>$250</td><td>$224</td></tr>
+          <tr><th scope="row">Insurance <span class="hi">(higher)</span></th><td class="hi">$167</td><td>$122</td></tr>
+          <tr class="sum"><th scope="row">Total, no mortgage</th><td>$1,129</td><td>$1,061</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
-<!-- WHAT'S INSIDE SECTION -->
 <section class="section">
-  <div class="section-lbl">Inside the file</div>
-  <h2>9 working sheets</h2>
-  <p class="section-sub">Plus a setup sheet and a short how-to. You type in one place and the dashboards update.</p>
-  <div class="sheets-grid">
-    <div class="sheet-row">
-      <div class="sheet-icon">📝</div>
-      <div class="sheet-info">
-        <h3>Transactions</h3>
-        <p>One list for all rent and expenses. Pick the property and category; the dashboards add it up.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">📊</div>
-      <div class="sheet-info">
-        <h3>Annual Dashboard</h3>
-        <p>Income, expenses, net profit and margin for the year, by month and by category. Also the cash left after loan principal and big upgrades.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">📅</div>
-      <div class="sheet-info">
-        <h3>Monthly Dashboard</h3>
-        <p>Pick a month to see its totals and how each property did.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🏘️</div>
-      <div class="sheet-info">
-        <h3>Property Dashboard</h3>
-        <p>All your properties side by side, ranked by net profit.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🔧</div>
-      <div class="sheet-info">
-        <h3>Work Orders</h3>
-        <p>Repairs by property and unit, with vendor, status and cost. It reminds you when a repair cost is not in your totals yet.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">✅</div>
-      <div class="sheet-info">
-        <h3>To-Do List</h3>
-        <p>Lease renewals, inspections and filings, with due dates and priority.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🏙️</div>
-      <div class="sheet-info">
-        <h3>Bronx Comparison</h3>
-        <p>What each building costs per unit, next to the average Bronx owners reported to the city.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">💰</div>
-      <div class="sheet-info">
-        <h3>Investment Calculator</h3>
-        <p>Cap rate, cash flow and cash-on-cash return for a property you want to buy.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🚗</div>
-      <div class="sheet-info">
-        <h3>Mileage Tracker</h3>
-        <p>Trips to your properties and the tax deduction. IRS rates for 2025 to 2027 are built in.</p>
-      </div>
-    </div>
+  <div class="wrap">
+    <div class="head"><h2>What is in the file</h2><p>13 working sheets, plus a setup sheet and a short how-to. Room for 1,000 entries a year, enough for about 50 apartments. Opens in Excel or Google Sheets.</p></div>
+    <ul class="groups">
+      <li><h3>Run it</h3><p class="names">Overview, Rent Tracker, Bills, Budget</p><p>Who owes, what is due next, which leases end soon and what is left in your pocket.</p></li>
+      <li><h3>Record it</h3><p class="names">Transactions, Work Orders, To-Do List, Mileage Tracker</p><p>One list for all money in and out. Repairs, tasks and trips have their own lists.</p></li>
+      <li><h3>Understand it</h3><p class="names">Annual, Monthly and Property dashboards, Bronx Comparison</p><p>Income, expenses and net profit for the year, for a month and for each building.</p></li>
+      <li><h3>Plan the next one</h3><p class="names">Investment Calculator</p><p>Cap rate, cash flow and cash-on-cash return for a property you think of buying.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- WHO IT'S FOR SECTION -->
-<section class="section" style="padding-top:0;">
-  <div class="section-lbl">Who it's for</div>
-  <h2>This is for you if…</h2>
-  <p class="section-sub">You look after the building yourself and want the numbers in one place.</p>
-  <div class="for-who-grid">
-    <div class="for-who-card">
-      <div class="check">🏠</div>
-      <h3>You manage 1–10 units yourself</h3>
-      <p>Too small for property management software, too much to keep in your head.</p>
-    </div>
-    <div class="for-who-card">
-      <div class="check">📉</div>
-      <h3>Tax season stresses you out</h3>
-      <p>Year totals by category are ready for your accountant, so you are not hunting through bank statements in April.</p>
-    </div>
-    <div class="for-who-card">
-      <div class="check">💸</div>
-      <h3>You've ever had a surprise expense hit hard</h3>
-      <p>Log every cost as it comes in and you can see which building and which month it came from.</p>
-    </div>
+<section class="section last">
+  <div class="wrap">
+    <div><h2>Start the year with your numbers in order</h2>
+    <p>Free. Made for owners who look after the building themselves.</p>
+    <button type="button" class="btn" id="finalBuyBtn" data-get-file><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Get the free file</button>
+    <a class="btn only-after" href="/#contact">Rather have us handle it? Free Rental Analysis</a></div>
   </div>
 </section>
+</main>
 
-<!-- FINAL CTA -->
-<section class="final-cta">
-  <h2>Ready to know exactly where<br>your money goes?</h2>
-  <p>Free download. Works in the spreadsheet you already have.</p>
-  <button class="final-buy-btn" id="finalBuyBtn" data-get-file>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-    Get the free file
-  </button>
-</section>
-
-<!-- SITE FOOTER -->
-<footer class="site-footer">
-  <p>© 2026 DoryAngel Property Management · Bronx, NY</p>
-  <div class="footer-links">
-    <a href="../../index.html">Home</a>
-    <a href="../../privacy.html">Privacy</a>
-    <a href="../../terms.html">Terms</a>
-    <a href="../../index.html#tools">← All Tools</a>
+<footer>
+  <div class="wrap">
+    <p>© 2026 DoryAngel Property Management · Bronx, NY</p>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/#tools">All Tools</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/accessibility.html">Accessibility</a></nav>
   </div>
 </footer>
 
-<!-- MOBILE STICKY BUY BAR -->
-<div class="mobile-buy-bar" id="mobileBuyBar">
-  <div class="mobile-buy-bar-info">
-    <strong>Property P&amp;L Dashboard</strong>
-    <span>Free · Instant download</span>
-  </div>
-  <button class="mobile-buy-bar-btn" id="mobileBuyBtn" data-get-file>
-    Get the file
-  </button>
-</div>
+<div class="bar" id="mobileBar"><button type="button" class="btn" id="mobileBuyBtn" data-get-file>Get the free file</button></div>
 
 <script>
 (function () {
-  /* ── COUNTUP ── */
-  function countUp(el, target, dur, prefix, suffix, decimals) {
-    prefix = prefix || ''; suffix = suffix || ''; decimals = decimals || 0; dur = dur || 1400;
-    var start, raf;
-    function tick(t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var val = target * eased;
-      el.textContent = prefix + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-      if (p < 1) raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-  }
-
-  /* ── SLIDE DATA ── */
-  var SLIDES = [
-    { icon: '📊', title: 'Annual Dashboard',   sub: 'The whole year at a glance',              caption: 'Annual Dashboard' },
-    { icon: '🥧', title: 'Expense Breakdown',  sub: 'Know where every dollar is going',        caption: 'Expense Breakdown' },
-    { icon: '📅', title: 'Monthly Dashboard',  sub: 'Drill into any single month',             caption: 'Monthly Drill-down' },
-  ];
-
-  var cur = 0, timer, visible = false, paused = false;
-  var slideEls = [
-    document.getElementById('pmSlide0'),
-    document.getElementById('pmSlide1'),
-    document.getElementById('pmSlide2'),
-  ];
-  var dots = document.querySelectorAll('#pmDots .pm-dot');
-  var tabs = document.querySelectorAll('#pmTabs .pm-tab');
-
-  function playSlideAnimations(idx) {
-    var slide = slideEls[idx]; if (!slide) return;
-    slide.querySelectorAll('[data-countup]').forEach(function (el) {
-      countUp(el, parseFloat(el.dataset.countup), 1400, el.dataset.prefix || '', el.dataset.suffix || '', parseFloat(el.dataset.decimals || '0'));
-    });
-    if (idx === 0) {
-      var inc = document.getElementById('pmAnnInc'), area = document.getElementById('pmAnnAreaPath'), exp = document.getElementById('pmAnnExp');
-      if (inc) inc.style.strokeDashoffset = '0';
-      if (area) area.style.opacity = '1';
-      if (exp) exp.style.opacity = '1';
-    }
-    if (idx === 1) {
-      slide.querySelectorAll('.pm-bar-fill').forEach(function (bar) { bar.style.width = bar.dataset.w + '%'; });
-    }
-    if (idx === 2) {
-      var minc = slide.querySelector('#pmMonInc'), marea = slide.querySelector('#pmMonAreaPath');
-      if (minc) minc.style.strokeDashoffset = '0';
-      if (marea) marea.style.opacity = '1';
-    }
-  }
-
-  function resetSlideAnimations(idx) {
-    var slide = slideEls[idx]; if (!slide) return;
-    slide.querySelectorAll('[data-countup]').forEach(function (el) {
-      el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || '');
-    });
-    if (idx === 0) {
-      var inc = document.getElementById('pmAnnInc'), area = document.getElementById('pmAnnAreaPath'), exp = document.getElementById('pmAnnExp');
-      if (inc) inc.style.strokeDashoffset = '540';
-      if (area) area.style.opacity = '0';
-      if (exp) exp.style.opacity = '0';
-    }
-    if (idx === 1) {
-      slide.querySelectorAll('.pm-bar-fill').forEach(function (bar) { bar.style.width = '0'; });
-    }
-    if (idx === 2) {
-      var minc = slide.querySelector('#pmMonInc'), marea = slide.querySelector('#pmMonAreaPath');
-      if (minc) minc.style.strokeDashoffset = '540';
-      if (marea) marea.style.opacity = '0';
-    }
-  }
-
-  function goTo(n) {
-    var prev = cur;
-    cur = (n + SLIDES.length) % SLIDES.length;
-    var si = document.getElementById('pmSlideIcon'), st = document.getElementById('pmSlideTitle'), ss = document.getElementById('pmSlideSub');
-    var ci = document.getElementById('pmCaptionIcon'), ct = document.getElementById('pmCaptionText');
-    if (si) si.textContent = SLIDES[cur].icon;
-    if (st) st.textContent = SLIDES[cur].title;
-    if (ss) ss.textContent = SLIDES[cur].sub;
-    if (ci) ci.textContent = SLIDES[cur].icon;
-    if (ct) ct.textContent = SLIDES[cur].caption;
-    slideEls.forEach(function (el, i) {
-      if (!el) return;
-      if (i === cur) { el.classList.add('pm-active'); if (visible) setTimeout(function () { playSlideAnimations(cur); }, 50); }
-      else { el.classList.remove('pm-active'); resetSlideAnimations(i); }
-    });
-    dots.forEach(function (d, i) { d.classList.toggle('pm-dot-on', i === cur); });
-    tabs.forEach(function (t, i) { t.classList.toggle('pm-tab-on', i === cur); });
-  }
-
-  function startTimer() {
-    clearInterval(timer);
-    timer = setInterval(function () { if (!paused) goTo(cur + 1); }, 4200);
-  }
-
-  document.getElementById('pmPrev').addEventListener('click', function () { goTo(cur - 1); startTimer(); });
-  document.getElementById('pmNext').addEventListener('click', function () { goTo(cur + 1); startTimer(); });
-  dots.forEach(function (d) { d.addEventListener('click', function () { goTo(parseInt(d.dataset.i)); startTimer(); }); });
-  tabs.forEach(function (t) { t.addEventListener('click', function () { goTo(parseInt(t.dataset.i)); startTimer(); }); });
-
-  var carousel = document.getElementById('premiumCard');
-  if (carousel) {
-    ['mouseenter','touchstart'].forEach(function(ev){ carousel.addEventListener(ev, function(){ paused=true; }, { passive:true }); });
-    ['mouseleave','touchend'].forEach(function(ev){ carousel.addEventListener(ev, function(){ paused=false; }, { passive:true }); });
-  }
-
-  if (typeof IntersectionObserver !== 'undefined') {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !visible) {
-        visible = true; playSlideAnimations(cur); startTimer(); io.disconnect();
-      }
-    }, { threshold: 0.2 });
-    io.observe(document.getElementById('premiumCard'));
-  } else {
-    setTimeout(function () { visible = true; playSlideAnimations(cur); startTimer(); }, 600);
-  }
-
   /* ── FREE FILE: sign up, then download ──
      Each sign-up is emailed to the office through Web3Forms, like the other site forms.
      A failed send never blocks the visitor: the file is free, so they still get it. */
@@ -1086,7 +393,9 @@
       .catch(function () { ga('pl_signup_failed', method); })
       .then(function () {
         plForm.hidden = true; plReady.hidden = false;
+        document.body.classList.add('has-file');   // hides every other "get the file" button
         plReady.focus({ preventScroll: true });
+        document.getElementById('get-file').scrollIntoView({ block: 'center' });
         plDownload.click();
       });
   }
@@ -1135,48 +444,67 @@
     document.head.appendChild(g);
   }
 
-  // Every other button on the page leads to the form (or to the file, once signed up).
+  // Every other button on the page leads to the form. They disappear once the file is here.
   Array.prototype.forEach.call(document.querySelectorAll('[data-get-file]'), function (btn) {
     btn.addEventListener('click', function () {
-      closeDrawer();
-      document.getElementById('get-file').scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      (plForm.hidden ? plDownload : plEmail).focus({ preventScroll: true });
+      setDrawer(false);
+      document.getElementById('get-file').scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      plEmail.focus({ preventScroll: true });
     });
   });
 
-  /* ── MOBILE DRAWER ── */
-  var daOverlay  = document.getElementById('daOverlay');
-  var daDrawer   = document.getElementById('daDrawer');
-  var daOpen     = document.getElementById('daHamburger');
-  var daClose    = document.getElementById('daDrawerClose');
-
-  function openDrawer() {
-    daDrawer.classList.add('open');
-    daOverlay.classList.add('open');
-    daOverlay.setAttribute('aria-hidden','false');
-    daOpen && daOpen.setAttribute('aria-expanded','true');
-    document.body.style.overflow = 'hidden';
+  /* ── MENU ── */
+  var drawer = document.getElementById('siteDrawer'), overlay = document.getElementById('siteOverlay');
+  var openBtn = document.getElementById('menuOpen'), closeBtn = document.getElementById('menuClose');
+  function setDrawer(open) {
+    if (drawer.classList.contains('is-open') === open) return;
+    drawer.classList.toggle('is-open', open); overlay.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    (open ? closeBtn : openBtn).focus();
   }
-  function closeDrawer() {
-    daDrawer.classList.remove('open');
-    daOverlay.classList.remove('open');
-    daOverlay.setAttribute('aria-hidden','true');
-    daOpen && daOpen.setAttribute('aria-expanded','false');
-    document.body.style.overflow = '';
-  }
-  if (daOpen)    daOpen.addEventListener('click', openDrawer);
-  if (daClose)   daClose.addEventListener('click', closeDrawer);
-  if (daOverlay) daOverlay.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', function(e) { if (e.key==='Escape') closeDrawer(); });
+  openBtn.addEventListener('click', function () { setDrawer(true); });
+  closeBtn.addEventListener('click', function () { setDrawer(false); });
+  overlay.addEventListener('click', function () { setDrawer(false); });
+  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setDrawer(false); });
+  drawer.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setDrawer(false); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(drawer.querySelectorAll('a, button'), function (x) { return x.offsetParent; });
+    var edge = e.shiftKey ? f[0] : f[f.length - 1];
+    if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+  });
 
+  /* ── SHEET TABS ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { var n = tabs[(i + step + tabs.length) % tabs.length]; pick(n); n.focus(); }
+    });
+  });
+
+  /* ── PHONE BAR: only while no other "get the file" button is on screen ── */
+  var bar = document.getElementById('mobileBar'), seen = {};
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { seen[x.target.id] = x.isIntersecting; });
+      bar.classList.toggle('on', !seen['get-file'] && !seen.finalBuyBtn && !document.body.classList.contains('has-file'));
+    });
+    io.observe(document.getElementById('get-file')); io.observe(document.getElementById('finalBuyBtn'));
+  }
 })();
 </script>
 <script src="/analytics.js"></script>
-<!-- UserWay accessibility widget. Deliberately WITHOUT the
-     #userwayAccessibilityIcon off-screen park rule used on index.html and the
-     landing pages: those carry their own in-nav accessibility button, this page
-     does not, so UserWay's own floating icon is the only trigger here and must
-     stay visible. This page has no other fixed corner element to collide with. -->
+<!-- UserWay accessibility widget. This page has its own accessibility button in the header, so the floating icon is parked off-screen (see the CSS). -->
 <script>
 (function(d){
   var s = d.createElement("script");

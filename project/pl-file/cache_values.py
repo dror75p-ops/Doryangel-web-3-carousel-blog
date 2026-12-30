@@ -19,6 +19,7 @@ for it in zi.namelist():
             if e is None: e = etree.SubElement(c, ns + 'v')
             c.attrib.pop('t', None)
             if v is None: v = ''
+            if isinstance(v, (datetime.date, datetime.datetime)): v = (v - datetime.datetime(1899, 12, 30)).days
             if isinstance(v, str):
                 if v.startswith('#'): bad.append((ws.title, c.get('r'), v))
                 c.set('t', 'str')
