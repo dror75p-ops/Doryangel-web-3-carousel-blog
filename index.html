@@ -919,12 +919,13 @@ picture { display: contents; }
 .da-reputation__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,1.8vw,24px); align-items: stretch; }
 .da-reputation__card { min-width: 0; position: relative; display: flex; flex-direction: column; background: #fff; color: var(--navy); padding: clamp(20px,2vw,28px); border: 1px solid #dce4ef; border-top: 4px solid #b9cce2; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
 .da-reputation__card--featured { border-top-color: #d4a647; background: linear-gradient(180deg,#fffcf4 0,#fff 34%); }
-.da-reputation__source { display:flex; flex-direction:column; gap: 5px; min-height: 76px; }
+.da-reputation__source { display:flex; flex-direction:column; gap: 5px; }
 .da-reputation__source h3 { margin: 0; font-size: 18px; line-height: 1.28; font-weight: 700; overflow-wrap: anywhere; }
 .da-reputation__type { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
-.da-reputation__metric { padding: 12px 0 17px; min-height: 126px; border-bottom: 1px solid var(--grey-mid); }
+.da-reputation__metric { padding: 12px 0 17px; border-bottom: 1px solid var(--grey-mid); }
 .da-reputation__figure { font-family: 'DM Serif Display',serif; font-size: clamp(38px,4vw,49px); line-height: 1.04; font-weight: 400; color: var(--navy); display: block; font-variant-numeric: lining-nums; }
 .da-reputation__card--featured .da-reputation__figure { color: #80560b; }
+.da-reputation__versus { font-size: .5em; color: #48576c; }
 .da-reputation__metric-description { display: block; margin: 6px 0 8px; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .da-reputation__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; color: #48576c; font-size: 13px; }
 .da-reputation__rating strong { color: var(--navy); }
@@ -941,26 +942,27 @@ picture { display: contents; }
 .da-reputation__link span { flex-shrink:0; font-size:16px; }
 .da-reputation__link:hover { background: var(--blue-dim); }
 .da-reputation__link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.da-reputation__jump:focus-visible { outline: 3px solid #d4a647; outline-offset: 3px; }
+.da-reputation__cta { display:flex; justify-content:center; margin-top: 24px; }
 .da-reputation__note { color:#d9e3f2; font-size:13px; line-height:1.6; text-align:center; margin: 16px auto 0; max-width: 790px; }
-.da-reputation__note + .da-reputation__note { margin-top:4px; }
-.da-reputation__jump { color: #c5ddff; text-decoration:underline; text-underline-offset: 3px; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding: 5px 8px; font-size: 14px; font-weight: 600; }
 .da-reputation__comparison { margin: 0 0 16px; }
 .da-reputation__comparison-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 9px 0 4px; font-size:13px; line-height:1.4; color:#374b65; }
 .da-reputation__comparison-row strong { color:var(--navy); }
 .da-reputation__bar { height: 8px; border-radius: 8px; background:#e5eaf1; overflow:hidden; }
-.da-reputation__bar span { display:block; height:100%; border-radius:8px; background:#ae8131; }
-.da-reputation__bar--benchmark span { background:#8291a6; }
+.da-reputation__bar span { display:block; height:100%; border-radius:8px; background:#8f6716; }
+.da-reputation__bar--benchmark span { background:#66778f; }
 @media (min-width: 801px) and (max-width: 1099px) {
   .da-reputation__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .da-reputation__card--featured { grid-column: 1 / -1; }
-  .da-reputation__card--featured .da-reputation__source, .da-reputation__card--featured .da-reputation__metric, .da-reputation__card--featured .da-reputation__date { min-height:0; }
+  .da-reputation__card--featured .da-reputation__date { min-height:0; }
 }
 @media (max-width: 800px) {
   .da-reputation__grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
-  .da-reputation__source, .da-reputation__metric, .da-reputation__date { min-height:0; }
+  .da-reputation__date { min-height:0; }
+  .da-reputation__themes, .da-reputation__detail, .da-reputation__comparison { display: none; }
   .da-reputation__card { padding: 20px; }
-  .da-reputation__metric { padding-top: 12px; }
+  .da-reputation__metric { padding: 10px 0 12px; }
+  .da-reputation__copy { margin: 12px 0; }
+  .da-reputation__footer { padding-top: 10px; }
   .da-reputation { margin-bottom: 38px; padding-bottom: 30px; }
 }
 @media (max-width: 360px) { .da-reputation__card { padding: 17px; } }
@@ -3262,8 +3264,10 @@ retell-chat-web-component {
 <!-- TESTIMONIALS -->
 <section class="testimonials-section" id="testimonials">
   <div class="section-inner">
-    <!-- DAWEB-03 Reputation & Trust: dated source evidence; no aggregate review total -->
-    <div class="da-reputation" aria-labelledby="reputation-heading">
+    <!-- DAWEB-03 Reputation & Trust: dated source evidence. No review counts on the cards: the
+         sources disagree (19 on Google, 20 in both directories) and visible counts were removed
+         site-wide at the owner's request (2026-11-08). -->
+    <div class="da-reputation" role="region" aria-labelledby="reputation-heading">
       <header class="da-reputation__intro">
         <h2 class="section-title" id="reputation-heading">Our reputation speaks for itself.</h2>
         <p class="da-reputation__lede">Public rankings and customer experiences — with links to the original sources.</p>
@@ -3277,7 +3281,7 @@ retell-chat-web-component {
           <div class="da-reputation__metric">
             <span class="da-reputation__figure">1st</span>
             <span class="da-reputation__metric-description">First listed in the Bronx · 18 companies</span>
-            <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span><strong>5.0 / 5</strong> · 20 reviews</span></div>
+            <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span><strong>5.0 / 5</strong> average rating</span></div>
           </div>
           <p class="da-reputation__copy"><strong>What the featured review highlights</strong>Professional service, quick responses and a commitment to the needs of both landlords and tenants.</p>
           <ul class="da-reputation__themes" aria-label="Featured review themes"><li>Responsiveness</li><li>Professionalism</li><li>Tenant care</li></ul>
@@ -3296,11 +3300,11 @@ retell-chat-web-component {
           <div class="da-reputation__metric">
             <span class="da-reputation__figure">5.0 / 5</span>
             <span class="da-reputation__metric-description">Google Business Profile · Bronx</span>
-            <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span>19 Google reviews</span></div>
+            <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span>5-star rated</span></div>
           </div>
           <p class="da-reputation__copy"><strong>What customers appreciate</strong>Dependable communication, efficient handling of issues and peace of mind when a professional team handles day-to-day management.</p>
           <ul class="da-reputation__themes" aria-label="Featured customer review themes"><li>Reliability</li><li>Peace of mind</li><li>Communication</li></ul>
-          <p class="da-reputation__detail"><strong>An owner’s experience · Tisha Tucker, 2025</strong>After managing her own property for years, she described the relief of handing the work to a reliable team. Paraphrase of the featured review.</p>
+          <p class="da-reputation__detail"><strong>Tisha Tucker · Google review, 2025</strong>“I was managing the property myself for many years and it was such a relief and weight off my back to have a professional team handle everything.”</p>
           <div class="da-reputation__footer">
             <p class="da-reputation__date">Profile checked <time datetime="2026-12-30">Dec 30, 2026</time>. Summary from featured reviews.</p>
             <a class="da-reputation__link" href="https://share.google/tTIEyy7qxx4bKm1Zo" target="_blank" rel="noopener noreferrer" aria-label="Read the Google customer reviews (opens in a new tab)">Read Google reviews <span aria-hidden="true">↗</span></a>
@@ -3313,26 +3317,26 @@ retell-chat-web-component {
             <span class="da-reputation__type">New York directory comparison</span>
           </div>
           <div class="da-reputation__metric">
-            <span class="da-reputation__figure">#25</span>
-            <span class="da-reputation__metric-description">Out of 290 New York managers in its directory</span>
-            <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span><strong>5.0 / 5</strong> · 20 Google reviews</span></div>
+            <span class="da-reputation__figure">5.0 <span class="da-reputation__versus">vs</span> 4.2</span>
+            <span class="da-reputation__metric-description">Our Google rating vs the New York average</span>
+            <div class="da-reputation__rating"><span>Ranked <strong>#25 of 290</strong> New York managers</span></div>
           </div>
           <p class="da-reputation__copy"><strong>What the directory’s review summary says</strong>Reliable service, prompt communication, professionalism and careful attention to detail.</p>
           <ul class="da-reputation__themes" aria-label="Directory review summary themes"><li>Reliability</li><li>Attention to detail</li></ul>
-          <div class="da-reputation__comparison" aria-label="Google rating comparison: DoryAngel 5.0 out of 5; New York directory average 4.2 out of 5">
+          <div class="da-reputation__comparison" role="img" aria-label="Google rating comparison: DoryAngel 5.0 out of 5; New York directory average 4.2 out of 5">
             <div class="da-reputation__comparison-row"><span>DoryAngel (Google)</span><strong>5.0</strong></div>
             <div class="da-reputation__bar" aria-hidden="true"><span style="width:100%"></span></div>
             <div class="da-reputation__comparison-row"><span>New York directory average</span><strong>4.2</strong></div>
             <div class="da-reputation__bar da-reputation__bar--benchmark" aria-hidden="true"><span style="width:84%"></span></div>
           </div>
           <div class="da-reputation__footer">
-            <p class="da-reputation__date">Directory counts updated <time datetime="2026-12">Dec 2026</time>. Rating sourced from Google.</p>
+            <p class="da-reputation__date">Ranking updated <time datetime="2026-12">Dec 2026</time>. Google rating checked by the directory <time datetime="2026-10">Oct 2026</time>.</p>
             <a class="da-reputation__link" href="https://thepropertymanagementdirectory.com/ny/new-york/doryangel-property-management/" target="_blank" rel="noopener noreferrer" aria-label="View The Property Management Directory profile (opens in a new tab)">View original profile <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
-      <p class="da-reputation__note">Rankings use each directory’s own methods. Review counts may overlap. Summaries are paraphrased, not a separate service audit.</p>
-      <p class="da-reputation__note"><a class="da-reputation__jump" href="#reviewsCarousel">Explore individual customer reviews ↓</a></p>
+      <p class="da-reputation__note">Rankings use each directory’s own methods, and all three ratings may draw on the same reviews. Summaries are paraphrased.</p>
+      <div class="da-reputation__cta"><a href="#contact" class="btn-on-navy">Get My Free Rental Analysis</a></div>
     </div>
 
     <div class="section-label">Google Reviews</div>
