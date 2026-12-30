@@ -911,42 +911,59 @@ picture { display: contents; }
 .testimonials-section .section-title { color: white; }
 .testimonials-section .section-sub { color: rgba(255,255,255,0.75); }
 
-/* DAWEB-03 reputation evidence — scoped to existing testimonials section */
-.da-reputation { margin: 0 auto 56px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.16); }
-.da-reputation__intro { text-align: center; max-width: 740px; margin: 0 auto 24px; }
-.da-reputation__intro .section-title { margin-bottom: 10px; }
-.da-reputation__lede { color: #d9e3f2; font-size: 16px; line-height: 1.6; }
-.da-reputation__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: stretch; }
-.da-reputation__card { min-width: 0; display: flex; flex-direction: column; background: #fff; color: var(--navy); padding: 24px; border: 1px solid #dce4ef; border-radius: var(--radius); box-shadow: 0 4px 18px rgba(0,0,0,.14); }
-.da-reputation__card--featured { border-top: 4px solid #d4a647; padding-top: 21px; }
-.da-reputation__source { display:flex; flex-direction:column; gap: 4px; min-height: 67px; }
-.da-reputation__source h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
-.da-reputation__type { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-.da-reputation__metric { padding: 12px 0 16px; min-height: 111px; border-bottom: 1px solid var(--grey-mid); }
-.da-reputation__figure { font-family: 'DM Serif Display',serif; font-size: clamp(34px,4vw,46px); line-height: 1.08; font-weight: 400; color: var(--navy); display: block; }
-.da-reputation__metric-description { display: block; margin: 5px 0 6px; font-size: 14px; font-weight: 700; line-height: 1.35; }
-.da-reputation__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; color: var(--text-muted); font-size: 12px; }
-.da-reputation__stars { color: #8a5d09; letter-spacing: 1px; font-size: 15px; white-space: nowrap; }
-.da-reputation__copy { margin: 16px 0 10px; font-size: 14px; line-height: 1.65; color: var(--text); }
-.da-reputation__copy strong { display: block; margin-bottom: 5px; color: var(--navy); font-size: 13px; }
-.da-reputation__themes { display:flex; flex-wrap:wrap; gap: 5px; list-style:none; padding:0; margin: 0 0 14px; }
-.da-reputation__themes li { padding: 4px 8px; font-size: 12px; font-weight: 600; background: var(--blue-dim); color: #174577; border-radius: 5px; line-height: 1.35; }
-.da-reputation__detail { padding: 11px 12px; margin: 0 0 14px; background: var(--grey-light); border-left: 3px solid #c8d7e9; color: #374b65; font-size: 12px; line-height: 1.6; }
-.da-reputation__detail strong { display:block; color: var(--navy); margin-bottom: 3px; }
-.da-reputation__footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--grey-mid); }
-.da-reputation__date { margin:0 0 10px; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-.da-reputation__link { display:flex; align-items:center; justify-content:space-between; gap: 6px; min-height:44px; padding: 9px 12px; border: 1.5px solid var(--blue); border-radius:8px; color:var(--blue); font-size:13px; font-weight:700; text-decoration:none; line-height:1.35; }
+/* DAWEB-03 Reputation & Trust — scoped polish, no changes to surrounding sections */
+.da-reputation { margin: 0 auto 56px; padding-bottom: 42px; border-bottom: 1px solid rgba(255,255,255,.16); }
+.da-reputation__intro { text-align: center; max-width: 740px; margin: 0 auto clamp(20px,3vw,32px); }
+.da-reputation__intro .section-title { margin-bottom: 9px; }
+.da-reputation__lede { color: #d9e3f2; font-size: clamp(15px,1.5vw,17px); line-height: 1.65; }
+.da-reputation__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,1.8vw,24px); align-items: stretch; }
+.da-reputation__card { min-width: 0; position: relative; display: flex; flex-direction: column; background: #fff; color: var(--navy); padding: clamp(20px,2vw,28px); border: 1px solid #dce4ef; border-top: 4px solid #b9cce2; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+.da-reputation__card--featured { border-top-color: #d4a647; background: linear-gradient(180deg,#fffcf4 0,#fff 34%); }
+.da-reputation__source { display:flex; flex-direction:column; gap: 5px; min-height: 76px; }
+.da-reputation__source h3 { margin: 0; font-size: 18px; line-height: 1.28; font-weight: 700; overflow-wrap: anywhere; }
+.da-reputation__type { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+.da-reputation__metric { padding: 12px 0 17px; min-height: 126px; border-bottom: 1px solid var(--grey-mid); }
+.da-reputation__figure { font-family: 'DM Serif Display',serif; font-size: clamp(38px,4vw,49px); line-height: 1.04; font-weight: 400; color: var(--navy); display: block; font-variant-numeric: lining-nums; }
+.da-reputation__card--featured .da-reputation__figure { color: #80560b; }
+.da-reputation__metric-description { display: block; margin: 6px 0 8px; font-size: 14px; font-weight: 700; line-height: 1.4; }
+.da-reputation__rating { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; color: #48576c; font-size: 13px; }
+.da-reputation__rating strong { color: var(--navy); }
+.da-reputation__stars { color: #8a5d09; letter-spacing: 1px; font-size: 16px; white-space: nowrap; }
+.da-reputation__copy { margin: 17px 0 12px; font-size: 15px; line-height: 1.65; color: var(--text); }
+.da-reputation__copy strong { display: block; margin-bottom: 5px; color: var(--navy); font-size: 14px; font-weight: 700; line-height: 1.4; }
+.da-reputation__themes { display:flex; flex-wrap:wrap; gap: 6px; list-style:none; padding:0; margin: 0 0 16px; }
+.da-reputation__themes li { padding: 4px 9px; font-size: 12px; font-weight: 600; background: var(--blue-dim); color: #174577; border-radius: 5px; line-height: 1.4; }
+.da-reputation__detail { padding: 12px 13px; margin: 0 0 16px; background: var(--grey-light); border-left: 3px solid #c8d7e9; border-radius: 0 7px 7px 0; color: #374b65; font-size: 13px; line-height: 1.6; }
+.da-reputation__detail strong { display:block; color: var(--navy); margin-bottom: 4px; }
+.da-reputation__footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--grey-mid); }
+.da-reputation__date { margin:0 0 12px; font-size: 13px; color: var(--text-muted); line-height: 1.45; min-height: 38px; }
+.da-reputation__link { display:flex; align-items:center; justify-content:space-between; gap: 8px; min-height:48px; padding: 10px 13px; border: 1.5px solid var(--blue); border-radius:8px; color:var(--blue); background:#fff; font-size:14px; font-weight:700; text-decoration:none; line-height:1.35; }
+.da-reputation__link span { flex-shrink:0; font-size:16px; }
 .da-reputation__link:hover { background: var(--blue-dim); }
-.da-reputation__link:focus-visible, .da-reputation__jump:focus-visible { outline: 3px solid #d4a647; outline-offset: 3px; }
-.da-reputation__note { color:#d9e3f2; font-size:12px; line-height:1.6; text-align:center; margin: 15px auto 0; max-width: 790px; }
-.da-reputation__jump { color: #c5ddff; text-decoration:underline; text-underline-offset: 3px; display:inline-flex; align-items:center; min-height:44px; padding: 4px 2px; font-size: 14px; font-weight: 600; }
-.da-reputation__comparison { margin: 0 0 14px; }
-.da-reputation__comparison-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 3px; font-size:12px; color:#374b65; }
-.da-reputation__bar { height: 7px; border-radius: 8px; background:#e5eaf1; overflow:hidden; }
+.da-reputation__link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.da-reputation__jump:focus-visible { outline: 3px solid #d4a647; outline-offset: 3px; }
+.da-reputation__note { color:#d9e3f2; font-size:13px; line-height:1.6; text-align:center; margin: 16px auto 0; max-width: 790px; }
+.da-reputation__note + .da-reputation__note { margin-top:4px; }
+.da-reputation__jump { color: #c5ddff; text-decoration:underline; text-underline-offset: 3px; display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding: 5px 8px; font-size: 14px; font-weight: 600; }
+.da-reputation__comparison { margin: 0 0 16px; }
+.da-reputation__comparison-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 9px 0 4px; font-size:13px; line-height:1.4; color:#374b65; }
+.da-reputation__comparison-row strong { color:var(--navy); }
+.da-reputation__bar { height: 8px; border-radius: 8px; background:#e5eaf1; overflow:hidden; }
 .da-reputation__bar span { display:block; height:100%; border-radius:8px; background:#ae8131; }
 .da-reputation__bar--benchmark span { background:#8291a6; }
-@media(max-width: 900px) { .da-reputation__card { padding: 19px; } .da-reputation__card--featured { padding-top:16px; } }
-@media(max-width: 760px) { .da-reputation__grid { grid-template-columns: minmax(0,1fr); gap: 14px; } .da-reputation__source, .da-reputation__metric { min-height:0; } .da-reputation__metric { padding-top: 12px; } .da-reputation { margin-bottom: 42px; padding-bottom: 32px; } }
+@media (min-width: 801px) and (max-width: 1099px) {
+  .da-reputation__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .da-reputation__card--featured { grid-column: 1 / -1; }
+  .da-reputation__card--featured .da-reputation__source, .da-reputation__card--featured .da-reputation__metric, .da-reputation__card--featured .da-reputation__date { min-height:0; }
+}
+@media (max-width: 800px) {
+  .da-reputation__grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .da-reputation__source, .da-reputation__metric, .da-reputation__date { min-height:0; }
+  .da-reputation__card { padding: 20px; }
+  .da-reputation__metric { padding-top: 12px; }
+  .da-reputation { margin-bottom: 38px; padding-bottom: 30px; }
+}
+@media (max-width: 360px) { .da-reputation__card { padding: 17px; } }
 
 /* Google badge */
 .google-rating-badge {
@@ -3249,7 +3266,7 @@ retell-chat-web-component {
     <div class="da-reputation" aria-labelledby="reputation-heading">
       <header class="da-reputation__intro">
         <h2 class="section-title" id="reputation-heading">Our reputation speaks for itself.</h2>
-        <p class="da-reputation__lede">What customers and public directories say about DoryAngel. Explore the original sources for yourself.</p>
+        <p class="da-reputation__lede">Public rankings and customer experiences — with links to the original sources.</p>
       </header>
       <div class="da-reputation__grid">
         <article class="da-reputation__card da-reputation__card--featured" aria-labelledby="reputation-industry">
@@ -3259,7 +3276,7 @@ retell-chat-web-component {
           </div>
           <div class="da-reputation__metric">
             <span class="da-reputation__figure">1st</span>
-            <span class="da-reputation__metric-description">Listed first in the Bronx · 18 companies listed</span>
+            <span class="da-reputation__metric-description">First listed in the Bronx · 18 companies</span>
             <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span><strong>5.0 / 5</strong> · 20 reviews</span></div>
           </div>
           <p class="da-reputation__copy"><strong>What the featured review highlights</strong>Professional service, quick responses and a commitment to the needs of both landlords and tenants.</p>
@@ -3281,11 +3298,11 @@ retell-chat-web-component {
             <span class="da-reputation__metric-description">Google Business Profile · Bronx</span>
             <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span>19 Google reviews</span></div>
           </div>
-          <p class="da-reputation__copy"><strong>What featured customers appreciate</strong>Dependable communication, efficient handling of issues and peace of mind when a professional team handles day-to-day management.</p>
+          <p class="da-reputation__copy"><strong>What customers appreciate</strong>Dependable communication, efficient handling of issues and peace of mind when a professional team handles day-to-day management.</p>
           <ul class="da-reputation__themes" aria-label="Featured customer review themes"><li>Reliability</li><li>Peace of mind</li><li>Communication</li></ul>
           <p class="da-reputation__detail"><strong>An owner’s experience · Tisha Tucker, 2025</strong>After managing her own property for years, she described the relief of handing the work to a reliable team. Paraphrase of the featured review.</p>
           <div class="da-reputation__footer">
-            <p class="da-reputation__date">Profile checked <time datetime="2026-12-30">Dec 30, 2026</time>. Summary based on featured reviews below.</p>
+            <p class="da-reputation__date">Profile checked <time datetime="2026-12-30">Dec 30, 2026</time>. Summary from featured reviews.</p>
             <a class="da-reputation__link" href="https://share.google/tTIEyy7qxx4bKm1Zo" target="_blank" rel="noopener noreferrer" aria-label="Read the Google customer reviews (opens in a new tab)">Read Google reviews <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -3300,7 +3317,7 @@ retell-chat-web-component {
             <span class="da-reputation__metric-description">Out of 290 New York managers in its directory</span>
             <div class="da-reputation__rating"><span class="da-reputation__stars" aria-hidden="true">★★★★★</span><span><strong>5.0 / 5</strong> · 20 Google reviews</span></div>
           </div>
-          <p class="da-reputation__copy"><strong>What the directory’s review summary highlights</strong>Reliable service, prompt communication, professionalism and careful attention to detail.</p>
+          <p class="da-reputation__copy"><strong>What the directory’s review summary says</strong>Reliable service, prompt communication, professionalism and careful attention to detail.</p>
           <ul class="da-reputation__themes" aria-label="Directory review summary themes"><li>Reliability</li><li>Attention to detail</li></ul>
           <div class="da-reputation__comparison" aria-label="Google rating comparison: DoryAngel 5.0 out of 5; New York directory average 4.2 out of 5">
             <div class="da-reputation__comparison-row"><span>DoryAngel (Google)</span><strong>5.0</strong></div>
@@ -3314,8 +3331,8 @@ retell-chat-web-component {
           </div>
         </article>
       </div>
-      <p class="da-reputation__note">Rankings reflect each directory’s own method and listed businesses. Review counts may overlap. Summaries are paraphrased from the indicated sources, not a separate service audit.</p>
-      <p class="da-reputation__note"><a class="da-reputation__jump" href="#reviewsCarousel">See individual customer reviews below ↓</a></p>
+      <p class="da-reputation__note">Rankings use each directory’s own methods. Review counts may overlap. Summaries are paraphrased, not a separate service audit.</p>
+      <p class="da-reputation__note"><a class="da-reputation__jump" href="#reviewsCarousel">Explore individual customer reviews ↓</a></p>
     </div>
 
     <div class="section-label">Google Reviews</div>
