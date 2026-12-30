@@ -30,6 +30,7 @@ const FORBIDDEN = [
   [/\$[23],000[–-]\$8,000/, 'unsubstantiated savings range'],
   [/340\+[^A-Za-z]*(?:<[^>]*>)*\s*Bronx landlords enrolled/i, 'no source for this enrollment count'],
   [/avoidable HPD fines|Today Only<|M\. Rivera/i, 'unsourced fine total, fake deadline or unverified quote (removed from the calendar 2026-12-30)'],
+  [/delivered (?:free )?(?:on the 1st|every month|to your inbox on the 1st)|Monthly inbox delivery|(?:first|monthly) reminder arrives/i, 'the monthly calendar email is not running (Make 5546729); say "coming soon"'],
   [/avg\. additional deductions found/i, 'no source for an average deduction amount'],
 ];
 const PAGES = [
