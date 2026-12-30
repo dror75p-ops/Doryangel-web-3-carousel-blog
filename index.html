@@ -2000,9 +2000,9 @@ footer {
 .tools-premium-wrap { margin: 0 auto; max-width: 384px; width: 100%; }
 /* Feature row pairs the Tax Checklist card with the animated widget so neither
    strands alone in the left column of the 3-col tools grid. */
-.tools-feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; margin-top: 24px; }
+.tools-feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; margin-top: 24px; }
 .tools-feature-row .tool-card { margin: 0; }
-.tools-feature-row .tools-hero-widget { display: flex; justify-content: center; }
+.tools-feature-row .tools-hero-widget { grid-column: 1 / -1; display: flex; justify-content: center; }
 @media (max-width: 900px) { .tools-feature-row { grid-template-columns: 1fr; } }
 
 /* bottom CTA strip */
@@ -2208,30 +2208,12 @@ footer {
 .pm-bar-fill { height:100%; border-radius:999px; width:0; transition:width .9s cubic-bezier(.4,0,.2,1); }
 .pm-slide.pm-active .pm-bar-fill { /* width set inline per bar */ }
 
-/* checkout modal */
-.pm-overlay { position:fixed; inset:0; z-index:9999; background:rgba(20,28,38,.55); backdrop-filter:blur(4px); display:grid; place-items:center; padding:20px; }
-.pm-overlay.hidden { display:none; }
-.pm-modal-box { width:min(420px,92vw); background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); animation:popIn .35s cubic-bezier(.34,1.56,.64,1); }
-.pm-modal-head { background:linear-gradient(135deg,#2E6FA8,#1A5BB5); padding:22px 26px; color:#fff; position:relative; }
-.pm-modal-head h4 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:24px; text-transform:uppercase; letter-spacing:.02em; margin:0 0 4px; }
-.pm-modal-head p { opacity:.85; font-size:13.5px; margin:0; }
-.pm-modal-close { position:absolute; top:14px; right:16px; background:rgba(255,255,255,.2); border:none; color:#fff; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:18px; display:grid; place-items:center; }
-.pm-modal-body { padding:24px 26px; }
-.pm-modal-sep { height:1px; background:#E5E9F0; margin:14px 0 18px; }
-.pm-pp-btn { display:flex; align-items:center; justify-content:center; gap:2px; width:100%; border:none; cursor:pointer; background:#FFC439; border-radius:24px; padding:13px 24px; text-decoration:none; box-shadow:0 3px 10px rgba(0,48,135,.18); transition:box-shadow .2s,transform .2s; }
-.pm-pp-btn:hover { box-shadow:0 8px 22px rgba(0,48,135,.28); transform:translateY(-2px); }
-.pm-pp-logo { font-family:'DM Sans',sans-serif; font-weight:700; font-size:17px; font-style:italic; }
-.pm-pp-logo b { color:#003087; } .pm-pp-logo em { color:#009CDE; font-style:normal; }
-.pm-pp-text { font-family:'DM Sans',sans-serif; font-weight:600; font-size:14px; color:#1a1a1a; margin-left:6px; }
-.pm-dl-btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:linear-gradient(135deg,#2E6FA8,#1A5BB5); color:#fff; padding:13px 26px; border-radius:12px; font-weight:700; font-size:15px; box-shadow:0 8px 22px rgba(46,111,168,.35); }
 
 /* reduced-motion: disable all PM card animations */
 @media (prefers-reduced-motion: reduce) {
   .pm-badge-star, .pm-particle, .pm-buy-btn, .pm-buy-btn .shine { animation: none !important; }
   .pm-slide, .pm-bar-fill, #pmAnnInc, #pmAnnAreaPath, #pmAnnExp,
   #pmMonInc, #pmMonAreaPath, #pmDonut { transition: none !important; }
-  .pm-modal-box { animation: none !important; }
-  .pm-overlay { animation: none !important; }
 }
 
 /* compact KPI snapshot replacing the carousel in the section card */
@@ -2501,46 +2483,6 @@ retell-chat-web-component {
   </div>
 </div>
 
-<!-- Property P&L Dashboard checkout modal -->
-<div class="pm-overlay hidden" id="pmModal" role="dialog" aria-modal="true" aria-label="Purchase Property P&L Dashboard">
-  <div class="pm-modal-box" id="pmModalBox">
-    <div class="pm-modal-head">
-      <button class="pm-modal-close" id="pmModalClose" aria-label="Close">×</button>
-      <h4 id="pmModalTitle">Property P&amp;L Dashboard</h4>
-      <p id="pmModalSub">Excel toolkit · instant download</p>
-    </div>
-    <div class="pm-modal-body" id="pmModalBody">
-      <!-- state 0: pay -->
-      <div id="pmPayState">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-          <span style="color:#6B7280;font-size:14px;">One-time payment</span>
-          <span><span style="text-decoration:line-through;color:#A0A4AB;margin-right:8px;font-size:15px;">$79</span><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;color:#232323;">$29.99</span></span>
-        </div>
-        <div class="pm-modal-sep"></div>
-        <a href="https://www.paypal.com/ncp/payment/SJQMKQEPFSQMC" target="_blank" rel="noopener" class="pm-pp-btn" id="pmPaypalLink">
-          <span class="pm-pp-logo"><b>Pay</b><em>Pal</em></span>
-          <span class="pm-pp-text">Checkout — $29.99</span>
-        </a>
-        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:13px;color:#6B7280;font-size:12px;"><span>🔒</span> Secure checkout via PayPal · cards accepted</div>
-        <!-- shown after PayPal tab opens: confirm payment then reveal download -->
-        <div id="pmConfirmRow" style="display:none;margin-top:14px;border-top:1px solid #E5E9F0;padding-top:14px;text-align:center;">
-          <div style="font-size:12.5px;color:#6B7280;margin-bottom:10px;">Completed your payment? Tap below to get your file.</div>
-          <button id="pmConfirmBtn" style="border:none;cursor:pointer;background:linear-gradient(135deg,#2E6FA8,#1A5BB5);color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:14px;padding:11px 24px;border-radius:10px;width:100%;">I've paid — get my download →</button>
-        </div>
-      </div>
-      <!-- state 1: download -->
-      <div id="pmDlState" style="display:none;text-align:center;">
-        <div style="font-size:13px;color:#6B7280;line-height:1.5;margin-bottom:16px;">PayPal opened in a new tab. Complete the $29.99 payment there, then download your file:</div>
-        <a href="assets/tools/property-dashboard.xlsx" download="Doryangel-Property-PnL-Dashboard.xlsx" class="pm-dl-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-          Download Excel File
-        </a>
-        <div style="color:#6B7280;font-size:11.5px;margin-top:11px;">.xlsx · works in Excel, Numbers &amp; Google Sheets</div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- FAQPage structured data — mirrors the visible #faq section for Google rich results -->
 <script type="application/ld+json">
 {
@@ -2650,6 +2592,9 @@ retell-chat-web-component {
           </a>
           <a href="./tax-checklist/" class="nav-dd-link">
             <span class="dd-dot" style="background:#1A5BB5;"></span> Bronx Landlord Tax Checklist <span class="nav-dd-tag" style="background:#EBF3FD;color:#1A5BB5;">Free</span>
+          </a>
+          <a href="/tools/pl-dashboard/" class="nav-dd-link">
+            <span class="dd-dot" style="background:#1A5BB5;"></span> Property P&amp;L Spreadsheet <span class="nav-dd-tag" style="background:#EBF3FD;color:#1A5BB5;">Free</span>
           </a>
           <a href="flat-fee-vs-commission/" class="nav-dd-link">
             <span class="dd-dot" style="background:#1A5BB5;"></span> Flat-Fee Savings Calculator <span class="nav-dd-tag" style="background:#EBF3FD;color:#1A5BB5;">Free</span>
@@ -2766,6 +2711,16 @@ retell-chat-web-component {
       <div class="drawer-tool-card-body">
         <div class="drawer-tool-card-title">Bronx Landlord Tax Checklist <span style="font-size:9px;font-weight:700;background:#EBF3FD;color:#1A5BB5;padding:1px 5px;border-radius:3px;margin-left:4px;">Free</span></div>
         <div class="drawer-tool-card-sub">28 deductions NYC landlords commonly miss</div>
+      </div>
+      <svg class="drawer-tool-card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 8h6M9 5l3 3-3 3"/></svg>
+    </a>
+    <a href="/tools/pl-dashboard/" class="drawer-tool-card">
+      <div class="drawer-tool-card-icon" style="background:#EBF3FD;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1A5BB5" stroke-width="1.8" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+      </div>
+      <div class="drawer-tool-card-body">
+        <div class="drawer-tool-card-title">Property P&amp;L Spreadsheet <span style="font-size:9px;font-weight:700;background:#EBF3FD;color:#1A5BB5;padding:1px 5px;border-radius:3px;margin-left:4px;">Free</span></div>
+        <div class="drawer-tool-card-sub">Rent, expenses and net profit in one file</div>
       </div>
       <svg class="drawer-tool-card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 8h6M9 5l3 3-3 3"/></svg>
     </a>
@@ -4197,6 +4152,26 @@ the Google-reviews block, and the toolkit moved below it. Data: 3-4 inquiries/mo
         <div class="tool-trust-meta">Free · Updated for 2026 · No credit card</div>
       </div>
 
+      <!-- Property P&L spreadsheet: free while we test demand (owner, 2026-12-30) -->
+      <div class="tool-card">
+        <div class="tool-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+        </div>
+        <span class="tool-tag">Free</span>
+        <h3>Property P&amp;L Spreadsheet</h3>
+        <p>Type in rent and expenses once, and see net profit for the year, for each month and for each property. Also logs repairs, tasks and mileage.</p>
+        <div class="pm-chips" style="margin-top:-2px;">
+          <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 50 properties</span>
+          <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Excel &amp; Google Sheets</span>
+          <span class="pm-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Instant download</span>
+        </div>
+        <a href="/tools/pl-dashboard/" class="btn-primary" style="margin-top:auto;width:fit-content;display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
+          Get the Spreadsheet
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <div class="tool-trust-meta">Free · Quick sign-up · No credit card</div>
+      </div>
+
       <!-- DAWEB-40: replace the animation only; no changes to the adjacent card or CTA. -->
       <div class="tools-hero-widget">
         <style>
@@ -4899,244 +4874,6 @@ async function handleFormSubmit(e) {
 })();
 </script>
 
-<!-- ===== PROPERTY P&L DASHBOARD CARD ===== -->
-<script>
-(function () {
-  // Carousel lives on /tools/pl-dashboard/ — skip if not present
-  if (!document.getElementById('pmCarousel')) return;
-
-  // --- countup helper ---
-  function countUp(el, target, dur, prefix, suffix, decimals) {
-    prefix = prefix || ''; suffix = suffix || ''; decimals = decimals || 0; dur = dur || 1400;
-    var start, raf;
-    function tick(t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var val = target * eased;
-      el.textContent = prefix + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-      if (p < 1) raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-  }
-
-  // --- slide data ---
-  var SLIDES = [
-    { icon: '📊', title: 'Annual Dashboard',          sub: 'The whole year at a glance',              caption: 'Annual Dashboard' },
-    { icon: '🥧', title: 'Expense Breakdown',         sub: 'Know where every dollar is going',        caption: 'Expense Breakdown' },
-    { icon: '📅', title: 'Monthly Dashboard',         sub: 'Drill into any single month',             caption: 'Monthly Drill-down' },
-    { icon: '📈', title: 'Month-over-Month',          sub: 'See exactly where income grew or dipped', caption: 'Month-over-Month' },
-  ];
-
-  var cur = 0, timer, visible = false, paused = false;
-  var wrap = document.getElementById('pmSlidesWrap');
-  var dots = document.querySelectorAll('#pmDots .pm-dot');
-  var slideEls = [
-    document.getElementById('pmSlide0'),
-    document.getElementById('pmSlide1'),
-    document.getElementById('pmSlide2'),
-    document.getElementById('pmSlide3'),
-  ];
-
-  function playSlideAnimations(idx) {
-    var slide = slideEls[idx];
-    if (!slide) return;
-
-    // countup numbers
-    slide.querySelectorAll('[data-countup]').forEach(function (el) {
-      countUp(el, parseFloat(el.dataset.countup), 1400, el.dataset.prefix || '', el.dataset.suffix || '', parseFloat(el.dataset.decimals || '0'));
-    });
-
-    if (idx === 0) {
-      // annual chart
-      var inc = document.getElementById('pmAnnInc');
-      var area = document.getElementById('pmAnnAreaPath');
-      var exp = document.getElementById('pmAnnExp');
-      if (inc) inc.style.strokeDashoffset = '0';
-      if (area) area.style.opacity = '1';
-      if (exp) exp.style.opacity = '1';
-    }
-    if (idx === 1) {
-      // donut
-      var donut = document.getElementById('pmDonut');
-      if (donut) donut.style.background = 'conic-gradient(#2D6FE0 0% 38%, #E8A08F 38% 57%, #15806A 57% 75%, #C9A227 75% 87%, #8A9BA8 87% 96%, #DDE3EC 96% 100%)';
-      // bars
-      slide.querySelectorAll('.pm-bar-fill').forEach(function (bar) {
-        bar.style.width = bar.dataset.w + '%';
-      });
-    }
-    if (idx === 2) {
-      // monthly chart
-      var minc = slide.querySelector('#pmMonInc');
-      var marea = slide.querySelector('#pmMonAreaPath');
-      if (minc) minc.style.strokeDashoffset = '0';
-      if (marea) marea.style.opacity = '1';
-    }
-    if (idx === 3) {
-      // MoM bars
-      slide.querySelectorAll('[data-h]').forEach(function (bar) {
-        bar.style.height = bar.dataset.h + 'px';
-      });
-    }
-  }
-
-  function resetSlideAnimations(idx) {
-    var slide = slideEls[idx];
-    if (!slide) return;
-    slide.querySelectorAll('[data-countup]').forEach(function (el) {
-      var pref = el.dataset.prefix || '';
-      var suf = el.dataset.suffix || '';
-      el.textContent = pref + '0' + suf;
-    });
-    if (idx === 0) {
-      var inc = document.getElementById('pmAnnInc');
-      var area = document.getElementById('pmAnnAreaPath');
-      var exp = document.getElementById('pmAnnExp');
-      if (inc) inc.style.strokeDashoffset = '540';
-      if (area) area.style.opacity = '0';
-      if (exp) exp.style.opacity = '0';
-    }
-    if (idx === 1) {
-      var donut = document.getElementById('pmDonut');
-      if (donut) donut.style.background = 'conic-gradient(#E5E9F0 0% 100%)';
-      slide.querySelectorAll('.pm-bar-fill').forEach(function (bar) { bar.style.width = '0'; });
-    }
-    if (idx === 2) {
-      var minc = slide.querySelector('#pmMonInc');
-      var marea = slide.querySelector('#pmMonAreaPath');
-      if (minc) minc.style.strokeDashoffset = '540';
-      if (marea) marea.style.opacity = '0';
-    }
-    if (idx === 3) {
-      slide.querySelectorAll('[data-h]').forEach(function (bar) { bar.style.height = '0'; });
-    }
-  }
-
-  function goTo(n) {
-    var prev = cur;
-    cur = (n + SLIDES.length) % SLIDES.length;
-
-    // update section bar
-    var slideIcon = document.getElementById('pmSlideIcon');
-    var slideTitle = document.getElementById('pmSlideTitle');
-    var slideSub = document.getElementById('pmSlideSub');
-    var captionIcon = document.getElementById('pmCaptionIcon');
-    var captionText = document.getElementById('pmCaptionText');
-    if (slideIcon) slideIcon.textContent = SLIDES[cur].icon;
-    if (slideTitle) slideTitle.textContent = SLIDES[cur].title;
-    if (slideSub) slideSub.textContent = SLIDES[cur].sub;
-    if (captionIcon) captionIcon.textContent = SLIDES[cur].icon;
-    if (captionText) captionText.textContent = SLIDES[cur].caption;
-
-    // swap slides
-    slideEls.forEach(function (el, i) {
-      if (!el) return;
-      if (i === cur) {
-        el.classList.add('pm-active');
-        if (visible) setTimeout(function () { playSlideAnimations(cur); }, 50);
-      } else {
-        el.classList.remove('pm-active');
-        resetSlideAnimations(i);
-      }
-    });
-
-    // dots
-    dots.forEach(function (d, i) { d.classList.toggle('pm-dot-on', i === cur); });
-  }
-
-  function startTimer() {
-    clearInterval(timer);
-    timer = setInterval(function () { if (!paused) goTo(cur + 1); }, 4200);
-  }
-
-  // wire nav
-  var prevBtn = document.getElementById('pmPrev');
-  var nextBtn = document.getElementById('pmNext');
-  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(cur - 1); startTimer(); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(cur + 1); startTimer(); });
-  dots.forEach(function (d) {
-    d.addEventListener('click', function () { goTo(parseInt(d.dataset.i)); startTimer(); });
-  });
-
-  // pause on hover/touch
-  var carousel = document.getElementById('pmCarousel');
-  if (carousel) {
-    ['mouseenter', 'touchstart'].forEach(function (ev) {
-      carousel.addEventListener(ev, function () { paused = true; }, { passive: true });
-    });
-    ['mouseleave', 'touchend'].forEach(function (ev) {
-      carousel.addEventListener(ev, function () { paused = false; }, { passive: true });
-    });
-  }
-
-  // IntersectionObserver: trigger animations when card scrolls into view
-  var card = document.getElementById('premiumCard');
-  if (card && typeof IntersectionObserver !== 'undefined') {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting && !visible) {
-        visible = true;
-        playSlideAnimations(cur);
-        startTimer();
-        io.disconnect();
-      }
-    }, { threshold: 0.25 });
-    io.observe(card);
-  } else if (card) {
-    // fallback for old browsers
-    setTimeout(function () { visible = true; playSlideAnimations(cur); startTimer(); }, 600);
-  }
-
-  // --- checkout modal ---
-  var modal = document.getElementById('pmModal');
-  var buyBtn = document.getElementById('pmBuyBtn');
-  var closeBtn = document.getElementById('pmModalClose');
-  var paypalLink = document.getElementById('pmPaypalLink');
-  var payState = document.getElementById('pmPayState');
-  var dlState = document.getElementById('pmDlState');
-  var confirmRow = document.getElementById('pmConfirmRow');
-  var confirmBtn = document.getElementById('pmConfirmBtn');
-  var modalTitle = document.getElementById('pmModalTitle');
-  var modalSub = document.getElementById('pmModalSub');
-
-  function openModal() {
-    if (!modal) return;
-    if (payState) payState.style.display = '';
-    if (confirmRow) confirmRow.style.display = 'none';
-    if (dlState) dlState.style.display = 'none';
-    if (modalTitle) modalTitle.textContent = 'Property P&L Dashboard';
-    if (modalSub) modalSub.textContent = 'Excel toolkit · instant download';
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    setTimeout(function () { if (closeBtn) closeBtn.focus(); }, 50);
-  }
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.add('hidden');
-    document.body.style.overflow = '';
-  }
-
-  if (buyBtn) buyBtn.addEventListener('click', openModal);
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  // PayPal clicked: show "I've paid" confirmation row (don't auto-reveal download)
-  if (paypalLink) paypalLink.addEventListener('click', function () {
-    setTimeout(function () { if (confirmRow) confirmRow.style.display = ''; }, 300);
-  });
-  // Confirmation button: switch to download state
-  if (confirmBtn) confirmBtn.addEventListener('click', function () {
-    if (payState) payState.style.display = 'none';
-    if (dlState) dlState.style.display = '';
-    if (modalTitle) modalTitle.textContent = 'Download your file';
-    if (modalSub) modalSub.textContent = 'Thank you! Your Excel file is ready.';
-  });
-
-  // close on Escape
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeModal();
-  });
-})();
-</script>
-
 <script src="./blog-loader.js" defer></script>
 <script src="/lead-source.js" defer></script>
 
@@ -5689,16 +5426,14 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 <script>
-/* Click tracking (DAWEB-24): meeting bookings, P&L checkout and download. GA4 only, no personal data. */
+/* Click tracking (DAWEB-24): meeting bookings. GA4 only, no personal data.
+   The P&L file's own events are sent by /tools/pl-dashboard/. */
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a, button') : null;
   if (!a || typeof gtag === 'undefined') return;
   var href = a.getAttribute('href') || '', name = null, label = '';
   /* phone_click (and whatsapp_click) are sent by /lead-source.js on every page. */
   if (href.indexOf('cal.com/') !== -1) { name = 'booking_click'; label = 'cal_com'; }
-  else if (a.id === 'pmPaypalLink') { name = 'pl_checkout_click'; label = 'paypal'; }
-  else if (a.id === 'pmConfirmBtn') { name = 'pl_payment_confirm_click'; label = 'i_have_paid'; }
-  else if (href.indexOf('property-dashboard.xlsx') !== -1) { name = 'pl_download'; label = 'xlsx'; }
   if (!name) return;
   try { gtag('event', name, { event_category: 'engagement', event_label: label }); } catch (err) {}
 }, true);
