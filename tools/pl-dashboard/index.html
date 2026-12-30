@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Property P&L Dashboard for NYC Landlords | DoryAngel</title>
-  <meta name="description" content="Track rent, expenses, and net profit across up to 50 properties. 4,153 live formulas across 8 dashboard sheets. One-time $29.99. Built for Bronx and NYC landlords.">
+  <title>Free Property P&L Spreadsheet for NYC Landlords | DoryAngel</title>
+  <meta name="description" content="Free Excel spreadsheet for Bronx and NYC landlords. Track rent, expenses and net profit by month and by property, for up to 50 properties. Google Sheets works too.">
   <link rel="canonical" href="https://www.doryangel.com/tools/pl-dashboard/">
-  <meta property="og:title" content="Property P&L Dashboard for NYC Landlords | DoryAngel">
-  <meta property="og:description" content="4,153 live formulas. 8 dashboard sheets. Up to 50 properties. One-time $29.99.">
+  <meta property="og:title" content="Free Property P&L Spreadsheet for NYC Landlords | DoryAngel">
+  <meta property="og:description" content="Track rent, expenses and net profit by month and by property. Up to 50 properties. Free download.">
   <meta property="og:url" content="https://www.doryangel.com/tools/pl-dashboard/">
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,20 +205,6 @@
       max-width: 100%;
     }
 
-    /* ── PAYPAL DIRECT BUTTON (price panel) ── */
-    .pp-direct-btn {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      width: 100%; background: #FFC439; border: none; border-radius: 10px;
-      padding: 11px 16px; cursor: pointer; margin-top: 10px;
-      text-decoration: none; transition: box-shadow .2s, transform .15s;
-      box-shadow: 0 3px 10px rgba(0,48,135,.15);
-    }
-    .pp-direct-btn:hover { box-shadow: 0 6px 18px rgba(0,48,135,.25); transform: translateY(-1px); }
-    .pp-direct-btn-logo { font-family:'DM Sans',sans-serif; font-weight:700; font-size:14px; font-style:italic; line-height:1; }
-    .pp-direct-btn-logo b { color:#003087; }
-    .pp-direct-btn-logo em { color:#009CDE; font-style:normal; }
-    .pp-direct-btn-text { font-size:12.5px; font-weight:600; color:#1a1a1a; }
-
     /* ── MAIN PRODUCT AREA ── */
     .product-wrap {
       max-width: 1100px; margin: 0 auto;
@@ -340,7 +326,7 @@
     @media (prefers-reduced-motion: reduce) {
       .pm-tab, .pm-accent-band, .pm-pill-star { animation: none !important; }
       .pm-slide, .pm-bar-fill, #pmAnnInc, #pmAnnAreaPath, #pmAnnExp,
-      #pmMonInc, #pmMonAreaPath, #pmDonut { transition: none !important; }
+      #pmMonInc, #pmMonAreaPath { transition: none !important; }
       .pm-modal-box { animation: none !important; }
     }
 
@@ -363,13 +349,6 @@
     .pm-insight { background: linear-gradient(135deg, #0F2847, #1a3d6e); color: rgba(255,255,255,.9); border-radius: 7px; padding: 6px 10px; font-size: 10.5px; line-height: 1.4; margin-bottom: 7px; display: flex; align-items: flex-start; gap: 6px; }
     .pm-insight-dot { width: 5px; height: 5px; border-radius: 50%; background: #5B9FEA; flex-shrink: 0; margin-top: 3px; }
     .pm-chart-lbl { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .06em; color: #6B7280; text-transform: uppercase; margin-bottom: 4px; }
-    .pm-exp-row { display: flex; align-items: center; gap: 11px; margin-bottom: 7px; }
-    .pm-exp-donut-wrap { flex-shrink: 0; position: relative; width: 82px; height: 82px; }
-    .pm-exp-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; flex: 1; min-width: 0; }
-    .pm-exp-leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; min-width: 0; overflow: hidden; }
-    .pm-exp-leg-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
-    .pm-exp-leg-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #2A3342; }
-    .pm-exp-leg-pct { font-weight: 700; flex-shrink: 0; color: #2A3342; }
     .pm-month-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }
     .pm-mpill { padding: 5px 2px; font-size: 10.5px; font-weight: 700; text-align: center; border-radius: 6px; border: 1.5px solid #E5E9F0; color: #2A3342; white-space: nowrap; overflow: hidden; }
     .pm-mpill.active { background: #2D6FE0; border-color: #2D6FE0; color: #fff; }
@@ -389,16 +368,6 @@
     .price-panel-head h2 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
     .price-panel-head p { font-size: 12.5px; opacity: .8; }
     .price-panel-body { padding: 18px 20px; }
-    .price-nums-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .price-was { font-size: 17px; text-decoration: line-through; color: #A0A4AB; }
-    .price-now { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 46px; line-height: .9; color: #232323; }
-    .price-meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .launch-pill {
-      font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase; color: var(--gold);
-      background: #FBF1E6; border: 1px solid #F0D9BE;
-      padding: 5px 10px; border-radius: 999px;
-    }
     .pm-buy-btn {
       width: 100%; border: none; cursor: pointer; border-radius: 12px; padding: 15px;
       background: linear-gradient(135deg,#2552B5,#2D6FE0); color: #fff;
@@ -420,11 +389,6 @@
     .panel-chips { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
     .panel-chip-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
     .panel-chip-row svg { color: #15806A; flex-shrink: 0; }
-    .panel-stat-strip { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--border); }
-    .panel-stat-cell { padding: 10px 6px; text-align: center; border-right: 1px solid var(--border); }
-    .panel-stat-cell:last-child { border-right: none; }
-    .panel-stat-val { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; line-height:1; }
-    .panel-stat-lbl { font-size:9px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#6B7280; line-height:1.2; margin-top:3px; }
 
     /* ── MOBILE STICKY BUY BAR ── */
     .mobile-buy-bar {
@@ -501,13 +465,6 @@
       margin-bottom: 10px;
     }
     .final-cta p { font-size: 15px; opacity: .78; margin-bottom: 28px; }
-    .final-cta-price {
-      display: flex; align-items: center; justify-content: center; gap: 12px;
-      margin-bottom: 20px;
-    }
-    .final-cta-was { font-size: 18px; text-decoration: line-through; opacity: .5; }
-    .final-cta-now { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; line-height: .9; }
-    .final-cta-meta { font-size: 13px; opacity: .65; margin-top: 6px; }
     .final-buy-btn {
       display: inline-flex; align-items: center; gap: 9px;
       background: #fff; color: var(--navy); font-weight: 700; font-size: 16px;
@@ -529,22 +486,28 @@
     .site-footer a:hover { color: #fff; }
     .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
-    /* ── CHECKOUT MODAL ── */
-    .pm-overlay { position:fixed; inset:0; z-index:9999; background:rgba(20,28,38,.55); backdrop-filter:blur(4px); display:grid; place-items:center; padding:20px; }
-    .pm-overlay.hidden { display:none; }
-    .pm-modal-box { width:min(420px,92vw); background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); animation:popIn .35s cubic-bezier(.34,1.56,.64,1); }
-    .pm-modal-head { background:linear-gradient(135deg,#2E6FA8,#3E8FD4); padding:22px 26px; color:#fff; position:relative; }
-    .pm-modal-head h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:24px; text-transform:uppercase; letter-spacing:.02em; margin:0 0 4px; }
-    .pm-modal-head p { opacity:.85; font-size:13.5px; margin:0; }
-    .pm-modal-close { position:absolute; top:14px; right:16px; background:rgba(255,255,255,.2); border:none; color:#fff; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:18px; display:grid; place-items:center; }
-    .pm-modal-body { padding:24px 26px; }
-    .pm-modal-sep { height:1px; background:#E5E9F0; margin:14px 0 18px; }
-    .pm-pp-btn { display:flex; align-items:center; justify-content:center; gap:2px; width:100%; border:none; cursor:pointer; background:#FFC439; border-radius:24px; padding:9px 16px; text-decoration:none; box-shadow:0 3px 10px rgba(0,48,135,.18); transition:box-shadow .2s,transform .2s; }
-    .pm-pp-btn:hover { box-shadow:0 8px 22px rgba(0,48,135,.28); transform:translateY(-2px); }
-    .pm-pp-logo { font-family:'DM Sans',sans-serif; font-weight:700; font-size:14px; font-style:italic; }
-    .pm-pp-logo b { color:#003087; } .pm-pp-logo em { color:#009CDE; font-style:normal; }
-    .pm-pp-text { font-family:'DM Sans',sans-serif; font-weight:600; font-size:12px; color:#1a1a1a; margin-left:5px; }
-    .pm-dl-btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:linear-gradient(135deg,#2E6FA8,#3E8FD4); color:#fff; padding:13px 26px; border-radius:12px; font-weight:700; font-size:15px; box-shadow:0 8px 22px rgba(46,111,168,.35); }
+    /* ── FREE SIGN-UP ── */
+    .pl-form label { display:block; font-size:13px; font-weight:600; color:var(--navy); margin:12px 0 5px; }
+    .pl-opt { font-weight:400; color:var(--muted); }
+    .pl-form input[type="text"], .pl-form input[type="email"], .pl-form select { width:100%; min-height:44px; padding:10px 12px; font:inherit; font-size:16px; color:var(--text); background:#fff; border:1.5px solid #8A97A8; border-radius:9px; }
+    .pl-form input:focus-visible, .pl-form select:focus-visible, .pm-buy-btn:focus-visible, .pm-dl-btn:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+    .pl-form input[aria-invalid="true"] { border-color:#B42318; }
+    .pl-error { color:#B42318; font-size:13px; font-weight:600; margin-top:8px; }
+    .pl-error:empty { display:none; }
+    .pl-form .pm-buy-btn { margin-top:16px; min-height:48px; }
+    .pl-note { font-size:12px; line-height:1.5; color:var(--muted); margin-top:10px; }
+    .pl-note a, .pl-next a { color:var(--blue); }
+    .pl-google { min-height:44px; }
+    .pl-google[hidden], .pl-ready[hidden], .pl-form[hidden] { display:none; }
+    .pl-or { display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); margin:14px 0 2px; }
+    .pl-or::before, .pl-or::after { content:""; flex:1; height:1px; background:var(--border); }
+    .pl-ready { text-align:center; padding:8px 0 4px; outline:none; }
+    .pl-ready h3 { font-size:19px; color:var(--navy); margin-bottom:6px; }
+    .pl-ready p { font-size:13.5px; line-height:1.55; color:var(--muted); margin-bottom:14px; }
+    .pl-ready .pl-next { margin:18px 0 0; }
+    .pl-illustration { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+    #get-file { scroll-margin-top:140px; }
+    .pm-dl-btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:linear-gradient(135deg,#0F2847,#1E5AA8); color:#fff; padding:13px 26px; border-radius:12px; font-weight:700; font-size:15px; box-shadow:0 8px 22px rgba(46,111,168,.35); }
   </style>
 </head>
 <body>
@@ -577,7 +540,7 @@
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       All Tools
     </a>
-    <button class="da-nav-cta" id="headerBuyBtn" aria-label="Get the Property P&L Dashboard for $29.99">Get Dashboard — $29.99</button>
+    <button class="da-nav-cta" id="headerBuyBtn" data-get-file>Get the free file</button>
     <button class="da-hamburger" id="daHamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="daDrawer">
       <svg width="20" height="14" viewBox="0 0 22 16" fill="none" aria-hidden="true">
         <rect y="0" width="22" height="2.5" rx="1.25" fill="white"/>
@@ -611,16 +574,16 @@
     <li><a href="../../index.html#tools">Tools</a></li>
     <li><a href="../../index.html#contact">Contact</a></li>
   </ul>
-  <button class="da-drawer-cta" id="drawerBuyBtn">Get Dashboard — $29.99</button>
+  <button class="da-drawer-cta" id="drawerBuyBtn" data-get-file>Get the free file</button>
 </div>
 
 <!-- HERO BANNER -->
 <section class="hero-banner">
   <div class="hero-label">
-    <span style="color:#C97B2F;">✦</span> Premium Tool · One-time payment
+    <span style="color:#F0D9BE;">✦</span> Free for landlords
   </div>
   <h1>The spreadsheet your accountant<br>wishes you had</h1>
-  <p>4,153 live formulas. 8 dashboard sheets. Track income, expenses, and net profit across up to 50 NYC properties — all in one file.</p>
+  <p>Type in rent and expenses once. See net profit for the year, for each month and for each property, for up to 50 properties.</p>
   <div class="hero-chips">
     <span class="hero-chip">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -628,11 +591,11 @@
     </span>
     <span class="hero-chip">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-      Instant download after payment
+      Instant download
     </span>
     <span class="hero-chip">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      Lifetime access · One-time $29.99
+      No payment, no card
     </span>
   </div>
 </section>
@@ -647,7 +610,6 @@
       <button class="pm-tab pm-tab-on" data-i="0">📊 Annual</button>
       <button class="pm-tab" data-i="1">🥧 Expenses</button>
       <button class="pm-tab" data-i="2">📅 Monthly</button>
-      <button class="pm-tab" data-i="3">📈 Month-over-Month</button>
     </div>
 
     <!-- carousel card -->
@@ -672,7 +634,7 @@
           </div>
           <div class="pm-insight">
             <span class="pm-insight-dot"></span>
-            <span>43% profit margin — 12 pts above the NYC average for a 4-unit Bronx building</span>
+            <span>Sample numbers: 43% of the income was left after expenses</span>
           </div>
           <div class="pm-chart-lbl">Income vs Expenses · Full Year</div>
           <div class="pm-legend" style="margin-bottom:5px;">
@@ -695,23 +657,9 @@
 
         <!-- SLIDE 1: Expense Breakdown -->
         <div class="pm-slide" id="pmSlide1">
-          <div class="pm-exp-row">
-            <div class="pm-exp-donut-wrap">
-              <div id="pmDonut" style="width:82px;height:82px;border-radius:50%;background:conic-gradient(#E5E9F0 0% 100%);transition:background 1.1s ease .4s;-webkit-mask:radial-gradient(circle 24px at center,transparent 98%,#000 100%);mask:radial-gradient(circle 24px at center,transparent 98%,#000 100%);"></div>
-              <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;"><div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:#2A3342;line-height:1;">38%</div><div style="font-size:9px;color:#6B7280;line-height:1.3;">Mortgage</div></div></div>
-            </div>
-            <div class="pm-exp-legend">
-              <div class="pm-exp-leg-item"><span class="pm-exp-leg-dot" style="background:#2D6FE0;"></span><span class="pm-exp-leg-name">Mortgage</span><span class="pm-exp-leg-pct">38%</span></div>
-              <div class="pm-exp-leg-item"><span class="pm-exp-leg-dot" style="background:#E8A08F;"></span><span class="pm-exp-leg-name">Repairs</span><span class="pm-exp-leg-pct">19%</span></div>
-              <div class="pm-exp-leg-item"><span class="pm-exp-leg-dot" style="background:#15806A;"></span><span class="pm-exp-leg-name">Tax</span><span class="pm-exp-leg-pct">18%</span></div>
-              <div class="pm-exp-leg-item"><span class="pm-exp-leg-dot" style="background:#C9A227;"></span><span class="pm-exp-leg-name">Insurance</span><span class="pm-exp-leg-pct">12%</span></div>
-              <div class="pm-exp-leg-item"><span class="pm-exp-leg-dot" style="background:#8A9BA8;"></span><span class="pm-exp-leg-name">Mgmt</span><span class="pm-exp-leg-pct">9%</span></div>
-              <div class="pm-exp-leg-item"><span class="pm-exp-leg-dot" style="background:#DDE3EC;"></span><span class="pm-exp-leg-name">Other</span><span class="pm-exp-leg-pct">4%</span></div>
-            </div>
-          </div>
           <div class="pm-insight">
             <span class="pm-insight-dot"></span>
-            <span>Mortgage alone eats 38¢ of every expense dollar — refinancing could flip your margin</span>
+            <span>Sample numbers: the mortgage is 38% of all expenses</span>
           </div>
           <div class="pm-chart-lbl">Expense Distribution</div>
           <div style="display:flex;flex-direction:column;gap:5px;overflow:hidden;min-width:0;">
@@ -738,7 +686,7 @@
           </div>
           <div class="pm-insight">
             <span class="pm-insight-dot"></span>
-            <span>April's 77.9% margin was your best month — 3 units fully paid, zero vacancy</span>
+            <span>Sample numbers: pick any month to see its own totals</span>
           </div>
           <div class="pm-chart-lbl">Monthly Income Trend</div>
           <svg width="100%" viewBox="0 0 300 44" style="display:block;">
@@ -746,31 +694,6 @@
             <path id="pmMonAreaPath" d="M0,47 L27,47 L55,46 L82,37 L109,35 L136,35 L164,35 L191,34 L218,33 L245,30 L273,25 L300,20 L300,48 L0,48 Z" fill="url(#pmMonArea)" opacity="0" style="transition:opacity .8s ease .5s"/>
             <path id="pmMonInc" d="M0,47 L27,47 L55,46 L82,37 L109,35 L136,35 L164,35 L191,34 L218,33 L245,30 L273,25 L300,20" fill="none" stroke="#15806A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="540" stroke-dashoffset="540" style="transition:stroke-dashoffset 1.4s ease .2s"/>
           </svg>
-        </div>
-
-        <!-- SLIDE 3: Month-over-Month -->
-        <div class="pm-slide" id="pmSlide3">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:#2A3342;text-transform:uppercase;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">Month Over Month</span>
-            <span style="font-weight:700;font-size:11px;color:#15806A;background:#E4F2EC;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;">↑ +8.3% avg</span>
-          </div>
-          <div class="pm-legend" style="margin-bottom:8px;">
-            <span class="pm-legend-item"><span style="width:10px;height:10px;background:#C9D8F2;border-radius:2px;"></span>Prev</span>
-            <span class="pm-legend-item"><span style="width:10px;height:10px;background:#2D6FE0;border-radius:2px;"></span>Current</span>
-          </div>
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:4px;height:88px;margin-bottom:10px;border-bottom:1px solid #E5E9F0;padding-bottom:2px;" id="pmMomBars">
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;"><div style="font-size:9.5px;font-weight:700;margin-bottom:2px;color:#15806A;">+19%</div><div style="display:flex;align-items:flex-end;gap:2px;height:70px;"><div style="width:11px;background:#C9D8F2;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 0ms;" data-h="36"></div><div style="width:11px;background:#2D6FE0;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 60ms;" data-h="47"></div></div></div>
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;"><div style="font-size:9.5px;font-weight:700;margin-bottom:2px;color:#15806A;">+14%</div><div style="display:flex;align-items:flex-end;gap:2px;height:70px;"><div style="width:11px;background:#C9D8F2;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 80ms;" data-h="46"></div><div style="width:11px;background:#2D6FE0;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 140ms;" data-h="57"></div></div></div>
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;"><div style="font-size:9.5px;font-weight:700;margin-bottom:2px;color:#15806A;">+32%</div><div style="display:flex;align-items:flex-end;gap:2px;height:70px;"><div style="width:11px;background:#C9D8F2;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 160ms;" data-h="53"></div><div style="width:11px;background:#2D6FE0;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 220ms;" data-h="70"></div></div></div>
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;"><div style="font-size:9.5px;font-weight:700;margin-bottom:2px;color:#6B7280;">0%</div><div style="display:flex;align-items:flex-end;gap:2px;height:70px;"><div style="width:11px;background:#C9D8F2;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 240ms;" data-h="65"></div><div style="width:11px;background:#2D6FE0;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 300ms;" data-h="65"></div></div></div>
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;"><div style="font-size:9.5px;font-weight:700;margin-bottom:2px;color:#D14343;">-3%</div><div style="display:flex;align-items:flex-end;gap:2px;height:70px;"><div style="width:11px;background:#C9D8F2;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 320ms;" data-h="65"></div><div style="width:11px;background:#2D6FE0;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 380ms;" data-h="63"></div></div></div>
-            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;"><div style="font-size:9.5px;font-weight:700;margin-bottom:2px;color:#15806A;">+5%</div><div style="display:flex;align-items:flex-end;gap:2px;height:70px;"><div style="width:11px;background:#C9D8F2;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 400ms;" data-h="62"></div><div style="width:11px;background:#2D6FE0;border-radius:3px 3px 0 0;height:0;transition:height .8s cubic-bezier(.34,1.3,.64,1) 460ms;" data-h="67"></div></div></div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <div style="flex:1;background:#F4F6FA;border:1px solid #E5E9F0;border-radius:9px;padding:8px 5px;text-align:center;min-width:0;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:#15806A;line-height:1;">+32%</div><div style="font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;margin-top:2px;">Best</div></div>
-            <div style="flex:1;background:#F4F6FA;border:1px solid #E5E9F0;border-radius:9px;padding:8px 5px;text-align:center;min-width:0;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:#D14343;line-height:1;">-3%</div><div style="font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;margin-top:2px;">Worst</div></div>
-            <div style="flex:1;background:#F4F6FA;border:1px solid #E5E9F0;border-radius:9px;padding:8px 5px;text-align:center;min-width:0;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;color:#2A3342;line-height:1;">+8.3%</div><div style="font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6B7280;margin-top:2px;">Avg</div></div>
-          </div>
         </div>
 
         <div class="pm-watermark">
@@ -787,62 +710,55 @@
             <button class="pm-dot pm-dot-on" data-i="0" aria-label="Sheet 1"></button>
             <button class="pm-dot" data-i="1" aria-label="Sheet 2"></button>
             <button class="pm-dot" data-i="2" aria-label="Sheet 3"></button>
-            <button class="pm-dot" data-i="3" aria-label="Sheet 4"></button>
           </div>
           <button class="pm-nav-arrow" id="pmNext" aria-label="Next sheet">→</button>
         </div>
         <div class="pm-nav-caption" id="pmCaption"><span id="pmCaptionIcon">📊</span><span id="pmCaptionText">Annual Dashboard</span></div>
       </div>
     </div><!-- /pm-card -->
+    <p class="pl-illustration">Illustration with sample numbers. The spreadsheet looks a little different.</p>
   </div><!-- /carousel-col -->
 
-  <!-- RIGHT: sticky price panel -->
-  <div class="price-col">
+  <!-- RIGHT: free sign-up. The file is free while we test demand (owner, 2026-12-30). -->
+  <div class="price-col" id="get-file">
     <div class="price-panel">
       <div class="price-panel-head">
-        <h2>Property P&amp;L Dashboard</h2>
-        <p>The spreadsheet your accountant wishes you had</p>
+        <h2>Get the free spreadsheet</h2>
+        <p>Property P&amp;L Dashboard, Excel file</p>
       </div>
       <div class="price-panel-body">
-        <div class="price-nums-row">
-          <span class="price-was">$79</span>
-          <span class="price-now">$29.99</span>
-          <span class="launch-pill">Launch Price</span>
+        <form id="plForm" class="pl-form" novalidate>
+          <input type="hidden" name="access_key" value="6991fa6b-8f6c-4c24-9167-b7ee52026a98">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <input type="hidden" name="from_name" value="DoryAngel Website">
+          <input type="hidden" name="source" value="website_pl_dashboard_free">
+          <div id="plGoogle" class="pl-google" hidden>
+            <div id="plGoogleBtn"></div>
+            <p class="pl-or"><span>or use your email</span></p>
+          </div>
+          <label for="plName">First name <span class="pl-opt">(optional)</span></label>
+          <input type="text" id="plName" name="name" autocomplete="given-name" maxlength="80">
+          <label for="plEmail">Email</label>
+          <input type="email" id="plEmail" name="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="plError">
+          <label for="plUnits">Units you own <span class="pl-opt">(optional)</span></label>
+          <select id="plUnits" name="units_owned">
+            <option value="">Choose</option><option>1</option><option>2-4</option><option>5-9</option><option>10 or more</option>
+          </select>
+          <p class="pl-error" id="plError" role="alert"></p>
+          <button type="submit" class="pm-buy-btn" id="plSubmit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Get the free file</button>
+          <p class="pl-note">Downloads on this page. We may write to you about the file. See our <a href="../../privacy.html">Privacy Policy</a>.</p>
+        </form>
+        <div id="plReady" class="pl-ready" tabindex="-1" hidden>
+          <h3>Your file is ready</h3>
+          <p>If the download did not start, use this button.</p>
+          <a href="../../assets/tools/property-dashboard.xlsx" class="pm-dl-btn" id="plDownload" download="Doryangel-Property-PnL-Dashboard.xlsx"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg> Download the file</a>
+          <p class="pl-next">Rather have someone else handle the building? <a href="../../index.html#contact">Get a free rental analysis</a>.</p>
         </div>
-        <div class="price-meta">One-time · Lifetime access · Instant download</div>
-        <button class="pm-buy-btn" id="pmBuyBtn" aria-label="Get the Property P&L Dashboard for $29.99">
-          <span class="shine"></span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-          Get the dashboard — $29.99
-        </button>
-        <a href="https://www.paypal.com/ncp/payment/SJQMKQEPFSQMC" target="_blank" rel="noopener" class="pp-direct-btn" aria-label="Pay $29.99 with PayPal">
-          <span class="pp-direct-btn-logo"><b>Pay</b><em>Pal</em></span>
-          <span class="pp-direct-btn-text">Pay $29.99 securely</span>
-        </a>
-        <div class="pm-secure" style="margin-top:8px;">🔒 Cards, PayPal, and PayPal Credit accepted</div>
         <div class="panel-chips">
-          <div class="panel-chip-row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-            Works in Excel, Numbers &amp; Google Sheets
-          </div>
-          <div class="panel-chip-row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-            No subscription — pay once, own forever
-          </div>
-          <div class="panel-chip-row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-            Up to 50 properties supported
-          </div>
-          <div class="panel-chip-row">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-            Built for NYC tax season
-          </div>
+          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Works in Excel, Numbers &amp; Google Sheets</div>
+          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Up to 50 properties</div>
+          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Comes with sample data you can type over</div>
         </div>
-      </div>
-      <div class="panel-stat-strip">
-        <div class="panel-stat-cell"><div class="panel-stat-val" style="color:#2D6FE0;">4,153</div><div class="panel-stat-lbl">Live formulas</div></div>
-        <div class="panel-stat-cell"><div class="panel-stat-val" style="color:#15806A;">8</div><div class="panel-stat-lbl">Dashboard sheets</div></div>
-        <div class="panel-stat-cell"><div class="panel-stat-val" style="color:#1E2A44;">50</div><div class="panel-stat-lbl">Properties</div></div>
       </div>
     </div>
   </div><!-- /price-col -->
@@ -852,63 +768,63 @@
 <!-- WHAT'S INSIDE SECTION -->
 <section class="section">
   <div class="section-lbl">Inside the file</div>
-  <h2>8 sheets, every angle covered</h2>
-  <p class="section-sub">Each sheet answers a different landlord question — from "how did the whole year go?" to "which month hurt me most?"</p>
+  <h2>8 working sheets</h2>
+  <p class="section-sub">Plus a setup sheet and a short how-to. You type in one place and the dashboards update.</p>
   <div class="sheets-grid">
+    <div class="sheet-row">
+      <div class="sheet-icon">📝</div>
+      <div class="sheet-info">
+        <h3>Transactions</h3>
+        <p>One list for all rent and expenses. Pick the property and category; the dashboards add it up.</p>
+      </div>
+    </div>
     <div class="sheet-row">
       <div class="sheet-icon">📊</div>
       <div class="sheet-info">
         <h3>Annual Dashboard</h3>
-        <p>Full-year income vs. expense overview with a live sparkline. First thing you see when you open the file.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🥧</div>
-      <div class="sheet-info">
-        <h3>Expense Breakdown</h3>
-        <p>Donut chart + bar chart showing exactly where your money went — mortgage, repairs, tax, insurance, management.</p>
+        <p>Income, expenses, net profit and margin for the year, month by month and by category.</p>
       </div>
     </div>
     <div class="sheet-row">
       <div class="sheet-icon">📅</div>
       <div class="sheet-info">
         <h3>Monthly Dashboard</h3>
-        <p>Drill into any single month. Click a month tab to see income, expenses, net profit, and margin for that period.</p>
+        <p>Pick a month to see its totals and how each property did.</p>
       </div>
     </div>
     <div class="sheet-row">
-      <div class="sheet-icon">📈</div>
+      <div class="sheet-icon">🏘️</div>
       <div class="sheet-info">
-        <h3>Month-over-Month</h3>
-        <p>Side-by-side bar chart of current vs. previous month. Shows best month, worst month, and average growth rate.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🏠</div>
-      <div class="sheet-info">
-        <h3>Per-Property Ledger</h3>
-        <p>Separate tracking for each unit or building. Compare properties side by side to see which ones perform best.</p>
-      </div>
-    </div>
-    <div class="sheet-row">
-      <div class="sheet-icon">🧾</div>
-      <div class="sheet-info">
-        <h3>Rent Roll Tracker</h3>
-        <p>All tenants, all units. See who paid, who didn't, and what's outstanding — at a glance.</p>
+        <h3>Property Dashboard</h3>
+        <p>All your properties side by side, ranked by net profit.</p>
       </div>
     </div>
     <div class="sheet-row">
       <div class="sheet-icon">🔧</div>
       <div class="sheet-info">
-        <h3>Maintenance &amp; Repair Log</h3>
-        <p>Log repairs by unit and vendor. Totals feed automatically into your expense dashboard — no double entry.</p>
+        <h3>Work Orders</h3>
+        <p>Repairs by property and unit, with vendor, status and cost. Add the cost to Transactions to count it in the totals.</p>
       </div>
     </div>
     <div class="sheet-row">
-      <div class="sheet-icon">📋</div>
+      <div class="sheet-icon">✅</div>
       <div class="sheet-info">
-        <h3>Tax Summary Sheet</h3>
-        <p>Annual totals formatted for your accountant (or Schedule E). Saves a conversation every April.</p>
+        <h3>To-Do List</h3>
+        <p>Lease renewals, inspections and filings, with due dates and priority.</p>
+      </div>
+    </div>
+    <div class="sheet-row">
+      <div class="sheet-icon">💰</div>
+      <div class="sheet-info">
+        <h3>Investment Calculator</h3>
+        <p>Cap rate, cash flow and cash-on-cash return for a property you want to buy.</p>
+      </div>
+    </div>
+    <div class="sheet-row">
+      <div class="sheet-icon">🚗</div>
+      <div class="sheet-info">
+        <h3>Mileage Tracker</h3>
+        <p>Trips to your properties and the tax deduction. Enter the current IRS rate each January.</p>
       </div>
     </div>
   </div>
@@ -918,22 +834,22 @@
 <section class="section" style="padding-top:0;">
   <div class="section-lbl">Who it's for</div>
   <h2>This is for you if…</h2>
-  <p class="section-sub">You don't need a property manager. You need better data.</p>
+  <p class="section-sub">You look after the building yourself and want the numbers in one place.</p>
   <div class="for-who-grid">
     <div class="for-who-card">
       <div class="check">🏠</div>
       <h3>You manage 1–10 units yourself</h3>
-      <p>Too small for property management software, too big to track in your head. This file handles the gap perfectly.</p>
+      <p>Too small for property management software, too much to keep in your head.</p>
     </div>
     <div class="for-who-card">
       <div class="check">📉</div>
       <h3>Tax season stresses you out</h3>
-      <p>The Tax Summary sheet gives your accountant exactly what they need. No more hunting through bank statements in April.</p>
+      <p>Year totals by category are ready for your accountant, so you are not hunting through bank statements in April.</p>
     </div>
     <div class="for-who-card">
       <div class="check">💸</div>
       <h3>You've ever had a surprise expense hit hard</h3>
-      <p>When every dollar is tracked monthly, surprises stop being surprises. You see the pattern before it becomes a problem.</p>
+      <p>Log every cost as it comes in and you can see which building and which month it came from.</p>
     </div>
   </div>
 </section>
@@ -941,18 +857,11 @@
 <!-- FINAL CTA -->
 <section class="final-cta">
   <h2>Ready to know exactly where<br>your money goes?</h2>
-  <p>One-time payment. No subscription. Works in the spreadsheet you already have.</p>
-  <div class="final-cta-price">
-    <span class="final-cta-was">$79</span>
-    <span class="final-cta-now">$29.99</span>
-  </div>
-  <div class="final-cta-meta">Launch price · Lifetime access · Instant download</div>
-  <br><br>
-  <button class="final-buy-btn" id="finalBuyBtn" aria-label="Get the Property P&L Dashboard for $29.99">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-    Get the Dashboard — $29.99
+  <p>Free download. Works in the spreadsheet you already have.</p>
+  <button class="final-buy-btn" id="finalBuyBtn" data-get-file>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+    Get the free file
   </button>
-  <div style="margin-top:14px;font-size:12px;opacity:.55;">🔒 Secure checkout via PayPal · cards accepted</div>
 </section>
 
 <!-- SITE FOOTER -->
@@ -970,45 +879,11 @@
 <div class="mobile-buy-bar" id="mobileBuyBar">
   <div class="mobile-buy-bar-info">
     <strong>Property P&amp;L Dashboard</strong>
-    <span>One-time $29.99 · Instant download</span>
+    <span>Free · Instant download</span>
   </div>
-  <button class="mobile-buy-bar-btn" id="mobileBuyBtn" aria-label="Get the dashboard for $29.99">
-    Get it — $29.99
+  <button class="mobile-buy-bar-btn" id="mobileBuyBtn" data-get-file>
+    Get the file
   </button>
-</div>
-
-<!-- CHECKOUT MODAL (same PayPal flow as main site) -->
-<div class="pm-overlay hidden" id="pmModal" role="dialog" aria-modal="true" aria-label="Purchase Property P&L Dashboard">
-  <div class="pm-modal-box" id="pmModalBox">
-    <div class="pm-modal-head">
-      <button class="pm-modal-close" id="pmModalClose" aria-label="Close">×</button>
-      <h3 id="pmModalTitle">Property P&amp;L Dashboard</h3>
-      <p id="pmModalSub">Excel toolkit · instant download</p>
-    </div>
-    <div class="pm-modal-body">
-      <div id="pmPayState">
-        <p style="font-size:13.5px;color:#374151;line-height:1.6;margin-bottom:14px;">You'll be taken to PayPal to complete your $29.99 payment. Then come back to this page to download your file.</p>
-        <a id="pmPaypalLink" href="https://www.paypal.com/ncp/payment/SJQMKQEPFSQMC" target="_blank" rel="noopener noreferrer" class="pm-pp-btn" onclick="setTimeout(function(){document.getElementById('pmPayState').style.display='none';document.getElementById('pmConfirmRow').style.display='block';},2000)">
-          <span class="pm-pp-logo"><b>Pay</b><em>Pal</em></span>
-          <span class="pm-pp-text">Pay $29.99 securely</span>
-        </a>
-        <div class="pm-modal-sep"></div>
-        <div id="pmConfirmRow" style="display:none;">
-          <p style="font-size:13px;color:#374151;margin-bottom:10px;">Payment complete? Click below to get your download link.</p>
-          <button id="pmConfirmBtn" style="width:100%;background:#15803D;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;">I completed payment → Get my download</button>
-        </div>
-      </div>
-      <div id="pmDlState" style="display:none;text-align:center;padding:10px 0;">
-        <div style="font-size:36px;margin-bottom:10px;">🎉</div>
-        <p style="font-size:15px;font-weight:700;color:#0F2847;margin-bottom:6px;">You're all set!</p>
-        <p style="font-size:13px;color:#5F6B7A;margin-bottom:18px;">Use the button below to download your dashboard.</p>
-        <a href="../../assets/tools/property-dashboard.xlsx" class="pm-dl-btn" download="Doryangel-Property-PnL-Dashboard.xlsx">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
-          Download Dashboard
-        </a>
-      </div>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -1033,7 +908,6 @@
     { icon: '📊', title: 'Annual Dashboard',   sub: 'The whole year at a glance',              caption: 'Annual Dashboard' },
     { icon: '🥧', title: 'Expense Breakdown',  sub: 'Know where every dollar is going',        caption: 'Expense Breakdown' },
     { icon: '📅', title: 'Monthly Dashboard',  sub: 'Drill into any single month',             caption: 'Monthly Drill-down' },
-    { icon: '📈', title: 'Month-over-Month',   sub: 'See exactly where income grew or dipped', caption: 'Month-over-Month' },
   ];
 
   var cur = 0, timer, visible = false, paused = false;
@@ -1041,7 +915,6 @@
     document.getElementById('pmSlide0'),
     document.getElementById('pmSlide1'),
     document.getElementById('pmSlide2'),
-    document.getElementById('pmSlide3'),
   ];
   var dots = document.querySelectorAll('#pmDots .pm-dot');
   var tabs = document.querySelectorAll('#pmTabs .pm-tab');
@@ -1058,17 +931,12 @@
       if (exp) exp.style.opacity = '1';
     }
     if (idx === 1) {
-      var donut = document.getElementById('pmDonut');
-      if (donut) donut.style.background = 'conic-gradient(#2D6FE0 0% 38%, #E8A08F 38% 57%, #15806A 57% 75%, #C9A227 75% 87%, #8A9BA8 87% 96%, #DDE3EC 96% 100%)';
       slide.querySelectorAll('.pm-bar-fill').forEach(function (bar) { bar.style.width = bar.dataset.w + '%'; });
     }
     if (idx === 2) {
       var minc = slide.querySelector('#pmMonInc'), marea = slide.querySelector('#pmMonAreaPath');
       if (minc) minc.style.strokeDashoffset = '0';
       if (marea) marea.style.opacity = '1';
-    }
-    if (idx === 3) {
-      slide.querySelectorAll('[data-h]').forEach(function (bar) { bar.style.height = bar.dataset.h + 'px'; });
     }
   }
 
@@ -1084,17 +952,12 @@
       if (exp) exp.style.opacity = '0';
     }
     if (idx === 1) {
-      var donut = document.getElementById('pmDonut');
-      if (donut) donut.style.background = 'conic-gradient(#E5E9F0 0% 100%)';
       slide.querySelectorAll('.pm-bar-fill').forEach(function (bar) { bar.style.width = '0'; });
     }
     if (idx === 2) {
       var minc = slide.querySelector('#pmMonInc'), marea = slide.querySelector('#pmMonAreaPath');
       if (minc) minc.style.strokeDashoffset = '540';
       if (marea) marea.style.opacity = '0';
-    }
-    if (idx === 3) {
-      slide.querySelectorAll('[data-h]').forEach(function (bar) { bar.style.height = '0'; });
     }
   }
 
@@ -1144,24 +1007,100 @@
     setTimeout(function () { visible = true; playSlideAnimations(cur); startTimer(); }, 600);
   }
 
-  /* ── CHECKOUT MODAL ── */
-  var modal = document.getElementById('pmModal');
-  var closeBtn = document.getElementById('pmModalClose');
-  var confirmBtn = document.getElementById('pmConfirmBtn');
-  var payState = document.getElementById('pmPayState');
-  var dlState = document.getElementById('pmDlState');
+  /* ── FREE FILE: sign up, then download ──
+     Each sign-up is emailed to the office through Web3Forms, like the other site forms.
+     A failed send never blocks the visitor: the file is free, so they still get it. */
+  // Same public client ID as compliance.doryangel.com. Set GOOGLE_READY to true only after
+  // https://www.doryangel.com is an authorized JavaScript origin of this ID in Google Cloud;
+  // before that Google shows visitors an error.
+  var GOOGLE_READY = false;
+  var GOOGLE_ID = '99712994838-q2cnjt26ge4r3belkpfv6vk5l208p65j.apps.googleusercontent.com';
+  var plForm = document.getElementById('plForm'), plReady = document.getElementById('plReady');
+  var plEmail = document.getElementById('plEmail'), plError = document.getElementById('plError');
+  var plSubmit = document.getElementById('plSubmit'), plDownload = document.getElementById('plDownload');
+  var plGoogle = document.getElementById('plGoogle'), sending = false;
 
-  function openModal() { modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-  function closeModal() { modal.classList.add('hidden'); document.body.style.overflow = ''; }
+  function ga(name, label) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, { event_category: 'engagement', event_label: label }); } catch (e) {}
+  }
 
-  ['pmBuyBtn','headerBuyBtn','finalBuyBtn','mobileBuyBtn','drawerBuyBtn'].forEach(function(id) {
-    var btn = document.getElementById(id);
-    if (btn) btn.addEventListener('click', function () { openModal(); closeDrawer(); });
+  function signUp(method, name, email) {
+    if (sending) return;
+    sending = true; plSubmit.disabled = true; plError.textContent = '';
+    var data = new FormData(plForm);
+    data.set('subject', 'Free P&L file: new sign-up (' + method + ')');
+    data.set('signup_method', method);
+    data.set('name', name);
+    data.set('email', email);
+    var src = window.daLeadSource ? window.daLeadSource() : {};
+    Object.keys(src).forEach(function (k) { data.set(k, src[k]); });
+    var giveUp = new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 8000); });
+    Promise.race([fetch('https://api.web3forms.com/submit', { method: 'POST', body: data }), giveUp])
+      .then(function (res) { return res.json(); })
+      .then(function (r) {
+        // A sign-up for a tool is a subscriber, not an owner lead, so it is not generate_lead.
+        if (r && r.success) ga('tool_gate_submit', 'pl_dashboard_' + method); else throw new Error('rejected');
+      })
+      .catch(function () { ga('pl_signup_failed', method); })
+      .then(function () {
+        plForm.hidden = true; plReady.hidden = false;
+        plReady.focus({ preventScroll: true });
+        plDownload.click();
+      });
+  }
+
+  plForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = plEmail.value.trim();
+    if (!email || !plEmail.checkValidity()) {
+      plError.textContent = 'Enter a valid email address, like name@example.com.';
+      plEmail.setAttribute('aria-invalid', 'true');
+      plEmail.focus();
+      return;
+    }
+    plEmail.removeAttribute('aria-invalid');
+    signUp('email', document.getElementById('plName').value.trim(), email);
   });
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-  if (confirmBtn) confirmBtn.addEventListener('click', function () {
-    payState.style.display = 'none'; dlState.style.display = 'block';
+  plDownload.addEventListener('click', function () { ga('pl_download', 'xlsx'); });
+
+  // Reads the name and email out of Google's signed answer. The signature is not checked:
+  // the worst a forged answer can do is what typing a false email in the form does.
+  function readGoogle(credential) {
+    try {
+      var part = credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      var bytes = Uint8Array.from(atob(part), function (c) { return c.charCodeAt(0); });
+      var claims = JSON.parse(new TextDecoder().decode(bytes));
+      return claims.email && claims.email_verified ? claims : null;
+    } catch (e) { return null; }
+  }
+  // Google refuses to sign people in inside the browser of an app such as Facebook.
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|; wv\)/.test(navigator.userAgent);
+  if (GOOGLE_READY && !inApp) {
+    var g = document.createElement('script');
+    g.src = 'https://accounts.google.com/gsi/client'; g.async = true;
+    g.onload = function () {
+      try {
+        plGoogle.hidden = false;
+        var box = document.getElementById('plGoogleBtn'), id = window.google.accounts.id;
+        id.initialize({ client_id: GOOGLE_ID, ux_mode: 'popup', auto_select: false, callback: function (r) {
+          var c = readGoogle(r && r.credential);
+          if (c) signUp('google', c.name || '', c.email);
+          else plError.textContent = 'Google sign-in did not work. Please use your email.';
+        } });
+        id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', locale: 'en', width: Math.min(400, Math.floor(box.clientWidth)) });
+      } catch (e) { plGoogle.hidden = true; }
+    };
+    document.head.appendChild(g);
+  }
+
+  // Every other button on the page leads to the form (or to the file, once signed up).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-get-file]'), function (btn) {
+    btn.addEventListener('click', function () {
+      closeDrawer();
+      document.getElementById('get-file').scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      (plForm.hidden ? plDownload : plEmail).focus({ preventScroll: true });
+    });
   });
 
   /* ── MOBILE DRAWER ── */
@@ -1187,10 +1126,11 @@
   if (daOpen)    daOpen.addEventListener('click', openDrawer);
   if (daClose)   daClose.addEventListener('click', closeDrawer);
   if (daOverlay) daOverlay.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', function(e) { if (e.key==='Escape') { closeModal(); closeDrawer(); } });
+  document.addEventListener('keydown', function(e) { if (e.key==='Escape') closeDrawer(); });
 
 })();
 </script>
+<script src="/analytics.js"></script>
 <!-- UserWay accessibility widget. Deliberately WITHOUT the
      #userwayAccessibilityIcon off-screen park rule used on index.html and the
      landing pages: those carry their own in-nav accessibility button, this page

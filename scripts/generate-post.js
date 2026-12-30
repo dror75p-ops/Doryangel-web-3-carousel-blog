@@ -524,7 +524,7 @@ When asked to write a post, also produce:
 📅 Compliance Calendar (free) → https://www.doryangel.com/tools/compliance-calendar/
 📬 DoryAngel Digest (free) → https://dror75p-ops.github.io/Doryangel-preventive-maintenance-schedule.automation/digest/
 🔍 AI Property Inspector (free) → https://dror75p-ops.github.io/Transcribe_meeting/
-📊 Property P&L Dashboard ($29.99) → https://www.doryangel.com/tools/pl-dashboard/
+📊 Property P&L Spreadsheet (free) → https://www.doryangel.com/tools/pl-dashboard/
 🤝 Broker Partner Program ($50/unit/mo) → https://www.doryangel.com/broker-partner.html
 
   Include ONE of those lines only — never the whole list, which buries the post and reads as spam. For broker-partnerships posts always use the Broker Partner Program line. For maintenance posts the Compliance Calendar (a preventive-maintenance schedule) is usually the right one.

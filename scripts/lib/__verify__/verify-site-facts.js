@@ -74,7 +74,7 @@ check('Nave prompt carries the 10+ rule', /at least 10 units are covered by one 
 // Batch 2: the online-enrollment teaser is an interest test only.
 check('teaser says coming soon with no payment or agreement', /Coming soon\. No payment or agreement is processed here yet\./.test(idx));
 check('teaser CTA is Notify Me, not Enroll', /I&rsquo;m Interested &mdash; Notify Me/.test(idx) && !/Enroll Now|Sign Up Now|Pay Now/i.test(idx));
-const modal = (idx.match(/id="enrollOverlay"[\s\S]*?<!-- Property P&L Dashboard checkout modal -->/) || [''])[0];
+const modal = (idx.match(/id="enrollOverlay"[\s\S]*?<!-- FAQPage structured data/) || [''])[0];
 check('interest form is tagged with a source and interest', /name="source" value="website_online_enrollment_preview"/.test(modal) && /name="interest" value="online_enrollment_preview/.test(modal));
 check('interest form uses the Web3Forms honeypot (botcheck), not _honey', /name="botcheck"/.test(modal) && !/_honey/.test(modal));
 check('interest form keeps call/text consent optional', /name="tcpa_consent"/.test(modal) && !/name="tcpa_consent"[^>]*required/.test(modal));
@@ -86,7 +86,12 @@ check('no unverified compliance-check or unit-count claims; one unit count (500+
 // phone_click / whatsapp_click moved to /lead-source.js (every page) on 2026-11-25.
 const leadSrc = read('lead-source.js');
 check('phone and WhatsApp taps tracked site-wide', /'phone_click'/.test(leadSrc) && /'whatsapp_click'/.test(leadSrc) && /src="\/lead-source\.js"/.test(idx) && !/name = 'phone_click'/.test(idx));
-check('DAWEB-24 click tracking is wired', /'booking_click'/.test(idx) && /'pl_download'/.test(idx) && /'pl_payment_confirm_click'/.test(idx));
+const pl = read('tools/pl-dashboard/index.html');
+check('DAWEB-24 click tracking is wired', /'booking_click'/.test(idx) && /'pl_download'/.test(pl) && /src="\/analytics\.js"/.test(pl));
+// The P&L file is free while demand is tested (owner, 2026-12-30): no price or checkout, and only sheets the file has.
+check('P&L page has no price or checkout', !/29\.99|\$79|paypal/i.test(pl) && !/29\.99|paypal/i.test(idx));
+check('P&L page names no sheet the file lacks', !/Rent Roll|Tax Summary|Month-over-Month/i.test(pl));
+check('P&L file is linked from the homepage', (idx.match(/href="\/tools\/pl-dashboard\/"/g) || []).length === 3);
 check('teaser GA4 events are wired', /online_enrollment_interest_open/.test(idx) && /online_enrollment_interest_submit/.test(idx));
 
 check('hero keeps the office card and trust strip', /class="hero-office"/.test(idx) && /class="hero-trust"/.test(idx));
