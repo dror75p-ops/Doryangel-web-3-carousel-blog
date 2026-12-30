@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free NYC Property Compliance Calendar 2027 | Doryangel</title>
-<meta name="description" content="Free Bronx landlord compliance calendar — 49 HPD, DOB & FDNY tasks, penalty amounts, and seasonal checklists. Updated monthly. No credit card required.">
+<meta name="description" content="Free Bronx landlord compliance calendar — 49 HPD, DOB & FDNY tasks, penalty amounts, and seasonal checklists. No credit card required.">
 <meta name="keywords" content="NYC compliance calendar, HPD deadlines 2027, Bronx landlord compliance, property management calendar, FDNY inspection NYC, DOB compliance NYC">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.doryangel.com/tools/compliance-calendar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free NYC Property Compliance Calendar 2027 | Doryangel">
-<meta property="og:description" content="49 HPD, DOB & FDNY compliance tasks for Bronx landlords — with penalty amounts. Free monthly email updates. No credit card.">
+<meta property="og:description" content="49 HPD, DOB & FDNY compliance tasks for Bronx landlords — with penalty amounts. Free 12-month checklist. No credit card.">
 <meta property="og:url" content="https://www.doryangel.com/tools/compliance-calendar/">
 <meta property="og:site_name" content="Doryangel Property Management">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free NYC Property Compliance Calendar 2027 | Doryangel">
-<meta name="twitter:description" content="49 HPD, DOB & FDNY compliance tasks for Bronx landlords. Free monthly email updates.">
+<meta name="twitter:description" content="49 HPD, DOB & FDNY compliance tasks for Bronx landlords. Free 12-month checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -495,6 +495,17 @@ body {
   color: var(--steel); margin-top: 9px; line-height: 1.5;
 }
 
+.soon-note {
+  font-size: 12px; line-height: 1.5; color: var(--charcoal-soft);
+  background: #EBF3FD; border-radius: var(--r);
+  padding: 9px 12px; margin-top: 11px;
+}
+.soon-tag {
+  display: inline-block; font-size: 10px; font-weight: 700; line-height: 1.6;
+  color: #0F2847; background: #D6E6FA; border-radius: 10px;
+  padding: 0 8px; margin-left: 4px; white-space: nowrap;
+}
+
 .success-state { display: none; text-align: center; padding: 12px 0; }
 .success-state h2 {
   font-family: var(--font-display);
@@ -950,7 +961,7 @@ footer a:hover { text-decoration: underline; }
 <div class="toast" id="toast">
   <div>
     <div class="t-ttl">Calendar Unlocked</div>
-    <div class="t-body">All <span data-annual-task-count>49</span> tasks revealed. First reminder arrives June 1 — check your inbox for May's full list.</div>
+    <div class="t-body">All <span data-annual-task-count>49</span> tasks are now visible on this page.</div>
   </div>
 </div>
 
@@ -1024,7 +1035,7 @@ footer a:hover { text-decoration: underline; }
     </div>
 
     <div class="may-preview-cta">
-      <div class="mpc-txt"><strong>Want June, July, and 9 more months — delivered free on the 1st?</strong> Sign up below. No credit card, no commitment.</div>
+      <div class="mpc-txt"><strong>Want June and 10 more months?</strong> Sign up below to open them on this page. No credit card, no commitment.</div>
       <button class="mpc-btn" onclick="scrollToForm()">Get All 12 Months Free &rarr;</button>
     </div>
   </div>
@@ -1082,14 +1093,14 @@ footer a:hover { text-decoration: underline; }
       <div class="inside-box">
         <div class="inside-title">What You Unlock</div>
         <div class="inside-row"><div class="ir-dot"></div><span data-annual-task-count>49</span> preventive maintenance tasks &amp; HPD regulations</div>
-        <div class="inside-row"><div class="ir-dot"></div>Monthly email on the 1st — zero effort required</div>
+        <div class="inside-row"><div class="ir-dot"></div><span>Monthly email reminders <span class="soon-tag">Coming soon</span></span></div>
         <div class="inside-row"><div class="ir-dot"></div>HPD, DOB &amp; FDNY requirements, Bronx-specific</div>
         <div class="inside-row"><div class="ir-dot"></div>Seasonal prep checklists for heat, cooling &amp; more</div>
       </div>
 
       <div id="form-state">
         <div class="fc-title">Get My Free Calendar Now</div>
-        <div class="fc-sub">Takes 20 seconds. No credit card. Cancel any time.</div>
+        <div class="fc-sub">Opens all 12 months right away. No credit card.</div>
         <div class="field">
           <label for="fname">First Name</label>
           <input type="text" id="fname" placeholder="Your first name" autocomplete="given-name">
@@ -1104,6 +1115,7 @@ footer a:hover { text-decoration: underline; }
         </div>
         <div class="form-urgency-nudge">May ends in <span id="days-left">29</span> days — don&rsquo;t miss June&rsquo;s 4 deadlines</div>
         <button class="cta-btn" id="cta-btn" onclick="handleSubmit()">Get My Free Calendar Now &rarr;</button>
+        <p class="soon-note"><strong>Monthly email reminders are coming soon.</strong> Sign up now and we&rsquo;ll email you when they start.</p>
         <p class="privacy">No spam. Unsubscribe any time. Doryangel never sells your data.</p>
       </div>
 
@@ -1115,7 +1127,7 @@ footer a:hover { text-decoration: underline; }
           </svg>
         </div>
         <h2>Calendar Unlocked</h2>
-        <p>All 12 months are now visible below. Your first monthly reminder arrives June 1.</p>
+        <p id="success-msg">All 12 months are now visible below. Monthly email reminders are coming soon, and we&rsquo;ll email you when they start.</p>
       </div>
     </div>
   </div>
@@ -1615,7 +1627,7 @@ footer a:hover { text-decoration: underline; }
         <div>
           <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px;">You are here</div>
           <div style="font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:4px;">Preventive Maintenance &amp; Compliance Calendar</div>
-          <div style="font-size:12px;color:var(--gray-500);line-height:1.5;"><span data-annual-task-count>49</span> HPD, DOB &amp; FDNY tasks with penalty amounts — delivered free every month.</div>
+          <div style="font-size:12px;color:var(--gray-500);line-height:1.5;"><span data-annual-task-count>49</span> HPD, DOB &amp; FDNY tasks with penalty amounts, month by month.</div>
         </div>
       </div>
 
@@ -1791,7 +1803,7 @@ function initCurrentMonth() {
       '<div class="mtc-why">' + t.why + '</div></div>'
     ).join('');
     const ctaStrong = document.querySelector('.mpc-txt strong');
-    if (ctaStrong) ctaStrong.textContent = 'Want ' + nextName + ' and 10 more months — delivered free on the 1st?';
+    if (ctaStrong) ctaStrong.textContent = 'Want ' + nextName + ' and 10 more months?';
 
     // Hero urgency
     const urg = document.querySelector('.urgency');
@@ -1809,11 +1821,8 @@ function initCurrentMonth() {
 
     // Toast
     const toastBody = document.querySelector('.t-body');
-    if (toastBody) toastBody.textContent = 'All ' + annualTaskCount + ' tasks revealed. First reminder arrives ' + nextName + ' 1 — check your inbox for ' + name + '’s full list.';
+    if (toastBody) toastBody.textContent = 'All ' + annualTaskCount + ' tasks are now visible on this page.';
 
-    // Success state
-    const successP = document.querySelector('#success-state p');
-    if (successP) successP.textContent = 'All 12 months are now visible below. Your first monthly reminder arrives ' + nextName + ' 1.';
   }
 
   // Days left (always update)
@@ -1871,7 +1880,12 @@ function handleSubmit() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fname, femail, faddress })
-  }).catch(() => {}).finally(() => { unlockAll(); showSuccess(); showToast(); });
+  }).then(r => { if (!r.ok) throw new Error('signup ' + r.status); })
+    .catch(() => {
+      // The calendar still opens, but do not promise an email we have no address for.
+      document.getElementById('success-msg').textContent = 'All 12 months are now visible below. We could not save your email for the reminders. Please write to office@doryangel.com and we will add you.';
+    })
+    .finally(() => { unlockAll(); showSuccess(); showToast(); });
 }
 
 function shakeFocus(id) {
