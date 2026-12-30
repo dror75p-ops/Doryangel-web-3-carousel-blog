@@ -10,6 +10,8 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **Site-wide audit fixes** (2026-12-30, branch `claude/project-thread-48j2yw`). Sub-pages use the homepage blue `#1A5BB5` (`#3A7BDD` fails contrast on white). On phones the sub-page top bar shows only its link (`.announce-extra` is hidden). Unsourced claims removed and blocked by `verify-site-facts.js`: "340+ landlords enrolled" (the signup sheet has under 50 rows, many of them tests), the $2.3M fine counter, "Today Only", the M. Rivera quote, "$3,200 avg. deductions" and the "$2,000/$3,000 to $8,000" savings. `build-blog.js` drops a leading `# ` title from post bodies, so each post has one H1. **Open:** the calendar promises a monthly email, but Make scenario 5546729 is off and the welcome email in 5546593 is disabled; the paid P&L file is still public (DAWEB-22).
+
 - **Compliance Check links go to `https://compliance.doryangel.com/tools/compliance-check`** (2026-12-29, branch `claude/project-thread-ad8bzu`). Owner chose the address on 2026-12-29. Use it for every new link to the tool; the old `doryangel-nyc-compliance.vercel.app` address only redirects there. Arlo counts the new host as `ai-tools`, not `website`.
 
 - **Compliance Check card shows a zoning picture** (2026-12-27, branch `claude/project-thread-9uc3zd`; owner approved publishing the same day, after seeing the preview). Package from `doryangel-ai-tools` commit `fcbd507`. The picture is the tool's own drawing of a real building: **never show its address**, and keep "not a right to build" and "Not available for every lot" under it. The free check does show zoning (live tool commit `ea2c0bb`).
