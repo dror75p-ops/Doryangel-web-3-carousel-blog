@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "events": [
     {
       "date": "2026-04-25",
@@ -3486,6 +3486,36 @@
       "date": "2026-12-29",
       "kind": "site",
       "subject": "DAWEB-40: replace tools animation with polished DoryAngel brand film"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "site",
+      "subject": "P&L page redesign and file v3: overview, rent tracker, bills, budget (#419)"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "site",
+      "subject": "P&L file v2: fixes and a Bronx cost comparison sheet (#418)"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "site",
+      "subject": "P&L spreadsheet free after sign-up; file formulas and charts fixed (#417)"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "site",
+      "subject": "Compliance Calendar: monthly email marked coming soon, signup becomes the waiting list (#416)"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "site",
+      "subject": "Site-wide audit: light fixes for claims, contrast, mobile top bar and duplicate H1 (#415)"
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "site",
+      "subject": "DAWEB-03 TEST — Reputation & Trust: source-attributed review cards (#413)"
     }
   ]
 }
