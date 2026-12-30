@@ -10,6 +10,12 @@
 
 ### Last changes (as of 2026-12-22)
 
+- **P&L file version 2: fixes and a Bronx comparison sheet** (2026-12-30, branch `claude/project-thread-w56lti`; owner chose "fixes + Bronx comparison", not the Schedule E / RPIE sheets). Built by `project/pl-file/build_v2.py` + `cache_values.py` from the version 1 file; edit the script and rebuild, never the xlsx by hand.
+  - **Bronx averages:** NYC Rent Guidelines Board, 2026 Income and Expense Study, Appendix 1 and 2 (2024 costs, owner-reported, 11+ units with a stabilized unit). Update when the 2027 study is out (usually spring). Never drop the source or the "rough guide" warning for small buildings. The dollar gap is hidden for buildings under 11 units.
+  - **Mortgage principal and capital improvements are not expenses:** they have their own type, "Principal/Capital", and show only under "Cash left in your pocket". Do not fold them back into expenses.
+  - **Work order costs are not added automatically** (that would count them twice); the sheet flags a cost whose WO number is not in Transactions. Sample properties are invented; never put real addresses there. IRS mileage rates are a table by date in Setup: add the new rate each January.
+  - The sample table on `/tools/pl-dashboard/` repeats numbers from the file; change both together.
+
 - **The P&L file is free, after a sign-up** (2026-12-30, branch `claude/project-thread-w56lti`; owner wants to test demand for free). Closes the "paid file is public" item (DAWEB-22). `/tools/pl-dashboard/` has no price or PayPal; the old checkout is in git history.
   - **Why it had no downloads:** nothing on the homepage linked to it, and its page had no analytics. Now it is in the Tools menu, the mobile menu and a toolkit card, and loads `/analytics.js`. Events: `tool_gate_submit` (`pl_dashboard_email` / `pl_dashboard_google`), `pl_download`, `pl_signup_failed`. Not `generate_lead`: a tool sign-up is a subscriber, not an owner lead.
   - **Sign-ups are emailed to the office through Web3Forms; there is no sheet.** If a send fails, the visitor still gets the file.

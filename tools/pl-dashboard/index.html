@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Property P&L Spreadsheet for NYC Landlords | DoryAngel</title>
-  <meta name="description" content="Free Excel spreadsheet for Bronx and NYC landlords. Track rent, expenses and net profit by month and by property, for up to 50 properties. Google Sheets works too.">
+  <meta name="description" content="Free Excel spreadsheet for Bronx and NYC landlords. Track rent, expenses and net profit, and compare what your building costs with the Bronx average. Google Sheets works too.">
   <link rel="canonical" href="https://www.doryangel.com/tools/pl-dashboard/">
   <meta property="og:title" content="Free Property P&L Spreadsheet for NYC Landlords | DoryAngel">
-  <meta property="og:description" content="Track rent, expenses and net profit by month and by property. Up to 50 properties. Free download.">
+  <meta property="og:description" content="Track rent, expenses and net profit, and compare what your building costs with the Bronx average. Free download.">
   <meta property="og:url" content="https://www.doryangel.com/tools/pl-dashboard/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -426,6 +426,20 @@
     }
     .section-sub { font-size: 15px; color: var(--muted); max-width: 560px; line-height: 1.6; margin-bottom: 36px; }
 
+    /* ── BRONX COMPARISON ── */
+    .bx-wrap { max-width: 720px; margin-top: 28px; }
+    .bx-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border, #DCE3EE); font-size: 14.5px; color: #2A3342; }
+    .bx-table caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 10px; }
+    .bx-table th, .bx-table td { padding: 11px 12px; text-align: right; border-bottom: 1px solid #E5E9F0; font-variant-numeric: tabular-nums; }
+    .bx-table th:first-child, .bx-table th:last-child, .bx-table td:last-child { text-align: left; }
+    .bx-table thead th { background: var(--navy); color: #fff; font-size: 13px; }
+    .bx-table tbody th { font-weight: 600; color: var(--navy); }
+    .bx-table .bx-total th, .bx-table .bx-total td { background: #EBF3FD; font-weight: 700; border-bottom: 0; }
+    .bx-hi { background: #FFEDD5; color: #9A3412; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+    .bx-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 14px; text-align: left; }
+    .bx-note a { color: #1A5BB5; text-decoration: underline; }
+    @media (max-width: 480px) { .bx-table { font-size: 13px; } .bx-table th, .bx-table td { padding: 9px 7px; } .bx-hi { padding: 1px 4px; } }
+
     /* ── SHEETS GRID ── */
     .sheets-grid {
       display: grid;
@@ -583,7 +597,7 @@
     <span style="color:#F0D9BE;">✦</span> Free for landlords
   </div>
   <h1>The spreadsheet your accountant<br>wishes you had</h1>
-  <p>Type in rent and expenses once. See net profit for the year, for each month and for each property, for up to 50 properties.</p>
+  <p>Type in rent and expenses once. See your net profit by month and by property, and how your building's costs compare with the Bronx average.</p>
   <div class="hero-chips">
     <span class="hero-chip">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -659,7 +673,7 @@
         <div class="pm-slide" id="pmSlide1">
           <div class="pm-insight">
             <span class="pm-insight-dot"></span>
-            <span>Sample numbers: the mortgage is 38% of all expenses</span>
+            <span>Sample numbers: mortgage interest is 38% of all expenses</span>
           </div>
           <div class="pm-chart-lbl">Expense Distribution</div>
           <div style="display:flex;flex-direction:column;gap:5px;overflow:hidden;min-width:0;">
@@ -757,7 +771,7 @@
         <div class="panel-chips">
           <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Works in Excel, Numbers &amp; Google Sheets</div>
           <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Up to 50 properties</div>
-          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Comes with sample data you can type over</div>
+          <div class="panel-chip-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Comes with sample data you can clear</div>
         </div>
       </div>
     </div>
@@ -765,10 +779,30 @@
 
 </div><!-- /product-wrap -->
 
+<!-- BRONX COMPARISON: figures from the file's sample building and the NYC RGB 2026 I&E Study (keep in step with the xlsx) -->
+<section class="section" id="bronx-comparison">
+  <div class="section-lbl">What makes it different</div>
+  <h2>Is your building expensive to run?</h2>
+  <p class="section-sub">A regular spreadsheet only adds up your own numbers. This one puts them next to the Bronx average.</p>
+  <div class="bx-wrap">
+    <table class="bx-table">
+      <caption>Sample building: 12 units, built before 1974. Dollars per unit, per month.</caption>
+      <thead><tr><th scope="col">Cost</th><th scope="col">You</th><th scope="col">Bronx</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Heating fuel</th><td>$155</td><td>$139</td><td>About average</td></tr>
+        <tr><th scope="row">Repairs, cleaning</th><td>$250</td><td>$224</td><td>About average</td></tr>
+        <tr><th scope="row">Insurance</th><td>$167</td><td>$122</td><td><span class="bx-hi">Higher than average</span></td></tr>
+        <tr class="bx-total"><th scope="row">Total, no mortgage</th><td>$1,129</td><td>$1,061</td><td>About average</td></tr>
+      </tbody>
+    </table>
+    <p class="bx-note">Bronx figures: <a href="https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/03/2026-IE-Study-Final.pdf" target="_blank" rel="noopener">NYC Rent Guidelines Board, 2026 Income and Expense Study</a>. They are 2024 costs, reported by owners of buildings with 11 units or more and at least one rent stabilized apartment. For smaller buildings, use them as a rough guide.</p>
+  </div>
+</section>
+
 <!-- WHAT'S INSIDE SECTION -->
 <section class="section">
   <div class="section-lbl">Inside the file</div>
-  <h2>8 working sheets</h2>
+  <h2>9 working sheets</h2>
   <p class="section-sub">Plus a setup sheet and a short how-to. You type in one place and the dashboards update.</p>
   <div class="sheets-grid">
     <div class="sheet-row">
@@ -782,7 +816,7 @@
       <div class="sheet-icon">📊</div>
       <div class="sheet-info">
         <h3>Annual Dashboard</h3>
-        <p>Income, expenses, net profit and margin for the year, month by month and by category.</p>
+        <p>Income, expenses, net profit and margin for the year, by month and by category. Also the cash left after loan principal and big upgrades.</p>
       </div>
     </div>
     <div class="sheet-row">
@@ -803,7 +837,7 @@
       <div class="sheet-icon">🔧</div>
       <div class="sheet-info">
         <h3>Work Orders</h3>
-        <p>Repairs by property and unit, with vendor, status and cost. Add the cost to Transactions to count it in the totals.</p>
+        <p>Repairs by property and unit, with vendor, status and cost. It reminds you when a repair cost is not in your totals yet.</p>
       </div>
     </div>
     <div class="sheet-row">
@@ -811,6 +845,13 @@
       <div class="sheet-info">
         <h3>To-Do List</h3>
         <p>Lease renewals, inspections and filings, with due dates and priority.</p>
+      </div>
+    </div>
+    <div class="sheet-row">
+      <div class="sheet-icon">🏙️</div>
+      <div class="sheet-info">
+        <h3>Bronx Comparison</h3>
+        <p>What each building costs per unit, next to the average Bronx owners reported to the city.</p>
       </div>
     </div>
     <div class="sheet-row">
@@ -824,7 +865,7 @@
       <div class="sheet-icon">🚗</div>
       <div class="sheet-info">
         <h3>Mileage Tracker</h3>
-        <p>Trips to your properties and the tax deduction. Enter the current IRS rate each January.</p>
+        <p>Trips to your properties and the tax deduction. IRS rates for 2025 to 2027 are built in.</p>
       </div>
     </div>
   </div>
