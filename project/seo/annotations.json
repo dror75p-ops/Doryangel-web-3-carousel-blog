@@ -1,6 +1,6 @@
 {
   "note": "Derived from git history each run. Line these up against daily-series.json to attribute a ranking move.",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "events": [
     {
       "date": "2026-04-25",
@@ -3516,6 +3516,16 @@
       "date": "2026-12-30",
       "kind": "site",
       "subject": "DAWEB-03 TEST — Reputation & Trust: source-attributed review cards (#413)"
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "site",
+      "subject": "Release approved Broker Hub proof video and review sources"
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "site",
+      "subject": "Release BP-VALUE-02: unify broker capability panel"
     }
   ]
 }
