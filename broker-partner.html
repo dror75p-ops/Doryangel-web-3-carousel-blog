@@ -214,19 +214,24 @@ button { cursor: pointer; font-family: inherit; }
 @keyframes bp-drift-near { 0%,100% { transform: translate(-1.3%,.7%) scale(1.02); } 50% { transform: translate(1.4%,-.9%) scale(1.055); } }
 .bp-network-near .bp-network-edges { opacity: .44; }
 .bp-value-block { width: 100%; max-width: 950px; }
-.bp-value-title { color: var(--navy); font-size: clamp(19px,2.2vw,26px); line-height: 1.2; font-weight: 700; margin-bottom: 14px; }
-.bp-value-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-.bp-value-item { display: flex; align-items: flex-start; gap: 12px; padding: 15px; border: 1px solid #BFD3E8; border-radius: 10px; background: rgba(255,255,255,.85); min-width: 0; }
-.bp-value-item svg { flex: 0 0 23px; width: 23px; height: 23px; color: #245D99; margin-top: 3px; }
-.bp-value-item h3 { color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 5px; }
-.bp-value-item p { color: #41556D; font-size: 13px; line-height: 1.55; }
+/* BP-VALUE-02 TEST: one calm, readable panel; four vertically aligned capabilities. */
+.bp-value-panel { background: #fff; border: 1px solid #C5D6E7; border-radius: 17px; padding: 24px 28px; }
+.bp-value-title { color: var(--navy); font-size: clamp(19px,2.2vw,26px); line-height: 1.25; font-weight: 700; margin-bottom: 8px; }
+.bp-value-grid { display: grid; grid-template-columns: minmax(0,1fr); }
+.bp-value-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; min-width: 0; }
+.bp-value-item + .bp-value-item { border-top: 1px solid #E5EDF4; }
+.bp-value-item:last-child { padding-bottom: 4px; }
+.bp-value-item svg { flex: 0 0 32px; width: 32px; height: 32px; color: #245D99; margin-top: 2px; }
+.bp-value-item > div { min-width: 0; }
+.bp-value-item h3 { color: var(--navy); font-size: 17px; font-weight: 700; line-height: 1.35; margin-bottom: 5px; }
+.bp-value-item p { color: #41556D; font-size: 15px; line-height: 1.6; max-width: 76ch; }
 .bp-value-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .bp-value-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 17px; border-radius: 7px; font-size: 13px; font-weight: 700; text-align: center; }
 .bp-value-primary { background: #245D99; color: #fff; border: 1px solid #245D99; }
 .bp-value-secondary { background: rgba(255,255,255,.94); border: 1px solid #245D99; color: #245D99; }
 .bp-value-proof { display: inline-flex; align-items: center; min-height: 44px; color: #245D99; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-top: 6px; }
 .bp-value-actions a:focus-visible, .bp-value-proof:focus-visible { outline: 2px solid #245D99; outline-offset: 3px; }
-@media (max-width:768px) { .bp-path-title { font-size: clamp(32px,8.2vw,44px); } .bp-value-grid { grid-template-columns: 1fr; gap: 8px; } .bp-value-item { padding: 11px 12px; gap: 10px; } .bp-value-actions a { flex: 1 1 145px; } .bp-network-caption { max-width: 150px; line-height: 1.4; } }
+@media (max-width:768px) { .bp-path-title { font-size: clamp(32px,8.2vw,44px); } .bp-value-actions a { flex: 1 1 145px; } .bp-network-caption { max-width: 150px; line-height: 1.4; } }
 @media (prefers-reduced-motion: reduce) { .bp-network-live .bp-network-layer { animation: none !important; } }
 
 /* Logo-derived mesh experiment B — depth and synchronized arrivals. */
@@ -255,14 +260,13 @@ button { cursor: pointer; font-family: inherit; }
 @media (max-width:768px) {
   .bp-network-desktop { display: none; }
   .bp-network-mobile { display: block; }
-  .bp-network-mobile .bp-network-outline { stroke-width: 1.55; opacity: .51; }
-  .bp-network-mobile .bp-network-edges { stroke-width: .85; opacity: .37; }
-  .bp-network-mobile .bp-network-fine { opacity: .21; }
-  .bp-network-mobile .bp-network-pulse { stroke-width: 3.3; }
-  .bp-network-mobile .bp-network-pulse.bp-data-yellow { stroke-width: 3.9; }
+  .bp-network-mobile .bp-network-outline { stroke-width: 1.55; opacity: .28; }
+  .bp-network-mobile .bp-network-edges { stroke-width: .85; opacity: .22; }
+  .bp-network-mobile .bp-network-fine { opacity: .14; }
+  .bp-network-mobile .bp-network-pulse { stroke-width: 2.6; }
+  .bp-network-mobile .bp-network-pulse.bp-data-yellow { stroke-width: 3.1; }
   .bp-path-intro .bp-path-inner { gap: 20px; padding-top: 28px; }
   .bp-path-title { line-height: 1.06; font-size: clamp(31px,8.1vw,43px); }
-  .bp-value-item { background: rgba(255,255,255,.88); }
 }
 
 
@@ -274,14 +278,17 @@ button { cursor: pointer; font-family: inherit; }
 @media (max-width:768px) {
   .bp-path-intro .bp-path-inner { gap: 18px; padding-bottom: 26px; }
   .bp-network-caption { max-width: 158px; }
-  .bp-value-item h3 { font-size: 15px; }
-  .bp-value-item p { font-size: 13px; line-height: 1.5; }
+  .bp-value-panel { padding: 19px 18px; }
+  .bp-value-item { padding: 18px 0; gap: 14px; }
+  .bp-value-item svg { flex-basis: 30px; width: 30px; height: 30px; }
+  .bp-value-item h3 { font-size: 16px; }
+  .bp-value-item p { font-size: 14px; line-height: 1.6; }
   .bp-value-proof { line-height: 1.5; padding-right: 14px; }
 }
 @media (max-width:380px) {
   .bp-path-title { font-size: clamp(28px,8.1vw,31px); }
-  .bp-value-item { padding: 10px; gap: 8px; }
-  .bp-value-item svg { width: 21px; height: 21px; flex-basis: 21px; }
+  .bp-value-panel { padding: 16px 14px; }
+  .bp-value-item { gap: 12px; }
   .bp-value-actions a { flex-basis: 100%; }
 }
 /* BP-RC2 / P01: prioritize the partnership message and one primary action. */
@@ -881,12 +888,14 @@ input[type=range]::-moz-range-thumb {
       <div class="bp-value-actions bp-intro-actions"><a class="bp-value-primary" href="#request-beta-access">Partner With Us</a></div>
     </div>
     <div class="bp-value-block">
-      <h2 class="bp-value-title">A partner you can trust with your clients.</h2>
-      <div class="bp-value-grid">
-        <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4-9 9-4-4z M14 6l2-3 5 5-3 2"/></svg><div><h3>Hands-on property management</h3><p>Our local team coordinates repairs, resolves property issues, oversees work and manages vetted vendors.</p></div></article>
-        <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v6H3zM21 13h-4v6h4z"/></svg><div><h3>24/7 tenant access</h3><p>Tenants can submit maintenance requests at any hour. Our team coordinates follow-up and emergency response under the agreed service plan.</p></div></article>
-        <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z M7 16v-4m5 4V7m5 9v-7"/></svg><div><h3>Transparent property data</h3><p>Owners can use the Buildium dashboard for rent tracking, financial reports and maintenance requests.</p></div></article>
-        <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6z M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><div><h3>Intelligent tools for brokers</h3><p>Explore property analysis, compliance insights and decision support. Broker tool access is currently in TEST.</p></div></article>
+      <div class="bp-value-panel">
+        <h2 class="bp-value-title">A partner you can trust with your clients.</h2>
+        <div class="bp-value-grid">
+          <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4-9 9-4-4z M14 6l2-3 5 5-3 2"/></svg><div><h3>Hands-on property management</h3><p>Our local team coordinates repairs, resolves property issues, oversees work and manages vetted vendors.</p></div></article>
+          <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v6H3zM21 13h-4v6h4z"/></svg><div><h3>24/7 tenant access</h3><p>Tenants can submit maintenance requests at any hour. Our team coordinates follow-up and emergency response under the agreed service plan.</p></div></article>
+          <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z M7 16v-4m5 4V7m5 9v-7"/></svg><div><h3>Transparent property data</h3><p>Owners can use the Buildium dashboard for rent tracking, financial reports and maintenance requests.</p></div></article>
+          <article class="bp-value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h12v12H6z M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><div><h3>Intelligent tools for brokers</h3><p>Explore property analysis, compliance insights and decision support. Broker tool access is currently in TEST.</p></div></article>
+        </div>
       </div>
       <div class="bp-value-actions"><a class="bp-value-secondary" href="#broker-ai-tools">Explore Broker Tools</a></div>
       <a class="bp-value-proof" href="index.html#services">Discover our property management services on DoryAngel.com &rarr;</a>
